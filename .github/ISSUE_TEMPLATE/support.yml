@@ -1,0 +1,28 @@
+name: Support request
+description: Ask a question or get help with a Lifeboat app
+title: "[Support] "
+labels: ["support"]
+body:
+  - type: markdown
+    attributes:
+      value: "Thanks for using Lifeboat. This page is public, so please don't include passwords, personal data or confidential page content. We reply within 2 business days."
+  - type: dropdown
+    id: app
+    attributes:
+      label: App
+      options:
+        - Lifeboat CQL Search
+        - Lifeboat Bulk Actions
+        - Lifeboat BDD Scenarios
+        - Lifeboat Trophies (Jira)
+        - Lifeboat Trophies for Confluence
+        - Lifeboat Questions & Answers
+    validations:
+      required: true
+  - type: textarea
+    id: question
+    attributes:
+      label: How can we help?
+      description: What are you trying to do, and what happened?
+    validations:
+      required: true

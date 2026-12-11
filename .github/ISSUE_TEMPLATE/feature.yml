@@ -1,0 +1,24 @@
+name: Feature request
+description: Suggest an improvement to a Lifeboat app
+title: "[Idea] "
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: app
+    attributes:
+      label: App
+      options:
+        - Lifeboat CQL Search
+        - Lifeboat Bulk Actions
+        - Lifeboat BDD Scenarios
+        - Lifeboat Trophies (Jira)
+        - Lifeboat Trophies for Confluence
+        - Lifeboat Questions & Answers
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like the app to do?
+    validations:
+      required: true

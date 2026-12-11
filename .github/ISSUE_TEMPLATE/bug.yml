@@ -1,0 +1,39 @@
+name: Bug report
+description: Something in a Lifeboat app isn't working
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: "This page is public, so please don't include passwords, personal data or confidential page content."
+  - type: dropdown
+    id: app
+    attributes:
+      label: App
+      options:
+        - Lifeboat CQL Search
+        - Lifeboat Bulk Actions
+        - Lifeboat BDD Scenarios
+        - Lifeboat Trophies (Jira)
+        - Lifeboat Trophies for Confluence
+        - Lifeboat Questions & Answers
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: "1. Open …\n2. Click …\n3. See …"
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser
+      placeholder: e.g. Chrome 131
