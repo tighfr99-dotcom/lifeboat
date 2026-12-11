@@ -42,7 +42,14 @@ footer{margin-top:48px;color:var(--muted);font-size:14px;border-top:1px solid va
 <p>Lifeboat Trophies (Jira and Confluence) records which Atlassian account earned points for which event (issue key or page title, event type, time), the achievements unlocked, and award notes people write. This is stored in Atlassian Forge storage for your site, is visible to users of the app on that site, and is deleted when the app is uninstalled or an administrator resets it.</p>
 <p>Lifeboat Questions &amp; Answers stores the questions, answers, tags and votes people post, with the author's Atlassian account ID, the space key and timestamps. This is stored in Atlassian Forge storage for your site, shown only to people who can view the question's space, and deleted when the app is uninstalled or the author or an administrator deletes it.</p>
 <h2>What data we store</h2>
-<p>None. Our apps do not store, copy or cache your Confluence content. Macro settings (for example a query, result limit and chosen columns) are saved by Confluence as part of the page, like any other macro.</p>
+<p>Lifeboat stores only what each app needs to work, and only inside Atlassian (in your Jira or Confluence site, or in Atlassian's Forge storage for your site). We never copy it to our own servers.</p>
+<ul>
+  <li><strong>CQL Search and Bulk Actions:</strong> nothing. Macro settings are saved by Confluence as part of the page, like any other macro.</li>
+  <li><strong>BDD Scenarios:</strong> the scenario text you write, saved on the Jira issue itself.</li>
+  <li><strong>Trophies (Jira and Confluence):</strong> points, achievements, recent activity, award notes and admin settings, linked to Atlassian account IDs.</li>
+  <li><strong>Questions &amp; Answers:</strong> questions, answers, tags and votes, linked to the Atlassian account ID of the person who posted or voted.</li>
+</ul>
+<p>We store account IDs only, never names, email addresses or avatars; those are shown live from Atlassian. Every day the apps check stored account IDs with Atlassian's personal data reporting service. When an Atlassian account is closed, Trophies deletes that person's data and Questions &amp; Answers removes their votes and shows their posts as written by "Former user". Uninstalling an app deletes all of its Forge storage.</p>
 <h2>Where the apps run</h2>
 <p>Our apps are built on Atlassian Forge and run entirely on Atlassian's infrastructure. No data is sent to servers operated by Lifeboat or any third party. We use no analytics, tracking or AI services.</p>
 <h2>Data sharing</h2>
