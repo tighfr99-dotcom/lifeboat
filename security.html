@@ -43,15 +43,15 @@ footer{margin-top:48px;color:var(--muted);font-size:14px;border-top:1px solid va
   <li><strong>Detect and record.</strong> Every report or alert is logged with the time, the app and what was seen.</li>
   <li><strong>Assess.</strong> Within 24 hours we decide whether customer data or access could be affected and how severe it is.</li>
   <li><strong>Contain.</strong> We deploy a fix or disable the affected feature, and rotate any credential that may be exposed.</li>
-  <li><strong>Notify.</strong> We tell Atlassian through the Marketplace security process and notify affected customers without undue delay, and within 72 hours where the law requires it.</li>
-  <li><strong>Fix and verify.</strong> We release a corrected version and confirm the issue is closed.</li>
+  <li><strong>Notify.</strong> We raise a P1 ticket with Atlassian within 24 hours and send updates at least every 6 hours while we fix it. We notify affected customers within 72 hours, using Atlassian's incident and vulnerability notification templates.</li>
+  <li><strong>Fix and verify.</strong> We release a corrected version within the Marketplace security bug fix policy deadlines (critical within 10 days, high within 4 weeks, medium within 12 weeks, low within 25 weeks) and confirm the issue is closed.</li>
   <li><strong>Review.</strong> We write up the cause and the changes made so it does not happen again.</li>
 </ol>
 <h2>Development practices</h2>
 <ol>
   <li>Multi-factor authentication on Atlassian and source-code accounts.</li>
   <li>Encrypted, patched, anti-virus protected development machines.</li>
-  <li>Dependencies checked for known vulnerabilities before each release.</li>
+  <li>Dependencies scanned with npm audit on every deploy; high or critical issues are fixed before release.</li>
   <li>API tokens kept out of source code and rotated periodically.</li>
   <li>Code written with the OWASP Top 10 in mind.</li>
 </ol>
