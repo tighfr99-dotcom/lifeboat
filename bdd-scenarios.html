@@ -55,7 +55,14 @@ footer{margin-top:48px;color:var(--muted);font-size:14px;border-top:1px solid va
 <h2>Where your scenarios are stored</h2>
 <p>Scenarios are saved on the issue itself, as a Jira issue property. They never leave your Jira site, and they stay there if you uninstall the app.</p>
 <h2>Switching from Behave Pro or another BDD app</h2>
-<p>Copy your existing feature text into the panel on each issue and save. If you have many, contact <a href="support.html">support</a> and we will help.</p>
+<p>Connect apps stop being supported on 31 January 2027. You can bring all your scenarios across in one go:</p>
+<ol>
+  <li>Export your features as .feature files from your current app or your test repository. Make sure each feature has its Jira issue key as a tag above the <code>Feature:</code> line (for example <code>@PROJ-123</code>), in the feature name, or as a tag on its scenarios.</li>
+  <li>In Jira, open the project and choose <strong>BDD feature files</strong> in the project sidebar.</li>
+  <li>Click <strong>Import .feature files</strong>, paste the files one after another, and click <strong>Preview</strong>. The preview shows which issue each feature will go to and any syntax problems.</li>
+  <li>Tick <strong>Replace</strong> if you want to overwrite issues that already have scenarios, then click <strong>Import</strong>.</li>
+</ol>
+<p>Stuck? Contact <a href="support.html">support</a> and we will help you move.</p>
 
 <footer>Lifeboat · Apps for Atlassian Cloud, built on Forge · <a href="support.html">Support</a></footer>
 </main>
