@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lifeboat CSV Table for Confluence guide | Lifeboat</title>
+<meta name="description" content="Lifeboat apps for Atlassian Confluence and Jira, built on Forge.">
+<style>
+:root{color-scheme:light dark;--bg:#ffffff;--ink:#14171c;--muted:#5a6472;--line:#e3e7ec;--navy:#13315C}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1720;--ink:#e8edf3;--muted:#9aa7b6;--line:#26313d;--navy:#9fb8dc}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+main{max-width:720px;margin:0 auto;padding:40px 20px 64px}
+a{color:var(--navy)}
+header{display:flex;gap:16px;align-items:center;margin-bottom:24px}
+header a{text-decoration:none;color:inherit;display:flex;gap:14px;align-items:center}
+header strong{font-size:22px}
+nav{display:flex;flex-wrap:wrap;gap:6px 18px;padding:10px 0;border-block:1px solid var(--line);margin-bottom:32px}
+nav a{font-weight:600;text-decoration:none;padding:8px 0}
+h1{font-size:36px;line-height:1.1;margin:0 0 6px}
+h2{font-size:22px;margin:28px 0 6px}
+.date{color:var(--muted);font-size:14px;margin:0 0 18px}
+ol{padding-left:1.3em}li{margin-bottom:8px}
+code{font-size:14px;overflow-wrap:anywhere}
+footer{margin-top:48px;color:var(--muted);font-size:14px;border-top:1px solid var(--line);padding-top:16px}
+.cards{display:grid;gap:16px}
+.card{border:1px solid var(--line);border-radius:10px;padding:18px}
+.card h2{margin-top:0}
+</style>
+</head>
+<body>
+<main>
+<header><a href="index.html"><svg width="44" height="44" viewBox="0 0 144 144" aria-hidden="true"><rect width="144" height="144" rx="28" fill="#13315C"/><g transform="translate(72 72)"><circle r="44" fill="none" stroke="#fff" stroke-width="22"/><circle r="44" fill="none" stroke="#F2542D" stroke-width="22" stroke-dasharray="34.56 34.56" stroke-dashoffset="17.28"/></g></svg><strong>Lifeboat</strong></a></header>
+<nav aria-label="Site"><a href="index.html">Apps</a><a href="cql-search.html">CQL Search guide</a><a href="bulk-actions.html">Bulk Actions guide</a><a href="bdd-scenarios.html">BDD Scenarios guide</a><a href="trophies.html">Trophies guide</a><a href="qanda.html">Q&amp;A guide</a><a href="rtl.html">RTL guide</a><a href="icons.html">Icons guide</a><a href="csv-table.html">CSV Table guide</a><a href="privacy.html">Privacy policy</a><a href="security.html">Security</a><a href="eula.html">Licence agreement</a><a href="support.html">Support</a><a href="support-policy.html">Support policy</a></nav>
+<h1>Lifeboat CSV Table for Confluence</h1>
+<p class="date">User guide</p>
+<p>Lifeboat CSV Table shows CSV data as a clean, sortable, searchable table in a Confluence page. Point it at a <code>.csv</code> file attached to the page, or paste CSV text straight into the macro. When someone uploads a new version of the file, the table updates by itself.</p>
+<h2>Show a CSV attachment as a table</h2>
+<ol>
+  <li>Attach your <code>.csv</code> file to the page (drag it into the editor, or use <strong>Attachments</strong> from the page's <strong>•••</strong> menu).</li>
+  <li>Edit the page, put the cursor where the table should go and type <code>/Lifeboat CSV Table</code>.</li>
+  <li>In the settings panel, leave <strong>Data source</strong> as <em>A CSV file attached to the page</em> and choose the file.</li>
+  <li>Publish the page. Click a column heading to sort; type in <strong>Search this table</strong> to filter rows.</li>
+</ol>
+<p>To show a file attached to a different page, enter that page's ID in <strong>Page ID</strong>. The page ID is the number in the page's address after <code>/pages/</code>. Readers only see the table if they can view that page.</p>
+<h2>Paste CSV instead</h2>
+<p>Set <strong>Data source</strong> to <em>CSV text pasted below</em> and paste the data into <strong>CSV data</strong>. Use this for small tables that don't need a separate file.</p>
+<h2>Options</h2>
+<ul>
+  <li><strong>Header row</strong>: whether the first row holds the column names.</li>
+  <li><strong>Delimiter</strong>: comma, semicolon, tab or pipe. <em>Detect automatically</em> works for most files, including Excel exports that use semicolons.</li>
+  <li><strong>Rows per page</strong>: 10, 25, 50, 100, or all rows on one page.</li>
+  <li><strong>Search box</strong>: show or hide the filter box.</li>
+  <li><strong>Title</strong>: an optional heading above the table.</li>
+</ul>
+<p>Numbers sort as numbers, including values with thousands separators, currency symbols and percentages (for example <code>£1,200</code> or <code>75%</code>). Quoted fields, commas and line breaks inside quotes are handled as the CSV standard describes.</p>
+<h2>Limits</h2>
+<ul>
+  <li>Files up to 5 MB and the first 10,000 rows and 100 columns are shown.</li>
+  <li>PDF and Word exports include the table (up to the first 500 rows).</li>
+</ul>
+<h2>Where your data is stored</h2>
+<p>Lifeboat CSV Table stores nothing. It reads the attachment from Confluence each time the page is viewed, as the person viewing it, so Confluence page permissions always apply. Pasted CSV text is saved inside the page as part of the macro. Nothing leaves Atlassian.</p>
+<h2>Switching from another CSV app</h2>
+<p>Connect apps stop being supported on 31 January 2027. Install Lifeboat CSV Table and replace the old macro on your pages with <code>/Lifeboat CSV Table</code>, choosing the same attachment. Your CSV files stay where they are. If you have many pages to update, contact <a href="support.html">support</a> and we will help.</p>
+
+<footer>Lifeboat · Apps for Atlassian Cloud, built on Forge · <a href="support.html">Support</a></footer>
+</main>
+</body>
+</html>
