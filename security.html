@@ -35,7 +35,7 @@ footer{margin-top:48px;color:var(--muted);font-size:14px;border-top:1px solid va
 <h1>Security and incident response</h1>
 <p class="date">Last updated 11 December 2026</p>
 <h2>How Lifeboat apps are built</h2>
-<p>All Lifeboat apps run on Atlassian Forge. They have no servers of their own and store nothing outside your Atlassian site. They request only the permissions they need, and every action runs with the permissions of the person using the app.</p>
+<p>All Lifeboat apps run on Atlassian Forge. They have no servers of their own and store nothing outside your Atlassian site. They request only the permissions they need, and anything a person does in an app runs with that person's own Jira or Confluence permissions. Background jobs (such as counting Trophies points) only read the events they need.</p>
 <h2>Reporting a security issue</h2>
 <p>Email <a href="mailto:support@lifeboat-apps.com?subject=Security%20issue">support@lifeboat-apps.com</a> with the subject "Security issue". We acknowledge reports within 2 business days. Please do not disclose the issue publicly until it is fixed.</p>
 <h2>Incident response plan</h2>
