@@ -35,7 +35,8 @@ footer{margin-top:48px;color:var(--muted);font-size:14px;border-top:1px solid va
 <h1>Security and incident response</h1>
 <p class="date">Last updated 11 December 2026</p>
 <h2>How Lifeboat apps are built</h2>
-<p>All Lifeboat apps run on Atlassian Forge. They have no servers of their own and store nothing outside your Atlassian site. They request only the permissions they need, and anything a person does in an app runs with that person's own Jira or Confluence permissions. Background jobs (such as counting Trophies points) only read the events they need.</p>
+<p>All Lifeboat apps run on Atlassian Forge. They have no servers of their own and store nothing outside your Atlassian site. They request only the permissions they need, and anything a person does in an app runs with that person's own Jira or Confluence permissions. Background jobs (such as counting Trophies points) only read the events they need. The one place an app uses its own access rather than the person's is CSV Table's settings panel, which lists the file names attached to the page being edited (a page the editor can already see); the file contents are always read as the person viewing the page.</p>
+<p>Every Lifeboat app meets Atlassian's <a href="https://developer.atlassian.com/platform/marketplace/runs-on-atlassian/">Runs on Atlassian</a> requirements: no data egress, and storage only in Atlassian-hosted Forge storage.</p>
 <h2>Reporting a security issue</h2>
 <p>Email <a href="mailto:support@lifeboat-apps.com?subject=Security%20issue">support@lifeboat-apps.com</a> with the subject "Security issue". We acknowledge reports within 2 business days. Please do not disclose the issue publicly until it is fixed.</p>
 <h2>Incident response plan</h2>
