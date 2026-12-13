@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lifeboat Planning Poker for Jira guide | Lifeboat</title>
+<meta name="description" content="Lifeboat apps for Atlassian Confluence and Jira, built on Forge.">
+<style>
+:root{color-scheme:light dark;--bg:#ffffff;--ink:#14171c;--muted:#5a6472;--line:#e3e7ec;--navy:#13315C}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1720;--ink:#e8edf3;--muted:#9aa7b6;--line:#26313d;--navy:#9fb8dc}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+main{max-width:720px;margin:0 auto;padding:40px 20px 64px}
+a{color:var(--navy)}
+header{display:flex;gap:16px;align-items:center;margin-bottom:24px}
+header a{text-decoration:none;color:inherit;display:flex;gap:14px;align-items:center}
+header strong{font-size:22px}
+nav{display:flex;flex-wrap:wrap;gap:6px 18px;padding:10px 0;border-block:1px solid var(--line);margin-bottom:32px}
+nav a{font-weight:600;text-decoration:none;padding:8px 0}
+h1{font-size:36px;line-height:1.1;margin:0 0 6px}
+h2{font-size:22px;margin:28px 0 6px}
+.date{color:var(--muted);font-size:14px;margin:0 0 18px}
+ol{padding-left:1.3em}li{margin-bottom:8px}
+code{font-size:14px;overflow-wrap:anywhere}
+footer{margin-top:48px;color:var(--muted);font-size:14px;border-top:1px solid var(--line);padding-top:16px}
+.cards{display:grid;gap:16px}
+.card{border:1px solid var(--line);border-radius:10px;padding:18px}
+.card h2{margin-top:0}
+</style>
+</head>
+<body>
+<main>
+<header><a href="index.html"><svg width="44" height="44" viewBox="0 0 144 144" aria-hidden="true"><rect width="144" height="144" rx="28" fill="#13315C"/><g transform="translate(72 72)"><circle r="44" fill="none" stroke="#fff" stroke-width="22"/><circle r="44" fill="none" stroke="#F2542D" stroke-width="22" stroke-dasharray="34.56 34.56" stroke-dashoffset="17.28"/></g></svg><strong>Lifeboat</strong></a></header>
+<nav aria-label="Site"><a href="index.html">Apps</a><a href="cql-search.html">CQL Search guide</a><a href="bulk-actions.html">Bulk Actions guide</a><a href="bdd-scenarios.html">BDD Scenarios guide</a><a href="trophies.html">Trophies guide</a><a href="qanda.html">Q&amp;A guide</a><a href="rtl.html">RTL guide</a><a href="icons.html">Icons guide</a><a href="csv-table.html">CSV Table guide</a><a href="page-approvals.html">Page Approvals guide</a><a href="epic-progress.html">Epic Progress guide</a><a href="planning-poker.html">Planning Poker guide</a><a href="privacy.html">Privacy policy</a><a href="security.html">Security</a><a href="eula.html">Licence agreement</a><a href="support.html">Support</a><a href="support-policy.html">Support policy</a></nav>
+<h1>Lifeboat Planning Poker for Jira</h1>
+<p class="date">User guide</p>
+<p>Lifeboat Planning Poker lets your team estimate work items together inside a Jira project. Everyone picks a card in secret, the facilitator reveals the cards, and the agreed estimate can be saved straight to the work item's story points.</p>
+<h2>Start a session</h2>
+<ol>
+  <li>Open your project and click the <strong>Planning Poker</strong> tab (it may be under <strong>More</strong>).</li>
+  <li>Click <strong>New session</strong>.</li>
+  <li>Give it a name, pick a card deck and, if you like, change the JQL that picks the work items. By default it takes open work items that are in a future sprint or the backlog, in rank order.</li>
+  <li>Click <strong>Start session</strong>. You are the facilitator.</li>
+</ol>
+<p>Send your team the link to the Planning Poker tab. Anyone who can see the project joins by opening the session.</p>
+<h2>Voting</h2>
+<ul>
+  <li>Click a card to vote. Click it again to take your vote back, or pick another card to change it.</li>
+  <li>Everyone sees who has voted, but not which card, until the facilitator clicks <strong>Reveal cards</strong>.</li>
+  <li><strong>?</strong> means "not sure" and <strong>☕</strong> means "I need a break". They don't count towards the average.</li>
+  <li>The page refreshes every few seconds, so everyone stays in step.</li>
+</ul>
+<h2>After the reveal (facilitator)</h2>
+<ul>
+  <li>You'll see whether the team agreed, the average, the median, the range and how many people picked each card.</li>
+  <li>The estimate nearest the median is selected for you. Click another card to change it.</li>
+  <li><strong>Save to story points and next</strong> writes the estimate to the work item and moves on. <strong>Next without saving</strong> records the estimate in the session only.</li>
+  <li><strong>Vote again</strong> clears the votes for another round on the same work item.</li>
+</ul>
+<p>Saving needs the Story Points (or Story point estimate) field on the work type's edit screen, and permission to edit the work item. If it can't be saved, the app tells you why.</p>
+<h2>Decks</h2>
+<ul>
+  <li>Fibonacci: 0, 1, 2, 3, 5, 8, 13, 21</li>
+  <li>Modified Fibonacci: 0, ½, 1, 2, 3, 5, 8, 13, 20, 40, 100</li>
+  <li>T-shirt sizes: XS, S, M, L, XL (shown in the session, not saved as story points)</li>
+  <li>Powers of 2: 0, 1, 2, 4, 8, 16, 32</li>
+</ul>
+<h2>Limits</h2>
+<ul>
+  <li>Up to 50 work items per session and 40 people.</li>
+  <li>A session's work items come from the project it was started in.</li>
+  <li>Sessions with no activity for 30 days are deleted.</li>
+</ul>
+<h2>Where your data is stored</h2>
+<p>Sessions, votes and the list of people who joined are stored in Atlassian's Forge storage for your site. Work items are read and story points written as the person using the app, so Jira permissions always apply. Nothing leaves Atlassian.</p>
+
+<footer>Lifeboat · Apps for Atlassian Cloud, built on Forge · <a href="support.html">Support</a></footer>
+</main>
+</body>
+</html>
