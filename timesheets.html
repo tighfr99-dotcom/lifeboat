@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lifeboat Timesheets for Jira guide | Lifeboat</title>
+<meta name="description" content="Lifeboat apps for Atlassian Confluence and Jira, built on Forge.">
+<style>
+:root{color-scheme:light dark;--bg:#ffffff;--ink:#14171c;--muted:#5a6472;--line:#e3e7ec;--navy:#13315C}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1720;--ink:#e8edf3;--muted:#9aa7b6;--line:#26313d;--navy:#9fb8dc}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+main{max-width:720px;margin:0 auto;padding:40px 20px 64px}
+a{color:var(--navy)}
+header{display:flex;gap:16px;align-items:center;margin-bottom:24px}
+header a{text-decoration:none;color:inherit;display:flex;gap:14px;align-items:center}
+header strong{font-size:22px}
+nav{display:flex;flex-wrap:wrap;gap:6px 18px;padding:10px 0;border-block:1px solid var(--line);margin-bottom:32px}
+nav a{font-weight:600;text-decoration:none;padding:8px 0}
+h1{font-size:36px;line-height:1.1;margin:0 0 6px}
+h2{font-size:22px;margin:28px 0 6px}
+.date{color:var(--muted);font-size:14px;margin:0 0 18px}
+ol{padding-left:1.3em}li{margin-bottom:8px}
+code{font-size:14px;overflow-wrap:anywhere}
+footer{margin-top:48px;color:var(--muted);font-size:14px;border-top:1px solid var(--line);padding-top:16px}
+.cards{display:grid;gap:16px}
+.card{border:1px solid var(--line);border-radius:10px;padding:18px}
+.card h2{margin-top:0}
+</style>
+</head>
+<body>
+<main>
+<header><a href="index.html"><svg width="44" height="44" viewBox="0 0 144 144" aria-hidden="true"><rect width="144" height="144" rx="28" fill="#13315C"/><g transform="translate(72 72)"><circle r="44" fill="none" stroke="#fff" stroke-width="22"/><circle r="44" fill="none" stroke="#F2542D" stroke-width="22" stroke-dasharray="34.56 34.56" stroke-dashoffset="17.28"/></g></svg><strong>Lifeboat</strong></a></header>
+<nav aria-label="Site"><a href="index.html">Apps</a><a href="cql-search.html">CQL Search guide</a><a href="bulk-actions.html">Bulk Actions guide</a><a href="bdd-scenarios.html">BDD Scenarios guide</a><a href="trophies.html">Trophies guide</a><a href="qanda.html">Q&amp;A guide</a><a href="rtl.html">RTL guide</a><a href="icons.html">Icons guide</a><a href="csv-table.html">CSV Table guide</a><a href="page-approvals.html">Page Approvals guide</a><a href="epic-progress.html">Epic Progress guide</a><a href="planning-poker.html">Planning Poker guide</a><a href="calendar.html">Calendar guide</a><a href="retrospectives.html">Retrospectives guide</a><a href="timesheets.html">Timesheets guide</a><a href="privacy.html">Privacy policy</a><a href="security.html">Security</a><a href="eula.html">Licence agreement</a><a href="support.html">Support</a><a href="support-policy.html">Support policy</a></nav>
+<h1>Lifeboat Timesheets for Jira</h1>
+<p class="date">User guide</p>
+<p>Lifeboat Timesheets shows the time your team logged in Jira as a timesheet: who worked on what, day by day or week by week, with totals. It reads Jira's own worklogs, so there is nothing to set up and nothing new to learn for people logging time.</p>
+<h2>Where to find it</h2>
+<ul>
+  <li><strong>In a project:</strong> open the project and click the <strong>Timesheets</strong> tab (it may be under <strong>More</strong>). The report covers that project.</li>
+  <li><strong>Across projects:</strong> click <strong>Apps</strong> in the sidebar, then <strong>Lifeboat Timesheets</strong>. The report covers every project you can see.</li>
+  <li><strong>On a dashboard:</strong> open a dashboard, click <strong>Edit</strong>, then <strong>Add gadget</strong>, and search for <strong>Lifeboat Timesheets</strong>. The gadget shows this week, last week, this month or last month.</li>
+</ul>
+<h2>Build the report</h2>
+<ol>
+  <li>Pick a <strong>Period</strong> (this week, last week, this month, last month), or set <strong>From</strong> and <strong>To</strong> dates for up to 62 days. <strong>Previous</strong> and <strong>Next</strong> move by the same length.</li>
+  <li>Choose the <strong>Rows</strong>: Person, Person → work item, Work item, or Project.</li>
+  <li>Choose the <strong>Columns</strong>: Days or Weeks. Ranges longer than 14 days use weeks unless you pick Days.</li>
+  <li>Optional: pick <strong>People</strong>, change <strong>Week starts</strong>, show time as <strong>1h 30m</strong> or <strong>1.5</strong> hours, or narrow the report with a JQL <strong>Filter</strong> such as <code>sprint in openSprints()</code> and click <strong>Apply</strong>.</li>
+</ol>
+<h2>Export</h2>
+<ul>
+  <li><strong>Export table</strong> gives the timesheet as CSV, in decimal hours, with totals.</li>
+  <li><strong>Export worklogs</strong> gives every worklog as CSV: date, person, work item, summary, hours and comment.</li>
+</ul>
+<p>Select all, copy, and paste into Excel or Google Sheets, or save it as a .csv file.</p>
+<h2>What you see</h2>
+<ul>
+  <li>The report uses Jira's own permissions: people only see time on work items they can browse, and worklogs restricted to a group or role are only shown to its members.</li>
+  <li>Each worklog counts on the day it was started, in the time zone of the person who logged it.</li>
+  <li>A report includes up to 300 work items. If there are more, a message asks you to narrow the dates or add a filter.</li>
+</ul>
+<h2>Where your data is stored</h2>
+<p>Lifeboat Timesheets stores nothing. It reads work items and worklogs from Jira when you open the report, as you, and shows them in your browser. Nothing leaves Atlassian.</p>
+
+<footer>Lifeboat · Apps for Atlassian Cloud, built on Forge · <a href="support.html">Support</a></footer>
+</main>
+</body>
+</html>
