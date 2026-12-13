@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lifeboat Standup for Jira guide | Lifeboat</title>
+<meta name="description" content="Lifeboat apps for Atlassian Confluence and Jira, built on Forge.">
+<style>
+:root{color-scheme:light dark;--bg:#ffffff;--ink:#14171c;--muted:#5a6472;--line:#e3e7ec;--navy:#13315C}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1720;--ink:#e8edf3;--muted:#9aa7b6;--line:#26313d;--navy:#9fb8dc}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+main{max-width:720px;margin:0 auto;padding:40px 20px 64px}
+a{color:var(--navy)}
+header{display:flex;gap:16px;align-items:center;margin-bottom:24px}
+header a{text-decoration:none;color:inherit;display:flex;gap:14px;align-items:center}
+header strong{font-size:22px}
+nav{display:flex;flex-wrap:wrap;gap:6px 18px;padding:10px 0;border-block:1px solid var(--line);margin-bottom:32px}
+nav a{font-weight:600;text-decoration:none;padding:8px 0}
+h1{font-size:36px;line-height:1.1;margin:0 0 6px}
+h2{font-size:22px;margin:28px 0 6px}
+.date{color:var(--muted);font-size:14px;margin:0 0 18px}
+ol{padding-left:1.3em}li{margin-bottom:8px}
+code{font-size:14px;overflow-wrap:anywhere}
+footer{margin-top:48px;color:var(--muted);font-size:14px;border-top:1px solid var(--line);padding-top:16px}
+.cards{display:grid;gap:16px}
+.card{border:1px solid var(--line);border-radius:10px;padding:18px}
+.card h2{margin-top:0}
+</style>
+</head>
+<body>
+<main>
+<header><a href="index.html"><svg width="44" height="44" viewBox="0 0 144 144" aria-hidden="true"><rect width="144" height="144" rx="28" fill="#13315C"/><g transform="translate(72 72)"><circle r="44" fill="none" stroke="#fff" stroke-width="22"/><circle r="44" fill="none" stroke="#F2542D" stroke-width="22" stroke-dasharray="34.56 34.56" stroke-dashoffset="17.28"/></g></svg><strong>Lifeboat</strong></a></header>
+<nav aria-label="Site"><a href="index.html">Apps</a><a href="cql-search.html">CQL Search guide</a><a href="bulk-actions.html">Bulk Actions guide</a><a href="bdd-scenarios.html">BDD Scenarios guide</a><a href="trophies.html">Trophies guide</a><a href="qanda.html">Q&amp;A guide</a><a href="rtl.html">RTL guide</a><a href="icons.html">Icons guide</a><a href="csv-table.html">CSV Table guide</a><a href="page-approvals.html">Page Approvals guide</a><a href="epic-progress.html">Epic Progress guide</a><a href="planning-poker.html">Planning Poker guide</a><a href="calendar.html">Calendar guide</a><a href="retrospectives.html">Retrospectives guide</a><a href="timesheets.html">Timesheets guide</a><a href="standup.html">Standup guide</a><a href="privacy.html">Privacy policy</a><a href="security.html">Security</a><a href="eula.html">Licence agreement</a><a href="support.html">Support</a><a href="support-policy.html">Support policy</a></nav>
+<h1>Lifeboat Standup for Jira</h1>
+<p class="date">User guide</p>
+<p>Lifeboat Standup gives each Jira project a daily standup board. Everyone posts what they did yesterday, what they will do today and anything blocking them, so the team can catch up in a minute, even across time zones.</p>
+<h2>Post your update</h2>
+<ol>
+  <li>Open your project and click the <strong>Standup</strong> tab (it may be under <strong>More</strong>).</li>
+  <li>Fill in <strong>Yesterday</strong>, <strong>Today</strong> and, if something is in your way, <strong>Blockers</strong>.</li>
+  <li>Click <strong>Post update</strong>. You can change it later with <strong>Update</strong>, or remove it with <strong>Delete my update</strong>.</li>
+</ol>
+<p>Beside the form, <strong>Your recent work items</strong> lists your open work and anything you finished in the last 3 days, so you don't have to search for it.</p>
+<h2>Read the team's updates</h2>
+<ul>
+  <li>Updates from the rest of the team appear under <strong>Team</strong>. Anyone with a blocker is shown first, marked <strong>Blocked</strong>.</li>
+  <li>The page refreshes every few seconds while it is open.</li>
+  <li>Use <strong>Previous day</strong>, <strong>Next day</strong> or the date picker to look back.</li>
+  <li>Click <strong>Copy summary</strong> for a plain-text summary, blockers first, to paste into Slack, Teams, Confluence or an email.</li>
+</ul>
+<h2>Limits</h2>
+<ul>
+  <li>Each box holds up to 1,000 characters.</li>
+  <li>You can add or change your update for today and the previous 6 days.</li>
+  <li>Updates are deleted after 90 days.</li>
+</ul>
+<h2>Where your data is stored</h2>
+<p>Updates and the Atlassian account ID of the person who wrote each one are stored in Atlassian's Forge storage for your site. Names and work items are read from Jira as you when the page opens and are not stored. Updates older than 90 days are deleted, and updates from closed accounts are removed daily. Nothing leaves Atlassian.</p>
+
+<footer>Lifeboat · Apps for Atlassian Cloud, built on Forge · <a href="support.html">Support</a></footer>
+</main>
+</body>
+</html>
