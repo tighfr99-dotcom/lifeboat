@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LEGACY apps checklist for Atlassian admins | Lifeboat</title>
+<meta name="description" content="Atlassian ends support for its Connect app framework on 31 January 2027. In Atlassian Administration, private and custom apps still built on Connect...">
+<link rel="canonical" href="https://tighfr99-dotcom.github.io/lifeboat/legacy-apps.html">
+<style>
+:root{color-scheme:light dark;--bg:#ffffff;--ink:#14171c;--muted:#5a6472;--line:#e3e7ec;--navy:#13315C}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1720;--ink:#e8edf3;--muted:#9aa7b6;--line:#26313d;--navy:#9fb8dc}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+main{max-width:720px;margin:0 auto;padding:40px 20px 64px}
+a{color:var(--navy)}
+header{display:flex;gap:16px;align-items:center;margin-bottom:24px}
+header a{text-decoration:none;color:inherit;display:flex;gap:14px;align-items:center}
+header strong{font-size:22px}
+nav{display:flex;flex-wrap:wrap;gap:6px 18px;padding:10px 0;border-block:1px solid var(--line);margin-bottom:32px}
+nav a{font-weight:600;text-decoration:none;padding:8px 0}
+h1{font-size:36px;line-height:1.1;margin:0 0 6px}
+h2{font-size:22px;margin:28px 0 6px}
+.date{color:var(--muted);font-size:14px;margin:0 0 18px}
+ol{padding-left:1.3em}li{margin-bottom:8px}
+code{font-size:14px;overflow-wrap:anywhere}
+footer{margin-top:48px;color:var(--muted);font-size:14px;border-top:1px solid var(--line);padding-top:16px}
+.cards{display:grid;gap:16px}
+.card{border:1px solid var(--line);border-radius:10px;padding:18px}
+.card h2{margin-top:0}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+</style>
+</head>
+<body>
+<main>
+<header><a href="index.html"><svg width="44" height="44" viewBox="0 0 144 144" aria-hidden="true"><rect width="144" height="144" rx="28" fill="#13315C"/><g transform="translate(72 72)"><circle r="44" fill="none" stroke="#fff" stroke-width="22"/><circle r="44" fill="none" stroke="#F2542D" stroke-width="22" stroke-dasharray="34.56 34.56" stroke-dashoffset="17.28"/></g></svg><strong>Lifeboat</strong></a></header>
+<nav aria-label="Site"><a href="index.html">Apps</a><a href="switching.html">Switching from Connect</a><a href="services.html">Forge migration service</a><a href="legacy-apps.html">LEGACY apps checklist</a><a href="cql-search.html">CQL Search guide</a><a href="bulk-actions.html">Bulk Actions guide</a><a href="bdd-scenarios.html">BDD Scenarios guide</a><a href="trophies.html">Trophies guide</a><a href="qanda.html">Q&amp;A guide</a><a href="rtl.html">RTL guide</a><a href="icons.html">Icons guide</a><a href="csv-table.html">CSV Table guide</a><a href="page-approvals.html">Page Approvals guide</a><a href="epic-progress.html">Epic Progress guide</a><a href="planning-poker.html">Planning Poker guide</a><a href="calendar.html">Calendar guide</a><a href="retrospectives.html">Retrospectives guide</a><a href="timesheets.html">Timesheets guide</a><a href="standup.html">Standup guide</a><a href="privacy.html">Privacy policy</a><a href="security.html">Security</a><a href="eula.html">Licence agreement</a><a href="support.html">Support</a><a href="support-policy.html">Support policy</a><a href="service-terms.html">Service terms</a></nav>
+<h1>Your Connect app says LEGACY. What now?</h1>
+<p class="date">A checklist for Jira and Confluence Cloud admins · Updated 14 December 2026</p>
+<p>Atlassian ends support for its Connect app framework on 31 January 2027. In Atlassian Administration, private and custom apps still built on Connect are marked <strong>LEGACY</strong>. This page explains what that means and how to deal with each app before the deadline.</p>
+
+<h2>What the LEGACY label means</h2>
+<ul>
+  <li>The app was built on Connect, Atlassian's older app framework.</li>
+  <li>After 31 January 2027, Atlassian no longer supports Connect. Atlassian says apps left on it "may stop working properly". Apart from critical security fixes, Connect gets no further security updates, and features can be removed at short notice.</li>
+  <li>Atlassian will not rewrite or fix your private app for you.</li>
+  <li>Atlassian has not said that apps will be switched off on that date, or what happens to their data. Don't plan on it carrying on.</li>
+</ul>
+<p>Apps from the Atlassian Marketplace are different. Their vendors are moving them to Forge, and you don't need to do anything yet. If a Marketplace app you use has no Forge version, see <a href="switching.html">Switching from Connect</a>.</p>
+
+<h2>Checklist</h2>
+<ol>
+  <li><strong>Find your LEGACY apps.</strong> Go to <a href="https://admin.atlassian.com">admin.atlassian.com</a>, open your organisation, and find the <em>Connected apps</em> page. Apps marked LEGACY are the ones to deal with. Use <em>View app details</em> to see who built each one.</li>
+  <li><strong>Write down what each app does.</strong> Note which problem it solves, who uses it, and how often. Ten minutes per app is enough.</li>
+  <li><strong>Check whether you still need it.</strong> Jira and Confluence have gained a lot of built-in features since many custom apps were written: automation, custom fields, page statuses, dashboards. Some apps can simply be retired.</li>
+  <li><strong>Remove the ones you don't need.</strong> Tell users first, then uninstall before 31 January 2027.</li>
+  <li><strong>For the rest, contact whoever built the app.</strong> That could be your own team, a contractor or a partner. They need to rebuild it on Forge.</li>
+  <li><strong>If nobody can rebuild it,</strong> bring in outside help. That can be an Atlassian Solution Partner or a specialist such as us (see below).</li>
+</ol>
+
+<h2>What a Forge rebuild involves</h2>
+<ul>
+  <li>Forge apps run on Atlassian's own infrastructure. There's no server for you to host, patch or pay for.</li>
+  <li>Most screens, panels, macros and project pages have a direct Forge equivalent.</li>
+  <li>If the app's data lives in its own database, it has to be moved into Forge storage, or the new app has to call your system.</li>
+  <li>The rebuilt app is installed from your own Atlassian developer account, so your company owns it.</li>
+</ul>
+
+<h2>Need help with a rebuild?</h2>
+<p>Lifeboat rebuilds custom Connect apps on Forge for a fixed price. Send us the source code or a screen recording and we'll reply with a free written assessment and quote within 2 business days. Small apps cost $1,900 and take about a week. See <a href="services.html">Forge migration service</a> for packages and terms.</p>
+<p><a href="https://tighfr99.atlassian.net/servicedesk/customer/portal/1"><strong>Request a free assessment</strong></a></p>
+<p class="date">Source: Atlassian, <a href="https://developer.atlassian.com/platform/adopting-forge-from-connect/connect-end-of-support-private-apps/">Connect End of Support: What it means for private/custom apps</a>.</p>
+
+<footer>Lifeboat · Apps for Atlassian Cloud, built on Forge · <a href="support.html">Support</a></footer>
+</main>
+</body>
+</html>
