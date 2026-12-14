@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moving from Data Center? Rebuild your custom apps on Forge | Lifeboat</title>
+<meta name="description" content="Atlassian Data Center licences become read-only on 28 March 2029, so most Data Center customers are planning a move to Cloud. Many of them run in-house...">
+<link rel="canonical" href="https://tighfr99-dotcom.github.io/lifeboat/data-center-custom-apps.html">
+<style>
+:root{color-scheme:light dark;--bg:#ffffff;--ink:#14171c;--muted:#5a6472;--line:#e3e7ec;--navy:#13315C}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1720;--ink:#e8edf3;--muted:#9aa7b6;--line:#26313d;--navy:#9fb8dc}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+main{max-width:720px;margin:0 auto;padding:40px 20px 64px}
+a{color:var(--navy)}
+header{display:flex;gap:16px;align-items:center;margin-bottom:24px}
+header a{text-decoration:none;color:inherit;display:flex;gap:14px;align-items:center}
+header strong{font-size:22px}
+nav{display:flex;flex-wrap:wrap;gap:6px 18px;padding:10px 0;border-block:1px solid var(--line);margin-bottom:32px}
+nav a{font-weight:600;text-decoration:none;padding:8px 0}
+h1{font-size:36px;line-height:1.1;margin:0 0 6px}
+h2{font-size:22px;margin:28px 0 6px}
+.date{color:var(--muted);font-size:14px;margin:0 0 18px}
+ol{padding-left:1.3em}li{margin-bottom:8px}
+code{font-size:14px;overflow-wrap:anywhere}
+footer{margin-top:48px;color:var(--muted);font-size:14px;border-top:1px solid var(--line);padding-top:16px}
+.cards{display:grid;gap:16px}
+.card{border:1px solid var(--line);border-radius:10px;padding:18px}
+.card h2{margin-top:0}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+</style>
+</head>
+<body>
+<main>
+<header><a href="index.html"><svg width="44" height="44" viewBox="0 0 144 144" aria-hidden="true"><rect width="144" height="144" rx="28" fill="#13315C"/><g transform="translate(72 72)"><circle r="44" fill="none" stroke="#fff" stroke-width="22"/><circle r="44" fill="none" stroke="#F2542D" stroke-width="22" stroke-dasharray="34.56 34.56" stroke-dashoffset="17.28"/></g></svg><strong>Lifeboat</strong></a></header>
+<nav aria-label="Site"><a href="index.html">Apps</a><a href="switching.html">Switching from Connect</a><a href="services.html">Forge migration service</a><a href="legacy-apps.html">LEGACY apps checklist</a><a href="data-center-custom-apps.html">Data Center custom apps</a><a href="cql-search.html">CQL Search guide</a><a href="bulk-actions.html">Bulk Actions guide</a><a href="bdd-scenarios.html">BDD Scenarios guide</a><a href="trophies.html">Trophies guide</a><a href="qanda.html">Q&amp;A guide</a><a href="rtl.html">RTL guide</a><a href="icons.html">Icons guide</a><a href="csv-table.html">CSV Table guide</a><a href="page-approvals.html">Page Approvals guide</a><a href="epic-progress.html">Epic Progress guide</a><a href="planning-poker.html">Planning Poker guide</a><a href="calendar.html">Calendar guide</a><a href="retrospectives.html">Retrospectives guide</a><a href="timesheets.html">Timesheets guide</a><a href="standup.html">Standup guide</a><a href="privacy.html">Privacy policy</a><a href="security.html">Security</a><a href="eula.html">Licence agreement</a><a href="support.html">Support</a><a href="support-policy.html">Support policy</a><a href="service-terms.html">Service terms</a></nav>
+<h1>Moving Jira or Confluence from Data Center to Cloud? Your custom apps need rebuilding.</h1>
+<p class="date">For Atlassian admins and IT teams · Updated 14 December 2026</p>
+<p>Atlassian Data Center licences become read-only on 28 March 2029, so most Data Center customers are planning a move to Cloud. Many of them run in-house plugins: a custom field, a workflow step, an internal integration or a report that someone built years ago. Those plugins do not work on Cloud. They have to be rebuilt as Forge apps, and that work often turns out to be what is holding up the whole migration.</p>
+
+<h2>Why custom plugins don't move</h2>
+<ul>
+  <li>Data Center plugins run inside your own server and use Jira's or Confluence's internal Java code. Cloud doesn't let any app do that.</li>
+  <li>Atlassian's migration tools move your data, users and Marketplace apps that have a Cloud version. They don't touch plugins your company built itself.</li>
+  <li>On Cloud, custom apps are built on Forge, Atlassian's app platform. Forge apps run on Atlassian's own infrastructure, so you don't host or patch anything.</li>
+</ul>
+
+<h2>What to do</h2>
+<ol>
+  <li><strong>List your custom plugins.</strong> In Data Center, go to <em>Administration → Manage apps</em> and look for apps that aren't from the Marketplace. Those are usually your in-house ones.</li>
+  <li><strong>Note what each one does and who relies on it.</strong> Some can be replaced by built-in Cloud features such as automation, forms or dashboards.</li>
+  <li><strong>Check the Marketplace</strong> for a Cloud app that already does the job.</li>
+  <li><strong>For the rest, plan a Forge rebuild.</strong> Rebuild before the move so users have the Cloud version on day one.</li>
+</ol>
+
+<h2>How Lifeboat helps</h2>
+<p>We rebuild custom plugins as Forge apps for a fixed price. Send us the plugin's source code, or a screen recording of what it does, and we'll reply with a free written assessment and quote within 2 business days.</p>
+<ul>
+  <li>Small apps (1 to 3 parts, such as a panel, a project page or a macro) cost $1,900 and take about a week.</li>
+  <li>You get the source code, tests, deploy steps and 30 days of fixes.</li>
+  <li>We never need admin access to your live site. You deploy under your own Atlassian developer account.</li>
+</ul>
+<p>See <a href="services.html">our packages and terms</a>, or <a href="https://tighfr99.atlassian.net/servicedesk/customer/portal/1"><strong>request a free assessment</strong></a>.</p>
+<p class="date">Source: Atlassian, <a href="https://www.atlassian.com/blog/developers/from-data-center-to-cloud-the-next-chapter-for-marketplace-apps">From Data Center to Cloud: the next chapter for Marketplace apps</a>.</p>
+
+<footer>Lifeboat · Apps for Atlassian Cloud, built on Forge · <a href="support.html">Support</a></footer>
+</main>
+</body>
+</html>
