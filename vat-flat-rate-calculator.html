@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VAT threshold and Flat Rate Scheme calculator 2026 | Lifeboat</title>
+<meta name="description" content="Check whether you&#x27;ve gone over the £90,000 VAT registration threshold, and whether the Flat Rate Scheme would cost you less than standard VAT. Nothing...">
+<link rel="canonical" href="https://lifeboat-apps.com/vat-flat-rate-calculator.html">
+<style>
+:root{color-scheme:light dark;--bg:#ffffff;--ink:#14171c;--muted:#5a6472;--line:#e3e7ec;--navy:#13315C}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1720;--ink:#e8edf3;--muted:#9aa7b6;--line:#26313d;--navy:#9fb8dc}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+main{max-width:720px;margin:0 auto;padding:40px 20px 64px}
+a{color:var(--navy)}
+header{display:flex;gap:16px;align-items:center;margin-bottom:24px}
+header a{text-decoration:none;color:inherit;display:flex;gap:14px;align-items:center}
+header strong{font-size:22px}
+nav{display:flex;flex-wrap:wrap;gap:6px 18px;padding:10px 0;border-block:1px solid var(--line);margin-bottom:32px}
+nav a{font-weight:600;text-decoration:none;padding:8px 0}
+h1{font-size:36px;line-height:1.1;margin:0 0 6px}
+h2{font-size:22px;margin:28px 0 6px}
+.date{color:var(--muted);font-size:14px;margin:0 0 18px}
+ol{padding-left:1.3em}li{margin-bottom:8px}
+code{font-size:14px;overflow-wrap:anywhere}
+footer{margin-top:48px;color:var(--muted);font-size:14px;border-top:1px solid var(--line);padding-top:16px}
+.cards{display:grid;gap:16px}
+.card{border:1px solid var(--line);border-radius:10px;padding:18px}
+.card h2{margin-top:0}
+.hero{font-size:19px;color:var(--ink)}
+.cta{display:inline-block;background:var(--navy);color:var(--bg);padding:10px 16px;border-radius:8px;font-weight:600;text-decoration:none}
+.three{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin:24px 0 8px}
+.calc{border:1px solid var(--line);border-radius:10px;padding:18px;margin:18px 0;background:#f7f9fc}.calc label{display:block;font-weight:600;margin:0 0 12px}.calc input,.calc select{display:block;width:100%;max-width:260px;margin-top:6px;padding:8px;font-size:16px;border:1px solid var(--line);border-radius:6px}.calc table{margin-top:14px;background:#fff}table{border-collapse:collapse;width:100%;font-size:15px}th,td{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+</style>
+</head>
+<body>
+<main>
+<header><a href="index.html"><svg width="44" height="44" viewBox="0 0 144 144" aria-hidden="true"><rect width="144" height="144" rx="28" fill="#13315C"/><g transform="translate(72 72)"><circle r="44" fill="none" stroke="#fff" stroke-width="22"/><circle r="44" fill="none" stroke="#F2542D" stroke-width="22" stroke-dasharray="34.56 34.56" stroke-dashoffset="17.28"/></g></svg><strong>Lifeboat</strong></a></header>
+<nav aria-label="Site"><a href="index.html">Apps</a><a href="services.html">Migration service</a><a href="products.html">Templates and kits</a><a href="guides.html">Guides</a><a href="support.html">Support</a></nav>
+<h1>VAT threshold and Flat Rate Scheme calculator</h1>
+<p class="date">Free calculator · UK · Updated 21 December 2026</p>
+<p>Check whether you've gone over the £90,000 VAT registration threshold, and whether the Flat Rate Scheme would cost you less than standard VAT. Nothing you type leaves this page.</p>
+
+<h2>Have I gone over the threshold?</h2>
+<div class="calc" id="th">
+  <label>Your VAT-taxable sales in the last 12 months, VAT excluded (£)<input type="number" id="r12" value="95212" min="0"></label>
+  <label>Sales you expect in the next 30 days alone (£)<input type="number" id="n30" value="9000" min="0"></label>
+  <table>
+    <tr><td><strong>Do you need to register?</strong></td><td><strong id="reg"></strong></td></tr>
+    <tr><td>Headroom left under £90,000</td><td id="room"></td></tr>
+  </table>
+  <p class="date">Check the rolling total at the end of every month. Leave out VAT-exempt sales.</p>
+</div>
+
+<h2>Would the Flat Rate Scheme save me money?</h2>
+<div class="calc" id="fr">
+  <label>Business type<select id="sector"></select></label>
+  <label>Sales for a year, VAT excluded (£)<input type="number" id="sales" value="95000" min="0"></label>
+  <label>Goods bought for the business in a year, VAT included (£)<input type="number" id="goods" value="600" min="0"></label>
+  <label>All costs with VAT on them in a year, VAT included (£)<input type="number" id="costs" value="6000" min="0"></label>
+  <label>In your first year of VAT registration?<select id="first"><option value="1">Yes</option><option value="0">No</option></select></label>
+  <table>
+    <tr><td>Limited cost business (16.5%)?</td><td id="lcb"></td></tr>
+    <tr><td>Your flat rate</td><td id="rate"></td></tr>
+    <tr><td>VAT you'd pay on the Flat Rate Scheme</td><td id="vfr"></td></tr>
+    <tr><td>VAT you'd pay with standard VAT</td><td id="vst"></td></tr>
+    <tr><td><strong>The Flat Rate Scheme saves you</strong></td><td><strong id="save"></strong></td></tr>
+    <tr><td>Can you join?</td><td id="join"></td></tr>
+  </table>
+</div>
+<h2>The rules in short</h2>
+<ul>
+  <li>Register if your taxable sales in the last 12 months went over £90,000 (tell HMRC within 30 days of the month end), or if you expect to go over it in the next 30 days alone (register straight away).</li>
+  <li>On the Flat Rate Scheme you pay a fixed percentage of your VAT-inclusive sales and reclaim no VAT on costs, except some capital items. You get 1% off in your first year of registration.</li>
+  <li>If you spend less than 2% of turnover, or under £1,000 a year, on goods, you're a limited cost business and pay 16.5%.</li>
+  <li>You can join if you expect sales up to £150,000 (VAT excluded) in the next year, and must leave above £230,000 (VAT included).</li>
+</ul>
+<p><a href="https://lifeboat-apps.com/products.html"><strong>VAT Threshold and Flat Rate Calculator (£12)</strong></a>: a month-by-month rolling 12-month tracker with warnings, the Flat Rate comparison, and what registering does to your prices and profit.</p>
+<p class="date">A guide only, not tax advice.</p>
+<div class="calc" id="signup">
+<h2 style="margin-top:0">Get a reminder before each HMRC deadline</h2>
+<p>One short email before 31 January, 31 July and each quarterly update, with what to check and pay. Free. Unsubscribe any time.</p>
+<form method="POST" action="https://745e5746.sibforms.com/serve/MUIFAIwZN9xcO-ZwPWRQCWYUCPoi871J6eX5y9BTlNmKHRS33gkvKItZV7yNVd-h9MSvJoU9jmchfCXZjo-fZHLmIuqC4dZHFtCCvC3KT4JmwkvGL6Uc-snhbYOeUfLuUc9Oh_nGDoXyLs-sCRM96-trNwL5rf8y1PkK6sjvIxNu4czTXcYYKbPWixZtmocytnnSFvOpzvJCaVMVPA" target="_blank">
+<label>Your email<input type="email" name="EMAIL" required autocomplete="email"></label>
+<input type="text" name="email_address_check" value="" style="display:none" tabindex="-1" autocomplete="off">
+<input type="hidden" name="locale" value="en">
+<button type="submit" style="padding:10px 18px;font-size:16px;border-radius:6px;border:0;background:#1d4ed8;color:#fff;cursor:pointer">Send me reminders</button>
+</form>
+<p class="date">We'll email you a link to confirm. Emails are sent with Brevo. See our <a href="privacy.html">privacy notice</a>.</p>
+</div>
+<script>
+(function(){
+  var S=[["Accountancy or book-keeping", 0.145], ["Advertising", 0.11], ["Agricultural services", 0.11], ["Any other activity not listed elsewhere", 0.12], ["Architect, civil and structural engineer or surveyor", 0.145], ["Boarding or care of animals", 0.12], ["Business services not listed elsewhere", 0.12], ["Catering services including restaurants and takeaways", 0.125], ["Computer and IT consultancy or data processing", 0.145], ["Computer repair services", 0.105], ["Entertainment or journalism", 0.125], ["Estate agency or property management services", 0.12], ["Farming or agriculture not listed elsewhere", 0.065], ["Film, radio, television or video production", 0.13], ["Financial services", 0.135], ["Forestry or fishing", 0.105], ["General building or construction services", 0.095], ["Hairdressing or other beauty treatment services", 0.13], ["Hiring or renting goods", 0.095], ["Hotel or accommodation", 0.105], ["Investigation or security", 0.12], ["Labour-only building or construction services", 0.145], ["Laundry or dry-cleaning services", 0.12], ["Lawyer or legal services", 0.145], ["Library, archive, museum or other cultural activity", 0.095], ["Management consultancy", 0.14], ["Manufacturing fabricated metal products", 0.105], ["Manufacturing food", 0.09], ["Manufacturing not listed elsewhere", 0.095], ["Manufacturing yarn, textiles or clothing", 0.09], ["Membership organisation", 0.08], ["Mining or quarrying", 0.1], ["Packaging", 0.09], ["Photography", 0.11], ["Post offices", 0.05], ["Printing", 0.085], ["Publishing", 0.11], ["Pubs", 0.065], ["Real estate activity not listed elsewhere", 0.14], ["Repairing personal or household goods", 0.1], ["Repairing vehicles", 0.085], ["Retailing food, confectionery, tobacco, newspapers or children's clothing", 0.04], ["Retailing pharmaceuticals, medical goods, cosmetics or toiletries", 0.08], ["Retailing not listed elsewhere", 0.075], ["Retailing vehicles or fuel", 0.065], ["Secretarial services", 0.13], ["Social work", 0.11], ["Sport or recreation", 0.085], ["Transport or storage, including couriers, freight, removals and taxis", 0.1], ["Travel agency", 0.105], ["Veterinary medicine", 0.11], ["Wholesaling agricultural products", 0.08], ["Wholesaling food", 0.075], ["Wholesaling not listed elsewhere", 0.085]];
+  var g=new Intl.NumberFormat('en-GB',{style:'currency',currency:'GBP',maximumFractionDigits:0}), M=Math.max;
+  var sel=document.getElementById('sector');
+  S.forEach(function(s){ var o=document.createElement('option'); o.value=s[1]; o.textContent=s[0]+' ('+(s[1]*100).toFixed(1)+'%)'; if(s[0].indexOf('Computer and IT')===0) o.selected=true; sel.appendChild(o); });
+  function v(id){ var x=parseFloat(document.getElementById(id).value); return isNaN(x)||x<0?0:x; }
+  function set(id,t){ document.getElementById(id).textContent=t; }
+  function th(){
+    var r=v('r12'), n=v('n30');
+    set('reg', r>90000 ? 'Yes: register within 30 days of the end of the month you went over' : (n>90000 ? 'Yes: register now (next 30 days alone over £90,000)' : (r>=76500 ? 'Not yet, but you are within 15% of the threshold' : 'No')));
+    set('room', g.format(M(0,90000-r)));
+  }
+  function fr(){
+    var sales=v('sales'), goods=v('goods'), costs=v('costs'), first=document.getElementById('first').value==='1';
+    var inc=sales*1.2, lcb=goods<inc*0.02||goods<1000, rate=(lcb?0.165:parseFloat(sel.value))-(first?0.01:0);
+    var vfr=inc*rate, vst=sales*0.2-costs/6;
+    set('lcb', lcb?'Yes':'No'); set('rate',(rate*100).toFixed(1)+'%'); set('vfr',g.format(vfr)); set('vst',g.format(vst));
+    var d=vst-vfr; set('save', d>=0?g.format(d)+' a year':'Nothing: standard VAT is '+g.format(-d)+' cheaper');
+    set('join', sales<=150000?'Yes':'No: expected sales over £150,000');
+  }
+  document.querySelectorAll('#th input').forEach(function(i){ i.addEventListener('input',th); });
+  document.querySelectorAll('#fr input,#fr select').forEach(function(i){ i.addEventListener('input',fr); i.addEventListener('change',fr); });
+  th(); fr();
+})();
+</script>
+
+<footer><p>Lifeboat · Apps and migrations for Atlassian Cloud, built on Forge · <a href="mailto:support@lifeboat-apps.com">support@lifeboat-apps.com</a></p><p class="flinks"><a href="switching.html">Switching from Connect</a> · <a href="legacy-apps.html">LEGACY apps checklist</a> · <a href="data-center-custom-apps.html">Data Center custom apps</a> · <a href="privacy.html">Privacy</a> · <a href="security.html">Security</a> · <a href="eula.html">Licence agreement</a> · <a href="support-policy.html">Support policy</a> · <a href="service-terms.html">Service terms</a></p></footer>
+</main>
+</body>
+</html>
