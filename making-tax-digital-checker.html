@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Making Tax Digital checker: when do I have to join MTD for Income Tax? | Lifeboat</title>
+<meta name="description" content="Find out when Making Tax Digital for Income Tax starts for you, and your quarterly update deadlines. It&#x27;s based on your qualifying income: your...">
+<link rel="canonical" href="https://lifeboat-apps.com/making-tax-digital-checker.html">
+<style>
+:root{color-scheme:light dark;--bg:#ffffff;--ink:#14171c;--muted:#5a6472;--line:#e3e7ec;--navy:#13315C}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1720;--ink:#e8edf3;--muted:#9aa7b6;--line:#26313d;--navy:#9fb8dc}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+main{max-width:720px;margin:0 auto;padding:40px 20px 64px}
+a{color:var(--navy)}
+header{display:flex;gap:16px;align-items:center;margin-bottom:24px}
+header a{text-decoration:none;color:inherit;display:flex;gap:14px;align-items:center}
+header strong{font-size:22px}
+nav{display:flex;flex-wrap:wrap;gap:6px 18px;padding:10px 0;border-block:1px solid var(--line);margin-bottom:32px}
+nav a{font-weight:600;text-decoration:none;padding:8px 0}
+h1{font-size:36px;line-height:1.1;margin:0 0 6px}
+h2{font-size:22px;margin:28px 0 6px}
+.date{color:var(--muted);font-size:14px;margin:0 0 18px}
+ol{padding-left:1.3em}li{margin-bottom:8px}
+code{font-size:14px;overflow-wrap:anywhere}
+footer{margin-top:48px;color:var(--muted);font-size:14px;border-top:1px solid var(--line);padding-top:16px}
+.cards{display:grid;gap:16px}
+.card{border:1px solid var(--line);border-radius:10px;padding:18px}
+.card h2{margin-top:0}
+.hero{font-size:19px;color:var(--ink)}
+.cta{display:inline-block;background:var(--navy);color:var(--bg);padding:10px 16px;border-radius:8px;font-weight:600;text-decoration:none}
+.three{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin:24px 0 8px}
+.calc{border:1px solid var(--line);border-radius:10px;padding:18px;margin:18px 0;background:#f7f9fc}.calc label{display:block;font-weight:600;margin:0 0 12px}.calc input,.calc select{display:block;width:100%;max-width:260px;margin-top:6px;padding:8px;font-size:16px;border:1px solid var(--line);border-radius:6px}.calc table{margin-top:14px;background:#fff}table{border-collapse:collapse;width:100%;font-size:15px}th,td{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+</style>
+</head>
+<body>
+<main>
+<header><a href="index.html"><svg width="44" height="44" viewBox="0 0 144 144" aria-hidden="true"><rect width="144" height="144" rx="28" fill="#13315C"/><g transform="translate(72 72)"><circle r="44" fill="none" stroke="#fff" stroke-width="22"/><circle r="44" fill="none" stroke="#F2542D" stroke-width="22" stroke-dasharray="34.56 34.56" stroke-dashoffset="17.28"/></g></svg><strong>Lifeboat</strong></a></header>
+<nav aria-label="Site"><a href="index.html">Apps</a><a href="services.html">Migration service</a><a href="calculators.html">Free calculators</a><a href="products.html">Templates and kits</a><a href="guides.html">Guides</a><a href="support.html">Support</a></nav>
+<h1>Making Tax Digital checker</h1>
+<p class="date">Free checker · sole traders and landlords · Updated 21 December 2026</p>
+<p>Find out when Making Tax Digital for Income Tax starts for you, and your quarterly update deadlines. It's based on your <strong>qualifying income</strong>: your self-employed sales plus your gross rent, before costs. Nothing you type leaves this page.</p>
+<div class="calc" id="mt">
+  <label>Self-employed sales (turnover), all businesses (£)<input type="number" id="se" value="24000" min="0"></label>
+  <label>Rent received, all UK and overseas lettings, before costs (£)<input type="number" id="rent" value="14000" min="0"></label>
+  <label>Tax year these figures are for<select id="yr"><option value="2024">2024/25</option><option value="2025" selected>2025/26</option><option value="2026">2026/27</option></select></label>
+  <table>
+    <tr><td>Qualifying income</td><td id="qi"></td></tr>
+    <tr><td><strong>Do you have to join?</strong></td><td><strong id="res"></strong></td></tr>
+  </table>
+  <h2 id="qh">Your quarterly update deadlines</h2>
+  <table id="q"></table>
+</div>
+<h2>The rules in short</h2>
+<ul>
+  <li>From 6 April 2026 if qualifying income in 2024/25 was over £50,000; from 6 April 2027 if over £30,000 in 2025/26; from 6 April 2028 if over £20,000 in 2026/27.</li>
+  <li>Qualifying income is turnover and gross rent added together, not profit. Salary, pensions, dividends and interest don't count. Joint owners count their share of the rent.</li>
+  <li>You keep digital records in MTD-compatible software and send a cumulative update each quarter, by the 7th of the month after each quarter ends, then a tax return by 31 January as now.</li>
+</ul>
+<p>Read more: <a href="making-tax-digital-quarterly-updates.html">how quarterly updates work</a>.</p>
+<p><a href="https://tighboat.gumroad.com/l/mtd-quarterly-tracker"><strong>MTD Quarterly Tracker 2026/27 (£19)</strong></a>: keep the records by quarter, with running totals in the categories HMRC asks for, ready to copy into bridging software.</p>
+<p class="date">A guide only, not tax advice. Some people are exempt or can apply to be; check GOV.UK.</p>
+<div class="calc" id="signup">
+<h2 style="margin-top:0">Get a reminder before each HMRC deadline</h2>
+<p>One short email before 31 January, 31 July and each quarterly update, with what to check and pay. Free. Unsubscribe any time.</p>
+<form method="POST" action="https://745e5746.sibforms.com/serve/MUIFAIwZN9xcO-ZwPWRQCWYUCPoi871J6eX5y9BTlNmKHRS33gkvKItZV7yNVd-h9MSvJoU9jmchfCXZjo-fZHLmIuqC4dZHFtCCvC3KT4JmwkvGL6Uc-snhbYOeUfLuUc9Oh_nGDoXyLs-sCRM96-trNwL5rf8y1PkK6sjvIxNu4czTXcYYKbPWixZtmocytnnSFvOpzvJCaVMVPA" target="_blank">
+<label>Your email<input type="email" name="EMAIL" required autocomplete="email"></label>
+<input type="text" name="email_address_check" value="" style="display:none" tabindex="-1" autocomplete="off">
+<input type="hidden" name="locale" value="en">
+<button type="submit" style="padding:10px 18px;font-size:16px;border-radius:6px;border:0;background:#1d4ed8;color:#fff;cursor:pointer">Send me reminders</button>
+</form>
+<p class="date">We'll email you a link to confirm. Emails are sent with Brevo. See our <a href="privacy.html">privacy notice</a>.</p>
+</div>
+<script>
+(function(){
+  var g=new Intl.NumberFormat('en-GB',{style:'currency',currency:'GBP',maximumFractionDigits:0});
+  var T={2024:[50000,2026],2025:[30000,2027],2026:[20000,2028]};
+  function v(id){ var x=parseFloat(document.getElementById(id).value); return isNaN(x)||x<0?0:x; }
+  function set(id,t){ document.getElementById(id).textContent=t; }
+  function calc(){
+    var qi=v('se')+v('rent'), y=document.getElementById('yr').value, t=T[y], start=t[1], inn=qi>t[0];
+    set('qi',g.format(qi));
+    set('res', inn ? 'Yes: from 6 April '+start+' (over '+g.format(t[0])+')' : 'Not from '+start+' on these figures (threshold '+g.format(t[0])+'). Check again next year: the threshold falls to £20,000 for 2026/27 income.');
+    var q=document.getElementById('q'), h=document.getElementById('qh');
+    if(!inn){ q.innerHTML=''; h.style.display='none'; return; }
+    h.style.display='';
+    var e=start+1;
+    q.innerHTML='<tr><th>Quarter ('+start+'/'+String(e).slice(2)+')</th><th>Update due</th></tr>'+
+      [['6 April to 5 July '+start,'7 August '+start],['6 July to 5 October '+start,'7 November '+start],['6 October '+start+' to 5 January '+e,'7 February '+e],['6 January to 5 April '+e,'7 May '+e],['Tax return for '+start+'/'+String(e).slice(2),'31 January '+(e+1)]]
+      .map(function(r){return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td></tr>';}).join('');
+  }
+  document.querySelectorAll('#mt input,#mt select').forEach(function(i){ i.addEventListener('input',calc); i.addEventListener('change',calc); }); calc();
+})();
+</script>
+
+<footer><p>Lifeboat · Apps and migrations for Atlassian Cloud, built on Forge · <a href="mailto:support@lifeboat-apps.com">support@lifeboat-apps.com</a></p><p class="flinks"><a href="switching.html">Switching from Connect</a> · <a href="legacy-apps.html">LEGACY apps checklist</a> · <a href="data-center-custom-apps.html">Data Center custom apps</a> · <a href="privacy.html">Privacy</a> · <a href="security.html">Security</a> · <a href="eula.html">Licence agreement</a> · <a href="support-policy.html">Support policy</a> · <a href="service-terms.html">Service terms</a></p></footer>
+</main>
+</body>
+</html>

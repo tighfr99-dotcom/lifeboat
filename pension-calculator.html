@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UK pension calculator: will my pension be enough? | Lifeboat</title>
+<meta name="description" content="See your pension pot at retirement, the income it could pay until the age you plan to, and the gap to your target once the State Pension starts....">
+<link rel="canonical" href="https://lifeboat-apps.com/pension-calculator.html">
+<style>
+:root{color-scheme:light dark;--bg:#ffffff;--ink:#14171c;--muted:#5a6472;--line:#e3e7ec;--navy:#13315C}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1720;--ink:#e8edf3;--muted:#9aa7b6;--line:#26313d;--navy:#9fb8dc}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+main{max-width:720px;margin:0 auto;padding:40px 20px 64px}
+a{color:var(--navy)}
+header{display:flex;gap:16px;align-items:center;margin-bottom:24px}
+header a{text-decoration:none;color:inherit;display:flex;gap:14px;align-items:center}
+header strong{font-size:22px}
+nav{display:flex;flex-wrap:wrap;gap:6px 18px;padding:10px 0;border-block:1px solid var(--line);margin-bottom:32px}
+nav a{font-weight:600;text-decoration:none;padding:8px 0}
+h1{font-size:36px;line-height:1.1;margin:0 0 6px}
+h2{font-size:22px;margin:28px 0 6px}
+.date{color:var(--muted);font-size:14px;margin:0 0 18px}
+ol{padding-left:1.3em}li{margin-bottom:8px}
+code{font-size:14px;overflow-wrap:anywhere}
+footer{margin-top:48px;color:var(--muted);font-size:14px;border-top:1px solid var(--line);padding-top:16px}
+.cards{display:grid;gap:16px}
+.card{border:1px solid var(--line);border-radius:10px;padding:18px}
+.card h2{margin-top:0}
+.hero{font-size:19px;color:var(--ink)}
+.cta{display:inline-block;background:var(--navy);color:var(--bg);padding:10px 16px;border-radius:8px;font-weight:600;text-decoration:none}
+.three{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin:24px 0 8px}
+.calc{border:1px solid var(--line);border-radius:10px;padding:18px;margin:18px 0;background:#f7f9fc}.calc label{display:block;font-weight:600;margin:0 0 12px}.calc input,.calc select{display:block;width:100%;max-width:260px;margin-top:6px;padding:8px;font-size:16px;border:1px solid var(--line);border-radius:6px}.calc table{margin-top:14px;background:#fff}table{border-collapse:collapse;width:100%;font-size:15px}th,td{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+</style>
+</head>
+<body>
+<main>
+<header><a href="index.html"><svg width="44" height="44" viewBox="0 0 144 144" aria-hidden="true"><rect width="144" height="144" rx="28" fill="#13315C"/><g transform="translate(72 72)"><circle r="44" fill="none" stroke="#fff" stroke-width="22"/><circle r="44" fill="none" stroke="#F2542D" stroke-width="22" stroke-dasharray="34.56 34.56" stroke-dashoffset="17.28"/></g></svg><strong>Lifeboat</strong></a></header>
+<nav aria-label="Site"><a href="index.html">Apps</a><a href="services.html">Migration service</a><a href="calculators.html">Free calculators</a><a href="products.html">Templates and kits</a><a href="guides.html">Guides</a><a href="support.html">Support</a></nav>
+<h1>Pension calculator: will my pension be enough?</h1>
+<p class="date">Free calculator · UK · Updated 21 December 2026</p>
+<p>See your pension pot at retirement, the income it could pay until the age you plan to, and the gap to your target once the State Pension starts. Everything is in today's money. Nothing you type leaves this page.</p>
+<div class="calc" id="pn">
+  <label>Your age now<input type="number" id="age" value="38" min="16" max="80"></label>
+  <label>Age you want to retire<input type="number" id="ret" value="63" min="40" max="80"></label>
+  <label>Your State Pension age<input type="number" id="spa" value="67" min="60" max="70"></label>
+  <label>Plan for income until age<input type="number" id="to" value="95" min="70" max="105"></label>
+  <label>Pension pots today, all added together (£)<input type="number" id="pot" value="62000" min="0"></label>
+  <label>You pay in each month from take-home pay (£)<input type="number" id="you" value="250" min="0"></label>
+  <label>Your employer pays in each month (£)<input type="number" id="emp" value="300" min="0"></label>
+  <label>Contributions rise each year, above inflation (%)<input type="number" id="rise" value="1" step="0.5"></label>
+  <label>Growth a year after inflation, before charges (%)<input type="number" id="grow" value="4" step="0.5"></label>
+  <label>Growth after inflation once retired (%)<input type="number" id="grow2" value="3" step="0.5"></label>
+  <label>Charges a year (%)<input type="number" id="chg" value="0.6" step="0.1"></label>
+  <label>Take the 25% tax-free lump sum?<select id="tfc"><option value="1">Yes</option><option value="0">No</option></select></label>
+  <label>Your State Pension forecast a week (£)<input type="number" id="spw" value="241.30" step="0.01"></label>
+  <label>Income you want a year before tax (£)<input type="number" id="target" value="32000" min="0"></label>
+  <table>
+    <tr><td><strong>Pension pot when you retire</strong></td><td><strong id="potret"></strong></td></tr>
+    <tr><td>Tax-free lump sum</td><td id="lump"></td></tr>
+    <tr><td>Income the pot can pay each year</td><td id="inc"></td></tr>
+    <tr><td>Income before State Pension age</td><td id="before"></td></tr>
+    <tr><td><strong>Income from State Pension age (pot + State Pension)</strong></td><td><strong id="after"></strong></td></tr>
+    <tr><td>Short of your target from State Pension age by</td><td id="gap"></td></tr>
+    <tr><td>Rough extra a month to pay in to close the gap</td><td id="more"></td></tr>
+  </table>
+</div>
+<h2>How it's worked out</h2>
+<ul>
+  <li>Your payments get 20% basic rate relief added (£250 becomes £312.50). Contributions rise each year by the rate you set until you retire.</li>
+  <li>The pot grows each year at your growth rate less charges, then pays a level income, in today's money, until the age you plan to. The tax-free lump sum is up to 25%, capped at £268,275.</li>
+  <li>The full new State Pension is £241.30 a week in 2026/27. Check your own forecast at <a href="https://www.gov.uk/check-state-pension">gov.uk/check-state-pension</a>.</li>
+</ul>
+<p><a href="https://lifeboat-apps.com/products.html"><strong>UK Pension and Retirement Planner (£12)</strong></a>: the full year-by-year projection, income after tax, the annual allowance check and a chart of your pot by age.</p>
+<p class="date">A guide only, not financial advice. Investments can fall as well as rise.</p>
+<div class="calc" id="signup">
+<h2 style="margin-top:0">Get a reminder before each HMRC deadline</h2>
+<p>One short email before 31 January, 31 July and each quarterly update, with what to check and pay. Free. Unsubscribe any time.</p>
+<form method="POST" action="https://745e5746.sibforms.com/serve/MUIFAIwZN9xcO-ZwPWRQCWYUCPoi871J6eX5y9BTlNmKHRS33gkvKItZV7yNVd-h9MSvJoU9jmchfCXZjo-fZHLmIuqC4dZHFtCCvC3KT4JmwkvGL6Uc-snhbYOeUfLuUc9Oh_nGDoXyLs-sCRM96-trNwL5rf8y1PkK6sjvIxNu4czTXcYYKbPWixZtmocytnnSFvOpzvJCaVMVPA" target="_blank">
+<label>Your email<input type="email" name="EMAIL" required autocomplete="email"></label>
+<input type="text" name="email_address_check" value="" style="display:none" tabindex="-1" autocomplete="off">
+<input type="hidden" name="locale" value="en">
+<button type="submit" style="padding:10px 18px;font-size:16px;border-radius:6px;border:0;background:#1d4ed8;color:#fff;cursor:pointer">Send me reminders</button>
+</form>
+<p class="date">We'll email you a link to confirm. Emails are sent with Brevo. See our <a href="privacy.html">privacy notice</a>.</p>
+</div>
+<script>
+(function(){
+  var g=new Intl.NumberFormat('en-GB',{style:'currency',currency:'GBP',maximumFractionDigits:0}), M=Math.max, m=Math.min;
+  function v(id){ var x=parseFloat(document.getElementById(id).value); return isNaN(x)?0:x; }
+  function set(id,t){ document.getElementById(id).textContent=t; }
+  function pmtDue(r,n,pv){ if(n<=0) return 0; if(Math.abs(r)<1e-9) return pv/n; return pv*r/((1-Math.pow(1+r,-n))*(1+r)); }
+  function calc(){
+    var age=v('age'), ret=v('ret'), to=v('to'), you=v('you'), emp=v('emp'), rise=v('rise')/100, gr=v('grow')/100, gr2=v('grow2')/100, chg=v('chg')/100, tfc=document.getElementById('tfc').value==='1';
+    var pot=v('pot'), yrs=M(0,ret-age);
+    for(var i=0;i<yrs;i++){ var paid=(you/0.8+emp)*12*Math.pow(1+rise,i), r=gr-chg; pot=M(0,pot+paid+pot*r+paid*r/2); }
+    var lump=tfc?m(pot*0.25,268275):0, draw=pot-lump, n=to-ret, r2=gr2-chg;
+    var inc=to<=ret?0:pmtDue(r2,n,draw), after=inc+v('spw')*52, gap=M(0,v('target')-after);
+    set('potret',g.format(pot)); set('lump',g.format(lump)); set('inc',g.format(inc)); set('before', ret>=v('spa')?'-':g.format(inc));
+    set('after',g.format(after)); set('gap', gap>0?g.format(gap):'None: on track');
+    var r1=gr-chg, fv=yrs>0?(Math.abs(r1)<1e-9?yrs:(Math.pow(1+r1,yrs)-1)/r1):1;
+    var more=gap>0?gap/pmtDue(r2,n,1)/(tfc?0.75:1)/fv*0.8/12:0;
+    set('more', gap>0?g.format(more)+' from take-home pay':'-');
+  }
+  document.querySelectorAll('#pn input,#pn select').forEach(function(i){ i.addEventListener('input',calc); i.addEventListener('change',calc); }); calc();
+})();
+</script>
+
+<footer><p>Lifeboat · Apps and migrations for Atlassian Cloud, built on Forge · <a href="mailto:support@lifeboat-apps.com">support@lifeboat-apps.com</a></p><p class="flinks"><a href="switching.html">Switching from Connect</a> · <a href="legacy-apps.html">LEGACY apps checklist</a> · <a href="data-center-custom-apps.html">Data Center custom apps</a> · <a href="privacy.html">Privacy</a> · <a href="security.html">Security</a> · <a href="eula.html">Licence agreement</a> · <a href="support-policy.html">Support policy</a> · <a href="service-terms.html">Service terms</a></p></footer>
+</main>
+</body>
+</html>

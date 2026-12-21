@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Self-employed tax calculator UK 2026/27: Income Tax and NI for sole traders | Lifeboat</title>
+<meta name="description" content="Enter your sales and costs to see the Income Tax and Class 4 National Insurance on your profit, what you take home, and how much to put aside each...">
+<link rel="canonical" href="https://lifeboat-apps.com/self-employed-tax-calculator.html">
+<style>
+:root{color-scheme:light dark;--bg:#ffffff;--ink:#14171c;--muted:#5a6472;--line:#e3e7ec;--navy:#13315C}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1720;--ink:#e8edf3;--muted:#9aa7b6;--line:#26313d;--navy:#9fb8dc}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+main{max-width:720px;margin:0 auto;padding:40px 20px 64px}
+a{color:var(--navy)}
+header{display:flex;gap:16px;align-items:center;margin-bottom:24px}
+header a{text-decoration:none;color:inherit;display:flex;gap:14px;align-items:center}
+header strong{font-size:22px}
+nav{display:flex;flex-wrap:wrap;gap:6px 18px;padding:10px 0;border-block:1px solid var(--line);margin-bottom:32px}
+nav a{font-weight:600;text-decoration:none;padding:8px 0}
+h1{font-size:36px;line-height:1.1;margin:0 0 6px}
+h2{font-size:22px;margin:28px 0 6px}
+.date{color:var(--muted);font-size:14px;margin:0 0 18px}
+ol{padding-left:1.3em}li{margin-bottom:8px}
+code{font-size:14px;overflow-wrap:anywhere}
+footer{margin-top:48px;color:var(--muted);font-size:14px;border-top:1px solid var(--line);padding-top:16px}
+.cards{display:grid;gap:16px}
+.card{border:1px solid var(--line);border-radius:10px;padding:18px}
+.card h2{margin-top:0}
+.hero{font-size:19px;color:var(--ink)}
+.cta{display:inline-block;background:var(--navy);color:var(--bg);padding:10px 16px;border-radius:8px;font-weight:600;text-decoration:none}
+.three{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin:24px 0 8px}
+.calc{border:1px solid var(--line);border-radius:10px;padding:18px;margin:18px 0;background:#f7f9fc}.calc label{display:block;font-weight:600;margin:0 0 12px}.calc input,.calc select{display:block;width:100%;max-width:260px;margin-top:6px;padding:8px;font-size:16px;border:1px solid var(--line);border-radius:6px}.calc table{margin-top:14px;background:#fff}table{border-collapse:collapse;width:100%;font-size:15px}th,td{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+</style>
+</head>
+<body>
+<main>
+<header><a href="index.html"><svg width="44" height="44" viewBox="0 0 144 144" aria-hidden="true"><rect width="144" height="144" rx="28" fill="#13315C"/><g transform="translate(72 72)"><circle r="44" fill="none" stroke="#fff" stroke-width="22"/><circle r="44" fill="none" stroke="#F2542D" stroke-width="22" stroke-dasharray="34.56 34.56" stroke-dashoffset="17.28"/></g></svg><strong>Lifeboat</strong></a></header>
+<nav aria-label="Site"><a href="index.html">Apps</a><a href="services.html">Migration service</a><a href="calculators.html">Free calculators</a><a href="products.html">Templates and kits</a><a href="guides.html">Guides</a><a href="support.html">Support</a></nav>
+<h1>Self-employed tax calculator 2026/27</h1>
+<p class="date">Free calculator · UK sole traders · Updated 21 December 2026</p>
+<p>Enter your sales and costs to see the Income Tax and Class 4 National Insurance on your profit, what you take home, and how much to put aside each month. Nothing you type leaves this page.</p>
+<div class="calc" id="se">
+  <label>Sales (turnover) for the tax year (£)<input type="number" id="sales" value="48000" min="0"></label>
+  <label>Allowable business costs (£)<input type="number" id="costs" value="6500" min="0"></label>
+  <label>Salary from a job, before tax (£, 0 if none)<input type="number" id="job" value="0" min="0"></label>
+  <label>Tax already taken from that job through PAYE (£)<input type="number" id="paye" value="0" min="0"></label>
+  <table>
+    <tr><td>Profit</td><td id="profit"></td></tr>
+    <tr><td>Use the £1,000 trading allowance instead?</td><td id="ta"></td></tr>
+    <tr><td>Personal Allowance</td><td id="pa"></td></tr>
+    <tr><td>Income Tax on the profit</td><td id="it"></td></tr>
+    <tr><td>Class 4 National Insurance</td><td id="c4"></td></tr>
+    <tr><td><strong>Total tax and NI on your self-employment</strong></td><td><strong id="tot"></strong></td></tr>
+    <tr><td><strong>You keep from the business</strong></td><td><strong id="keep"></strong></td></tr>
+    <tr><td>Put aside each month for tax</td><td id="month"></td></tr>
+    <tr><td>Payments on account next year?</td><td id="poa"></td></tr>
+  </table>
+</div>
+<h2>How it's worked out</h2>
+<ul>
+  <li>Income Tax at 20%, 40% and 45% after the £12,570 Personal Allowance, which shrinks by £1 for every £2 over £100,000. Your job's salary uses up the allowance and bands first.</li>
+  <li>Class 4 NI at 6% on profit between £12,570 and £50,270, and 2% above. Class 2 NI is no longer charged; you can pay it voluntarily (£3.65 a week in 2026/27) to protect your State Pension if profit is under £7,105.</li>
+  <li>If your Self Assessment bill is £1,000 or more and less than 80% of your tax was taken at source, HMRC also asks for payments on account towards next year.</li>
+</ul>
+<p>Read more: <a href="january-tax-bill-calculator.html">what you'll pay on 31 January</a>.</p>
+<p><a href="https://tighboat.gumroad.com/l/uk-sole-trader-tax-tracker"><strong>UK Sole Trader Tax Tracker (£12)</strong></a>: log income, expenses and mileage through the year and get the figures for each box of your tax return.</p>
+<p class="date">A guide only, not tax advice. 2026/27 rates for England, Wales and Northern Ireland; ignores student loans and pension contributions.</p>
+<div class="calc" id="signup">
+<h2 style="margin-top:0">Get a reminder before each HMRC deadline</h2>
+<p>One short email before 31 January, 31 July and each quarterly update, with what to check and pay. Free. Unsubscribe any time.</p>
+<form method="POST" action="https://745e5746.sibforms.com/serve/MUIFAIwZN9xcO-ZwPWRQCWYUCPoi871J6eX5y9BTlNmKHRS33gkvKItZV7yNVd-h9MSvJoU9jmchfCXZjo-fZHLmIuqC4dZHFtCCvC3KT4JmwkvGL6Uc-snhbYOeUfLuUc9Oh_nGDoXyLs-sCRM96-trNwL5rf8y1PkK6sjvIxNu4czTXcYYKbPWixZtmocytnnSFvOpzvJCaVMVPA" target="_blank">
+<label>Your email<input type="email" name="EMAIL" required autocomplete="email"></label>
+<input type="text" name="email_address_check" value="" style="display:none" tabindex="-1" autocomplete="off">
+<input type="hidden" name="locale" value="en">
+<button type="submit" style="padding:10px 18px;font-size:16px;border-radius:6px;border:0;background:#1d4ed8;color:#fff;cursor:pointer">Send me reminders</button>
+</form>
+<p class="date">We'll email you a link to confirm. Emails are sent with Brevo. See our <a href="privacy.html">privacy notice</a>.</p>
+</div>
+<script>
+(function(){
+  var g=new Intl.NumberFormat('en-GB',{style:'currency',currency:'GBP',maximumFractionDigits:0}), M=Math.max, m=Math.min;
+  function bands(s,e){ return M(0,m(e,37700)-M(s,0))*.2 + M(0,m(e,125140)-M(s,37700))*.4 + M(0,e-M(s,125140))*.45; }
+  function v(id){ var x=parseFloat(document.getElementById(id).value); return isNaN(x)||x<0?0:x; }
+  function set(id,t){ document.getElementById(id).textContent=t; }
+  function calc(){
+    var sales=v('sales'), costs=v('costs'), job=v('job'), paye=v('paye');
+    var real=M(0,sales-costs), alt=M(0,sales-1000), useTA=alt<real && costs<1000, profit=useTA?alt:real;
+    var pa=M(0,12570-M(0,job+profit-100000)/2);
+    var jobT=M(0,job-pa), allT=M(0,job+profit-pa);
+    var it=bands(0,allT)-bands(0,M(0,job-M(0,12570-M(0,job-100000)/2)));
+    var c4=M(0,m(profit,50270)-12570)*.06+M(0,profit-50270)*.02, tot=it+c4;
+    set('profit',g.format(real)); set('ta', useTA?'Yes: your costs are under £1,000, so the allowance gives a lower profit of '+g.format(alt):'No: claiming your costs is better');
+    set('pa',g.format(pa)); set('it',g.format(it)); set('c4',g.format(c4)); set('tot',g.format(tot)); set('keep',g.format(real-tot)); set('month',g.format(tot/12));
+    var bill=tot, source=paye, need=bill>=1000 && !(source/(source+bill)>0.8);
+    set('poa', need?'Likely: two payments of '+g.format(bill/2)+' (31 January and 31 July)':'Not needed');
+  }
+  document.querySelectorAll('#se input').forEach(function(i){ i.addEventListener('input',calc); }); calc();
+})();
+</script>
+
+<footer><p>Lifeboat · Apps and migrations for Atlassian Cloud, built on Forge · <a href="mailto:support@lifeboat-apps.com">support@lifeboat-apps.com</a></p><p class="flinks"><a href="switching.html">Switching from Connect</a> · <a href="legacy-apps.html">LEGACY apps checklist</a> · <a href="data-center-custom-apps.html">Data Center custom apps</a> · <a href="privacy.html">Privacy</a> · <a href="security.html">Security</a> · <a href="eula.html">Licence agreement</a> · <a href="support-policy.html">Support policy</a> · <a href="service-terms.html">Service terms</a></p></footer>
+</main>
+</body>
+</html>
