@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lens thickness and frame suitability calculator for dispensers | Lifeboat</title>
+<meta name="description" content="Enter the prescription, monocular PDs and the frame&#x27;s box measurements. The tool works out decentration and the minimum blank size, estimates edge and...">
+<link rel="canonical" href="https://lifeboat-apps.com/lens-thickness-calculator.html">
+<style>
+:root{color-scheme:light dark;--bg:#ffffff;--ink:#14171c;--muted:#5a6472;--line:#e3e7ec;--navy:#13315C}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1720;--ink:#e8edf3;--muted:#9aa7b6;--line:#26313d;--navy:#9fb8dc}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+main{max-width:720px;margin:0 auto;padding:40px 20px 64px}
+a{color:var(--navy)}
+header{display:flex;gap:16px;align-items:center;margin-bottom:24px}
+header a{text-decoration:none;color:inherit;display:flex;gap:14px;align-items:center}
+header strong{font-size:22px}
+nav{display:flex;flex-wrap:wrap;gap:6px 18px;padding:10px 0;border-block:1px solid var(--line);margin-bottom:32px}
+nav a{font-weight:600;text-decoration:none;padding:8px 0}
+h1{font-size:36px;line-height:1.1;margin:0 0 6px}
+h2{font-size:22px;margin:28px 0 6px}
+.date{color:var(--muted);font-size:14px;margin:0 0 18px}
+ol{padding-left:1.3em}li{margin-bottom:8px}
+code{font-size:14px;overflow-wrap:anywhere}
+footer{margin-top:48px;color:var(--muted);font-size:14px;border-top:1px solid var(--line);padding-top:16px}
+.cards{display:grid;gap:16px}
+.card{border:1px solid var(--line);border-radius:10px;padding:18px}
+.card h2{margin-top:0}
+.hero{font-size:19px;color:var(--ink)}
+.cta{display:inline-block;background:var(--navy);color:var(--bg);padding:10px 16px;border-radius:8px;font-weight:600;text-decoration:none}
+.three{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin:24px 0 8px}
+.calc{border:1px solid var(--line);border-radius:10px;padding:18px;margin:18px 0;background:#f7f9fc}.calc label{display:block;font-weight:600;margin:0 0 12px}.calc input,.calc select{display:block;width:100%;max-width:260px;margin-top:6px;padding:8px;font-size:16px;border:1px solid var(--line);border-radius:6px}.calc table{margin-top:14px;background:#fff}table{border-collapse:collapse;width:100%;font-size:15px}th,td{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+</style>
+</head>
+<body>
+<main>
+<header><a href="index.html"><svg width="44" height="44" viewBox="0 0 144 144" aria-hidden="true"><rect width="144" height="144" rx="28" fill="#13315C"/><g transform="translate(72 72)"><circle r="44" fill="none" stroke="#fff" stroke-width="22"/><circle r="44" fill="none" stroke="#F2542D" stroke-width="22" stroke-dasharray="34.56 34.56" stroke-dashoffset="17.28"/></g></svg><strong>Lifeboat</strong></a></header>
+<nav aria-label="Site"><a href="index.html">Apps</a><a href="services.html">Migration service</a><a href="products.html">Templates and kits</a><a href="guides.html">Guides</a><a href="support.html">Support</a></nav>
+<h1>Lens thickness and frame suitability calculator</h1>
+<p class="date">Free tool for dispensing opticians and optical consultants · Updated 21 December 2026</p>
+<p>Enter the prescription, monocular PDs and the frame's box measurements. The tool works out decentration and the minimum blank size, estimates edge and centre thickness in each lens index, checks varifocal heights, and shows which eye sizes suit the prescription. Nothing you type leaves this page.</p>
+<div class="calc" id="lt">
+  <h2 style="margin-top:0">Prescription</h2>
+  <label>Right sphere (D)<input type="number" id="rs" value="-6.00" step="0.25"></label>
+  <label>Right cylinder (D, minus or plus)<input type="number" id="rc" value="-1.00" step="0.25"></label>
+  <label>Right axis (°)<input type="number" id="ra" value="180" min="0" max="180"></label>
+  <label>Left sphere (D)<input type="number" id="ls" value="-5.50" step="0.25"></label>
+  <label>Left cylinder (D)<input type="number" id="lc" value="0" step="0.25"></label>
+  <label>Left axis (°)<input type="number" id="la" value="0" min="0" max="180"></label>
+  <h2>Centration</h2>
+  <label>Right monocular PD (mm)<input type="number" id="rpd" value="31" step="0.5"></label>
+  <label>Left monocular PD (mm)<input type="number" id="lpd" value="31" step="0.5"></label>
+  <label>Right height from lens bottom (mm, varifocal or bifocal; 0 if single vision)<input type="number" id="rh" value="0" step="0.5"></label>
+  <label>Left height (mm)<input type="number" id="lh" value="0" step="0.5"></label>
+  <h2>Frame</h2>
+  <label>Eye size, A (mm)<input type="number" id="a" value="52"></label>
+  <label>Bridge, DBL (mm)<input type="number" id="dbl" value="18"></label>
+  <label>Lens depth, B (mm)<input type="number" id="b" value="38"></label>
+  <label>Effective diameter, ED (mm; leave 0 if unknown)<input type="number" id="ed" value="56"></label>
+  <label>Minimum fitting height of the varifocal design (mm)<input type="number" id="mfh" value="16" step="0.5"></label>
+  <label>Frame type<select id="ft"><option value="full">Full rim</option><option value="semi">Supra (nylon)</option><option value="rimless">Rimless (drilled)</option></select></label>
+  <h2>Results</h2>
+  <table id="res"></table>
+  <h2>Estimated thickness by index (thickest point, mm)</h2>
+  <table id="thick"></table>
+  <div id="draw" style="overflow-x:auto"></div>
+  <h2>Eye sizes that suit this prescription</h2>
+  <p class="date">Same bridge and shape; thickness at the thickest point of the thicker lens in 1.67.</p>
+  <table id="sizes"></table>
+</div>
+<h2>How it's worked out</h2>
+<ul>
+  <li><strong>Decentration</strong> per eye = (A + DBL) ÷ 2 − monocular PD. <strong>Minimum blank size</strong> = ED + 2 × decentration + 2 mm. Most stock single vision lenses come in 65 to 75 mm blanks; bigger usually means a surfaced lens.</li>
+  <li><strong>Thickness</strong> uses the sag formula with the lens's power in the horizontal and vertical meridians (power at a meridian = sphere + cyl × sin² of the angle from the axis), for a spherical form. Minimum centre thickness assumed for minus lenses: 2.0 mm in 1.5, 1.5 mm in 1.6, 1.3 mm in 1.67, 1.2 mm in 1.74. Minimum edge for plus lenses: 1.0 mm full rim, 1.5 mm supra, 2.0 mm rimless.</li>
+  <li><strong>Varifocal heights:</strong> the height must be at least the design's minimum fitting height, and leave at least 8 mm above the fitting cross for distance.</li>
+</ul>
+<p class="date">Estimates for choosing frames and explaining options to a patient. Aspheric and atoric designs, base curve, prism and the lab's own calculation will change the real figures. Always follow your lab's and practice's rules.</p>
+<script>
+(function(){
+  var IDX=[['1.5',1.498,2.0],['1.6',1.6,1.5],['1.67',1.67,1.3],['1.74',1.74,1.2]];
+  var EDGE={full:1.0,semi:1.5,rimless:2.0};
+  function v(id){ var x=parseFloat(document.getElementById(id).value); return isNaN(x)?0:x; }
+  function f1(x){ return x.toFixed(1); }
+  function sag(F,n,y){ F=Math.abs(F); if(F<0.01) return 0; var r=1000*(n-1)/F; y=Math.min(y,r); return r-Math.sqrt(r*r-y*y); }
+  function mer(S,C,ax,theta){ var d=(theta-ax)*Math.PI/180, s=Math.sin(d); return S+C*s*s; }
+  // thickness profile of one lens: points are [meridian power, distance from OC]
+  function lens(S,C,ax,dec,A,B,n,ct,edge){
+    var Fh=mer(S,C,ax,180), Fv=mer(S,C,ax,90);
+    var pts=[['nasal',Fh,A/2-dec],['temporal',Fh,A/2+dec],['top',Fv,B/2],['bottom',Fv,B/2]];
+    var corner=Math.sqrt(Math.pow(A/2+dec,2)+Math.pow(B/2,2)), Fmin=Math.min(Fh,Fv), Fmax=Math.max(Fh,Fv);
+    pts.push(['temporal corner',Fmin,corner],['temporal corner',Fmax,corner]);
+    var CT=ct;
+    pts.forEach(function(p){ if(p[1]>0) CT=Math.max(CT, edge+sag(p[1],n,p[2])); });
+    var out={CT:CT}, max=CT, where='centre';
+    pts.forEach(function(p){ var t=CT-(p[1]>0?1:-1)*sag(p[1],n,p[2]); out[p[0]]=Math.max(out[p[0]]||0,t); if(t>max){max=t;where=p[0];} });
+    out.max=max; out.where=where; return out;
+  }
+  function row(a,b){ return '<tr><td>'+a+'</td><td>'+b+'</td></tr>'; }
+  function calc(){
+    var A=v('a'), D=v('dbl'), B=v('b'), ED=v('ed')||Math.sqrt(A*A+B*B), ft=document.getElementById('ft').value;
+    var dr=(A+D)/2-v('rpd'), dl=(A+D)/2-v('lpd');
+    var mbs=ED+2*Math.max(dr,dl)+2;
+    var h='';
+    h+=row('Frame PD (A + DBL)', f1(A+D)+' mm');
+    h+=row('Decentration per eye (right / left)', f1(dr)+' / '+f1(dl)+' mm'+(dr<0||dl<0?' (outward: PD wider than the frame)':''));
+    h+=row('<strong>Minimum blank size</strong>', '<strong>'+f1(mbs)+' mm</strong>'+(mbs>75?' — likely needs a surfaced or larger blank':(mbs>70?' — check the 75 mm blank is available':' — within a 70 mm blank')));
+    var rh=v('rh'), lh=v('lh'), mfh=v('mfh');
+    if(rh>0||lh>0){
+      [['Right',rh],['Left',lh]].forEach(function(e){
+        if(e[1]<=0) return;
+        var ok=e[1]>=mfh && (B-e[1])>=8;
+        h+=row(e[0]+' varifocal height '+f1(e[1])+' mm', ok?'OK':(e[1]<mfh?'Too low: needs at least '+f1(mfh)+' mm. Choose a frame with depth B of at least '+f1(mfh+8)+' mm, or a short-corridor design':'Too high: leaves '+f1(B-e[1])+' mm above for distance (8 mm or more needed)'));
+      });
+      if(Math.abs(rh-lh)>2) h+=row('Height difference', f1(Math.abs(rh-lh))+' mm: recheck the heights');
+    }
+    document.getElementById('res').innerHTML=h;
+    var t='<tr><th>Index</th><th>Right</th><th>Left</th><th>Right centre</th><th>Left centre</th></tr>', R67, L67;
+    IDX.forEach(function(x){
+      var R=lens(v('rs'),v('rc'),v('ra'),dr,A,B,x[1],x[2],EDGE[ft]), L=lens(v('ls'),v('lc'),v('la'),dl,A,B,x[1],x[2],EDGE[ft]);
+      if(x[0]==='1.67'){R67=R;L67=L;}
+      t+='<tr><td>'+x[0]+'</td><td>'+f1(R.max)+' ('+R.where+')</td><td>'+f1(L.max)+' ('+L.where+')</td><td>'+f1(R.CT)+'</td><td>'+f1(L.CT)+'</td></tr>';
+    });
+    document.getElementById('thick').innerHTML=t;
+    // side-on drawing, horizontal meridian, 1.67
+    function shape(o,x0,label){
+      var s=6, w=A*1.2*s/6*1.0, cx=x0+w/2, nas=o.nasal, tem=o.temporal, ct=o.CT;
+      var L=x0, Rr=x0+w, y=70;
+      var p='M'+L+','+(y-tem*s/2)+' Q'+cx+','+(y-ct*s/2-(ct-tem)*s/4)+' '+Rr+','+(y-nas*s/2)+' L'+Rr+','+(y+nas*s/2)+' Q'+cx+','+(y+ct*s/2+(ct-tem)*s/4)+' '+L+','+(y+tem*s/2)+' Z';
+      return '<path d="'+p+'" fill="#dbeafe" stroke="#1d4ed8"/><text x="'+cx+'" y="18" text-anchor="middle" font-size="13">'+label+'</text><text x="'+L+'" y="128" font-size="11">temporal '+f1(tem)+'</text><text x="'+Rr+'" y="128" font-size="11" text-anchor="end">nasal '+f1(nas)+'</text><text x="'+cx+'" y="145" font-size="11" text-anchor="middle">centre '+f1(ct)+' mm</text>';
+    }
+    if(R67&&L67) document.getElementById('draw').innerHTML='<svg viewBox="0 0 640 150" width="100%" style="max-width:640px" role="img" aria-label="Side view of the lenses in 1.67">'+shape(R67,20,'Right, 1.67, side view across')+shape(L67,340,'Left, 1.67, side view across')+'</svg>';
+    var z='<tr><th>Eye size A</th><th>Decentration</th><th>Min blank</th><th>Thickest point, 1.67</th></tr>';
+    for(var a=A-6;a<=A+6;a+=2){
+      if(a<38) continue;
+      var r2=(a+D)/2-v('rpd'), l2=(a+D)/2-v('lpd'), b2=B*a/A, ed2=ED*a/A;
+      var m=Math.max(lens(v('rs'),v('rc'),v('ra'),r2,a,b2,1.67,1.3,EDGE[ft]).max, lens(v('ls'),v('lc'),v('la'),l2,a,b2,1.67,1.3,EDGE[ft]).max);
+      z+='<tr'+(a===A?' style="font-weight:600"':'')+'><td>'+a+(a===A?' (this frame)':'')+'</td><td>'+f1(Math.max(r2,l2))+' mm</td><td>'+f1(ed2+2*Math.max(r2,l2)+2)+' mm</td><td>'+f1(m)+' mm</td></tr>';
+    }
+    document.getElementById('sizes').innerHTML=z;
+  }
+  document.querySelectorAll('#lt input,#lt select').forEach(function(i){ i.addEventListener('input',calc); i.addEventListener('change',calc); }); calc();
+})();
+</script>
+
+<footer><p>Lifeboat · Apps and migrations for Atlassian Cloud, built on Forge · <a href="mailto:support@lifeboat-apps.com">support@lifeboat-apps.com</a></p><p class="flinks"><a href="switching.html">Switching from Connect</a> · <a href="legacy-apps.html">LEGACY apps checklist</a> · <a href="data-center-custom-apps.html">Data Center custom apps</a> · <a href="privacy.html">Privacy</a> · <a href="security.html">Security</a> · <a href="eula.html">Licence agreement</a> · <a href="support-policy.html">Support policy</a> · <a href="service-terms.html">Service terms</a></p></footer>
+</main>
+</body>
+</html>
