@@ -110,7 +110,7 @@ footer{margin-top:48px;color:var(--muted);font-size:14px;border-top:1px solid va
       [['Right',rh],['Left',lh]].forEach(function(e){
         if(e[1]<=0) return;
         var ok=e[1]>=mfh && (B-e[1])>=8;
-        h+=row(e[0]+' varifocal height '+f1(e[1])+' mm', ok?'OK':(e[1]<mfh?'Too low: needs at least '+f1(mfh)+' mm. Choose a frame with depth B of at least '+f1(mfh+8)+' mm, or a short-corridor design':'Too high: leaves '+f1(B-e[1])+' mm above for distance (8 mm or more needed)'));
+        h+=row(e[0]+' varifocal height '+f1(e[1])+' mm', ok?'OK':(e[1]<mfh?'Too low for this design (needs '+f1(mfh)+' mm). Choose a frame that sits the pupil higher above the lens bottom, a deeper frame (B of '+f1(mfh+8)+' mm or more) or a short-corridor design':'Too high: leaves '+f1(B-e[1])+' mm above for distance (8 mm or more needed)'));
       });
       if(Math.abs(rh-lh)>2) h+=row('Height difference', f1(Math.abs(rh-lh))+' mm: recheck the heights');
     }
