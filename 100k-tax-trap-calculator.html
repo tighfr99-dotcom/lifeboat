@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>£100k tax trap calculator: Child Benefit charge and childcare | Lifeboat</title>
+<meta name="description" content="Between £60,000 and £80,000 the Child Benefit charge takes back your Child Benefit. Above £100,000 you lose your Personal Allowance, and all at once...">
+<link rel="canonical" href="https://lifeboat-apps.com/100k-tax-trap-calculator.html">
+<style>
+:root{color-scheme:light dark;--bg:#ffffff;--ink:#14171c;--muted:#5a6472;--line:#e3e7ec;--navy:#13315C}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1720;--ink:#e8edf3;--muted:#9aa7b6;--line:#26313d;--navy:#9fb8dc}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+main{max-width:720px;margin:0 auto;padding:40px 20px 64px}
+a{color:var(--navy)}
+header{display:flex;gap:16px;align-items:center;margin-bottom:24px}
+header a{text-decoration:none;color:inherit;display:flex;gap:14px;align-items:center}
+header strong{font-size:22px}
+nav{display:flex;flex-wrap:wrap;gap:6px 18px;padding:10px 0;border-block:1px solid var(--line);margin-bottom:32px}
+nav a{font-weight:600;text-decoration:none;padding:8px 0}
+h1{font-size:36px;line-height:1.1;margin:0 0 6px}
+h2{font-size:22px;margin:28px 0 6px}
+.date{color:var(--muted);font-size:14px;margin:0 0 18px}
+ol{padding-left:1.3em}li{margin-bottom:8px}
+code{font-size:14px;overflow-wrap:anywhere}
+footer{margin-top:48px;color:var(--muted);font-size:14px;border-top:1px solid var(--line);padding-top:16px}
+.cards{display:grid;gap:16px}
+.card{border:1px solid var(--line);border-radius:10px;padding:18px}
+.card h2{margin-top:0}
+.hero{font-size:19px;color:var(--ink)}
+.cta{display:inline-block;background:var(--navy);color:var(--bg);padding:10px 16px;border-radius:8px;font-weight:600;text-decoration:none}
+.three{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin:24px 0 8px}
+.calc{border:1px solid var(--line);border-radius:10px;padding:18px;margin:18px 0;background:#f7f9fc}.calc label{display:block;font-weight:600;margin:0 0 12px}.calc input,.calc select{display:block;width:100%;max-width:260px;margin-top:6px;padding:8px;font-size:16px;border:1px solid var(--line);border-radius:6px}.calc table{margin-top:14px;background:#fff}table{border-collapse:collapse;width:100%;font-size:15px}th,td{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+</style>
+</head>
+<body>
+<main>
+<header><a href="index.html"><svg width="44" height="44" viewBox="0 0 144 144" aria-hidden="true"><rect width="144" height="144" rx="28" fill="#13315C"/><g transform="translate(72 72)"><circle r="44" fill="none" stroke="#fff" stroke-width="22"/><circle r="44" fill="none" stroke="#F2542D" stroke-width="22" stroke-dasharray="34.56 34.56" stroke-dashoffset="17.28"/></g></svg><strong>Lifeboat</strong></a></header>
+<nav aria-label="Site"><a href="index.html">Apps</a><a href="services.html">Migration service</a><a href="products.html">Templates and kits</a><a href="guides.html">Guides</a><a href="support.html">Support</a></nav>
+<h1>The £100k tax trap calculator</h1>
+<p class="date">Free calculator · 2026/27 · Updated 21 December 2026</p>
+<p>Between £60,000 and £80,000 the Child Benefit charge takes back your Child Benefit. Above £100,000 you lose your Personal Allowance, and all at once you lose Tax-Free Childcare and funded childcare hours. This calculator shows what you keep at your salary, and how much you keep of the next £1,000 you earn. Nothing you type leaves this page.</p>
+<div class="calc" id="tt">
+  <label>Salary and bonus before salary sacrifice (£)<input type="number" id="sal" value="106000" min="0"></label>
+  <label>Pension paid by salary sacrifice (£ a year)<input type="number" id="pens" value="4000" min="0"></label>
+  <label>Children you get Child Benefit for<input type="number" id="kids" value="2" min="0" max="10"></label>
+  <label>Children under 12 who could use Tax-Free Childcare<input type="number" id="ku" value="2" min="0" max="10"></label>
+  <label>Value of funded childcare hours you'd get a year (£)<input type="number" id="hours" value="7000" min="0"></label>
+  <table>
+    <tr><td>Adjusted net income</td><td id="ani"></td></tr>
+    <tr><td>Personal Allowance</td><td id="pa"></td></tr>
+    <tr><td>Child Benefit charge</td><td id="hic"></td></tr>
+    <tr><td>Childcare support you'd get</td><td id="care"></td></tr>
+    <tr><td><strong>What you keep: take-home + Child Benefit + childcare support</strong></td><td><strong id="keep"></strong></td></tr>
+    <tr><td>Of the next £1,000 of salary you'd keep</td><td id="next"></td></tr>
+    <tr><td>Extra salary sacrifice to bring your income to £100,000</td><td id="to100"></td></tr>
+    <tr><td>What you'd keep after that sacrifice (as well as the extra in your pension)</td><td id="keep100"></td></tr>
+  </table>
+</div>
+<h2>Why it happens</h2>
+<ul>
+  <li><strong>£60,000 to £80,000:</strong> the High Income Child Benefit Charge takes back 1% of your Child Benefit for every £200 of income.</li>
+  <li><strong>£100,000 to £125,140:</strong> you lose £1 of Personal Allowance for every £2, an effective 60% rate before NI.</li>
+  <li><strong>Over £100,000 by even £1:</strong> Tax-Free Childcare (up to £2,000 a child a year) and funded hours stop.</li>
+</ul>
+<p>All three use adjusted net income: your income after pension contributions. Salary sacrifice or personal pension contributions can bring it back down. From April 2029, salary sacrifice above £2,000 a year is due to attract National Insurance.</p>
+<p><a href="https://lifeboat-apps.com/products.html"><strong>The £60k to £100k Tax Trap Planner (£12)</strong></a> compares four salary sacrifice options and shows marginal rates from £40,000 to £150,000.</p>
+<p class="date">A guide only, not tax advice. 2026/27 rates for England, Wales and Northern Ireland. The charge applies to the higher earner in a couple; funded hours differ across the UK.</p>
+<script>
+(function(){
+  var g=new Intl.NumberFormat('en-GB',{style:'currency',currency:'GBP',maximumFractionDigits:0}), M=Math.max, m=Math.min;
+  function v(id){ var x=parseFloat(document.getElementById(id).value); return isNaN(x)||x<0?0:x; }
+  function keep(sal,pens,kids,ku,hours){
+    var gross=M(0,sal-pens), ani=gross, pa=M(0,12570-M(0,ani-100000)/2), t=M(0,ani-pa);
+    var it=m(t,37700)*.2+M(0,m(t,125140)-37700)*.4+M(0,t-125140)*.45;
+    var ni=M(0,m(gross,50270)-12570)*.08+M(0,gross-50270)*.02;
+    var cb=kids>0?(27.05+M(0,kids-1)*17.90)*52:0;
+    var hic=ani<=60000?0:Math.round(cb*m(1,Math.floor((ani-60000)/200)/100));
+    var care=ani>100000?0:ku*2000+hours;
+    return {ani:ani,pa:pa,hic:hic,care:care,keep:gross-it-ni+cb-hic+care};
+  }
+  function set(id,t){ document.getElementById(id).textContent=t; }
+  function calc(){
+    var s=v('sal'),p=v('pens'),k=v('kids'),u=v('ku'),h=v('hours'), r=keep(s,p,k,u,h), r2=keep(s+1000,p,k,u,h);
+    set('ani',g.format(r.ani)); set('pa',g.format(r.pa)); set('hic',g.format(r.hic)); set('care',g.format(r.care)); set('keep',g.format(r.keep));
+    var d=r2.keep-r.keep; set('next', d<0 ? 'Nothing: you\u2019d be '+g.format(-d)+' worse off' : g.format(d));
+    var need=M(0,r.ani-100000); set('to100', need>0?g.format(need):'None: already £100,000 or less');
+    set('keep100', need>0 ? g.format(keep(s,p+need,k,u,h).keep)+' ('+(keep(s,p+need,k,u,h).keep-r.keep>=0?'+':'')+g.format(keep(s,p+need,k,u,h).keep-r.keep)+')' : '-');
+  }
+  document.querySelectorAll('#tt input').forEach(function(i){ i.addEventListener('input',calc); }); calc();
+})();
+</script>
+
+<footer><p>Lifeboat · Apps and migrations for Atlassian Cloud, built on Forge · <a href="mailto:support@lifeboat-apps.com">support@lifeboat-apps.com</a></p><p class="flinks"><a href="switching.html">Switching from Connect</a> · <a href="legacy-apps.html">LEGACY apps checklist</a> · <a href="data-center-custom-apps.html">Data Center custom apps</a> · <a href="privacy.html">Privacy</a> · <a href="security.html">Security</a> · <a href="eula.html">Licence agreement</a> · <a href="support-policy.html">Support policy</a> · <a href="service-terms.html">Service terms</a></p></footer>
+</main>
+</body>
+</html>
