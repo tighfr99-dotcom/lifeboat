@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Freelance day rate calculator UK 2026/27: sole trader vs limited company | Lifeboat</title>
+<meta name="description" content="Tell it the take-home pay you want, the days you&#x27;ll really bill and your costs. It works out the day rate you need as a sole trader and through your...">
+<link rel="canonical" href="https://lifeboat-apps.com/freelance-day-rate-calculator.html">
+<style>
+:root{color-scheme:light dark;--bg:#ffffff;--ink:#14171c;--muted:#5a6472;--line:#e3e7ec;--navy:#13315C}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1720;--ink:#e8edf3;--muted:#9aa7b6;--line:#26313d;--navy:#9fb8dc}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+main{max-width:720px;margin:0 auto;padding:40px 20px 64px}
+a{color:var(--navy)}
+header{display:flex;gap:16px;align-items:center;margin-bottom:24px}
+header a{text-decoration:none;color:inherit;display:flex;gap:14px;align-items:center}
+header strong{font-size:22px}
+nav{display:flex;flex-wrap:wrap;gap:6px 18px;padding:10px 0;border-block:1px solid var(--line);margin-bottom:32px}
+nav a{font-weight:600;text-decoration:none;padding:8px 0}
+h1{font-size:36px;line-height:1.1;margin:0 0 6px}
+h2{font-size:22px;margin:28px 0 6px}
+.date{color:var(--muted);font-size:14px;margin:0 0 18px}
+ol{padding-left:1.3em}li{margin-bottom:8px}
+code{font-size:14px;overflow-wrap:anywhere}
+footer{margin-top:48px;color:var(--muted);font-size:14px;border-top:1px solid var(--line);padding-top:16px}
+.cards{display:grid;gap:16px}
+.card{border:1px solid var(--line);border-radius:10px;padding:18px}
+.card h2{margin-top:0}
+.hero{font-size:19px;color:var(--ink)}
+.cta{display:inline-block;background:var(--navy);color:var(--bg);padding:10px 16px;border-radius:8px;font-weight:600;text-decoration:none}
+.three{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin:24px 0 8px}
+.calc{border:1px solid var(--line);border-radius:10px;padding:18px;margin:18px 0;background:#f7f9fc}.calc label{display:block;font-weight:600;margin:0 0 12px}.calc input,.calc select{display:block;width:100%;max-width:260px;margin-top:6px;padding:8px;font-size:16px;border:1px solid var(--line);border-radius:6px}.calc table{margin-top:14px;background:#fff}table{border-collapse:collapse;width:100%;font-size:15px}th,td{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+</style>
+</head>
+<body>
+<main>
+<header><a href="index.html"><svg width="44" height="44" viewBox="0 0 144 144" aria-hidden="true"><rect width="144" height="144" rx="28" fill="#13315C"/><g transform="translate(72 72)"><circle r="44" fill="none" stroke="#fff" stroke-width="22"/><circle r="44" fill="none" stroke="#F2542D" stroke-width="22" stroke-dasharray="34.56 34.56" stroke-dashoffset="17.28"/></g></svg><strong>Lifeboat</strong></a></header>
+<nav aria-label="Site"><a href="index.html">Apps</a><a href="services.html">Migration service</a><a href="products.html">Templates and kits</a><a href="guides.html">Guides</a><a href="support.html">Support</a></nav>
+<h1>Freelance day rate calculator 2026/27</h1>
+<p class="date">Free calculator · UK contractors and freelancers · Updated 21 December 2026</p>
+<p>Tell it the take-home pay you want, the days you'll really bill and your costs. It works out the day rate you need as a sole trader and through your own limited company, and the salary an employee would need for the same take-home. Nothing you type leaves this page.</p>
+<div class="calc" id="dr">
+  <label>Take-home pay you want a year, after tax and NI (£)<input type="number" id="target" value="45000" min="0"></label>
+  <label>Holiday days<input type="number" id="hol" value="25" min="0"></label>
+  <label>Bank holidays<input type="number" id="bank" value="8" min="0"></label>
+  <label>Sick days<input type="number" id="sick" value="5" min="0"></label>
+  <label>Admin, sales and gaps between contracts (days)<input type="number" id="gap" value="30" min="0"></label>
+  <label>Business costs a year (£)<input type="number" id="costs" value="4000" min="0"></label>
+  <label>Extra yearly cost of running a company: accountant, payroll (£)<input type="number" id="ltdx" value="1200" min="0"></label>
+  <table>
+    <tr><td>Billable days a year</td><td id="days"></td></tr>
+    <tr><td><strong>Day rate you need as a sole trader</strong></td><td><strong id="st"></strong></td></tr>
+    <tr><td><strong>Day rate you need through a company</strong></td><td><strong id="co"></strong></td></tr>
+    <tr><td>Sole trader rate per hour (7.5-hour day)</td><td id="hr"></td></tr>
+    <tr><td>Salary an employee would need for the same take-home</td><td id="emp"></td></tr>
+  </table>
+  <h2>Take-home at other day rates</h2>
+  <table id="tab"></table>
+</div>
+<h2>How it's worked out</h2>
+<ul>
+  <li>Billable days are 260 weekdays less your holidays, bank holidays, sick days and gaps. Most freelancers bill 180 to 220 days.</li>
+  <li>Sole trader: Income Tax at 20%, 40% and 45% and Class 4 NI at 6% and 2% on profit after costs.</li>
+  <li>Company: a £12,570 salary (employer NI at 15% above £5,000, no Employment Allowance for a sole director), Corporation Tax at 19% to 25% with marginal relief, then the rest as dividends taxed at 10.75%, 35.75% or 39.35%.</li>
+  <li>Rates are found in £25 steps. It ignores IR35, VAT, pensions and student loans.</li>
+</ul>
+<p><a href="https://lifeboat-apps.com/products.html"><strong>Freelance Day Rate Calculator 2026/27 (£9)</strong></a>: the spreadsheet, with the full table from £150 to £1,000 a day and every working figure shown.</p>
+<p class="date">A guide only, not tax advice. 2026/27 rates for England, Wales and Northern Ireland.</p>
+<div class="calc" id="signup">
+<h2 style="margin-top:0">Get a reminder before each HMRC deadline</h2>
+<p>One short email before 31 January, 31 July and each quarterly update, with what to check and pay. Free. Unsubscribe any time.</p>
+<form method="POST" action="https://745e5746.sibforms.com/serve/MUIFAIwZN9xcO-ZwPWRQCWYUCPoi871J6eX5y9BTlNmKHRS33gkvKItZV7yNVd-h9MSvJoU9jmchfCXZjo-fZHLmIuqC4dZHFtCCvC3KT4JmwkvGL6Uc-snhbYOeUfLuUc9Oh_nGDoXyLs-sCRM96-trNwL5rf8y1PkK6sjvIxNu4czTXcYYKbPWixZtmocytnnSFvOpzvJCaVMVPA" target="_blank">
+<label>Your email<input type="email" name="EMAIL" required autocomplete="email"></label>
+<input type="text" name="email_address_check" value="" style="display:none" tabindex="-1" autocomplete="off">
+<input type="hidden" name="locale" value="en">
+<button type="submit" style="padding:10px 18px;font-size:16px;border-radius:6px;border:0;background:#1d4ed8;color:#fff;cursor:pointer">Send me reminders</button>
+</form>
+<p class="date">We'll email you a link to confirm. Emails are sent with Brevo. See our <a href="privacy.html">privacy notice</a>.</p>
+</div>
+<script>
+(function(){
+  var g=new Intl.NumberFormat('en-GB',{style:'currency',currency:'GBP',maximumFractionDigits:0}), M=Math.max, m=Math.min;
+  function bands(s,e,b,h,a){ return M(0,m(e,37700)-M(s,0))*b + M(0,m(e,125140)-M(s,37700))*h + M(0,e-M(s,125140))*a; }
+  function pa(t){ return M(0,12570-M(0,t-100000)/2); }
+  function v(id){ var x=parseFloat(document.getElementById(id).value); return isNaN(x)||x<0?0:x; }
+  function sole(p){ p=M(0,p); var t=M(0,p-pa(p)); return p-bands(0,t,.2,.4,.45)-(M(0,m(p,50270)-12570)*.06+M(0,p-50270)*.02); }
+  function comp(pre){
+    pre=M(0,pre); var sal=m(12570,pre), ern=M(0,sal-5000)*.15, cp=M(0,pre-sal-ern);
+    var ct=cp<=50000?cp*.19:(cp>=250000?cp*.25:cp*.25-(250000-cp)*.015), div=cp-ct;
+    var p=pa(sal+div), tnd=M(0,sal-p), free=M(0,p-sal);
+    var ds=tnd+m(500,M(0,div-free)), de=tnd+M(0,div-free);
+    return sal+div-(bands(0,tnd,.2,.4,.45)+bands(ds,de,.1075,.3575,.3935));
+  }
+  function empNet(gs){ var t=M(0,gs-pa(gs)); return gs-bands(0,t,.2,.4,.45)-(M(0,m(gs,50270)-12570)*.08+M(0,gs-50270)*.02); }
+  function set(id,t){ document.getElementById(id).textContent=t; }
+  function calc(){
+    var T=v('target'), D=M(1,260-v('hol')-v('bank')-v('sick')-v('gap')), C=v('costs'), X=v('ltdx');
+    set('days', D);
+    var st=null, co=null, rows='<tr><th>Day rate</th><th>Sole trader</th><th>Company</th></tr>';
+    for(var r=150;r<=1000;r+=25){
+      var a=sole(r*D-C), b=comp(r*D-C-X);
+      if(st===null && a>=T) st=r; if(co===null && b>=T) co=r;
+      if(r%50===0 || r===st || r===co) rows+='<tr'+((r===st||r===co)?' style="font-weight:600"':'')+'><td>'+g.format(r)+'</td><td>'+g.format(a)+'</td><td>'+g.format(b)+'</td></tr>';
+    }
+    set('st', st?g.format(st)+' a day':'Over £1,000'); set('co', co?g.format(co)+' a day':'Over £1,000');
+    set('hr', st?new Intl.NumberFormat('en-GB',{style:'currency',currency:'GBP'}).format(st/7.5):'-');
+    var e=null; for(var gs=0;gs<=200000;gs+=250){ if(empNet(gs)>=sole((st||1000)*D-C)){ e=gs; break; } }
+    set('emp', e!==null?g.format(e):'Over £200,000');
+    document.getElementById('tab').innerHTML=rows;
+  }
+  document.querySelectorAll('#dr input').forEach(function(i){ i.addEventListener('input',calc); }); calc();
+})();
+</script>
+
+<footer><p>Lifeboat · Apps and migrations for Atlassian Cloud, built on Forge · <a href="mailto:support@lifeboat-apps.com">support@lifeboat-apps.com</a></p><p class="flinks"><a href="switching.html">Switching from Connect</a> · <a href="legacy-apps.html">LEGACY apps checklist</a> · <a href="data-center-custom-apps.html">Data Center custom apps</a> · <a href="privacy.html">Privacy</a> · <a href="security.html">Security</a> · <a href="eula.html">Licence agreement</a> · <a href="support-policy.html">Support policy</a> · <a href="service-terms.html">Service terms</a></p></footer>
+</main>
+</body>
+</html>

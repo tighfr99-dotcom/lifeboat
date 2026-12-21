@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capital gains tax calculator 2026/27: shares and crypto | Lifeboat</title>
+<meta name="description" content="Work out the Capital Gains Tax on this tax year&#x27;s sales, whether you need to tell HMRC, and how much more you could sell tax-free. Nothing you type...">
+<link rel="canonical" href="https://lifeboat-apps.com/capital-gains-tax-calculator.html">
+<style>
+:root{color-scheme:light dark;--bg:#ffffff;--ink:#14171c;--muted:#5a6472;--line:#e3e7ec;--navy:#13315C}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1720;--ink:#e8edf3;--muted:#9aa7b6;--line:#26313d;--navy:#9fb8dc}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+main{max-width:720px;margin:0 auto;padding:40px 20px 64px}
+a{color:var(--navy)}
+header{display:flex;gap:16px;align-items:center;margin-bottom:24px}
+header a{text-decoration:none;color:inherit;display:flex;gap:14px;align-items:center}
+header strong{font-size:22px}
+nav{display:flex;flex-wrap:wrap;gap:6px 18px;padding:10px 0;border-block:1px solid var(--line);margin-bottom:32px}
+nav a{font-weight:600;text-decoration:none;padding:8px 0}
+h1{font-size:36px;line-height:1.1;margin:0 0 6px}
+h2{font-size:22px;margin:28px 0 6px}
+.date{color:var(--muted);font-size:14px;margin:0 0 18px}
+ol{padding-left:1.3em}li{margin-bottom:8px}
+code{font-size:14px;overflow-wrap:anywhere}
+footer{margin-top:48px;color:var(--muted);font-size:14px;border-top:1px solid var(--line);padding-top:16px}
+.cards{display:grid;gap:16px}
+.card{border:1px solid var(--line);border-radius:10px;padding:18px}
+.card h2{margin-top:0}
+.hero{font-size:19px;color:var(--ink)}
+.cta{display:inline-block;background:var(--navy);color:var(--bg);padding:10px 16px;border-radius:8px;font-weight:600;text-decoration:none}
+.three{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin:24px 0 8px}
+.calc{border:1px solid var(--line);border-radius:10px;padding:18px;margin:18px 0;background:#f7f9fc}.calc label{display:block;font-weight:600;margin:0 0 12px}.calc input,.calc select{display:block;width:100%;max-width:260px;margin-top:6px;padding:8px;font-size:16px;border:1px solid var(--line);border-radius:6px}.calc table{margin-top:14px;background:#fff}table{border-collapse:collapse;width:100%;font-size:15px}th,td{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+</style>
+</head>
+<body>
+<main>
+<header><a href="index.html"><svg width="44" height="44" viewBox="0 0 144 144" aria-hidden="true"><rect width="144" height="144" rx="28" fill="#13315C"/><g transform="translate(72 72)"><circle r="44" fill="none" stroke="#fff" stroke-width="22"/><circle r="44" fill="none" stroke="#F2542D" stroke-width="22" stroke-dasharray="34.56 34.56" stroke-dashoffset="17.28"/></g></svg><strong>Lifeboat</strong></a></header>
+<nav aria-label="Site"><a href="index.html">Apps</a><a href="services.html">Migration service</a><a href="products.html">Templates and kits</a><a href="guides.html">Guides</a><a href="support.html">Support</a></nav>
+<h1>Capital gains tax calculator 2026/27</h1>
+<p class="date">Free calculator · shares, funds and crypto · Updated 21 December 2026</p>
+<p>Work out the Capital Gains Tax on this tax year's sales, whether you need to tell HMRC, and how much more you could sell tax-free. Nothing you type leaves this page.</p>
+<div class="calc" id="cg">
+  <label>Total gains on sales this tax year (£)<input type="number" id="gains" value="25000" min="0"></label>
+  <label>Losses on sales this tax year (£)<input type="number" id="loss" value="2000" min="0"></label>
+  <label>Losses brought forward from earlier years (£)<input type="number" id="bf" value="0" min="0"></label>
+  <label>Total sale proceeds this tax year (£)<input type="number" id="proc" value="60000" min="0"></label>
+  <label>Your taxable income this year before the gains: salary, profits, rent, interest (£)<input type="number" id="inc" value="40000" min="0"></label>
+  <table>
+    <tr><td>Net gains after this year's losses</td><td id="net"></td></tr>
+    <tr><td>Brought-forward losses used</td><td id="bfu"></td></tr>
+    <tr><td>Annual exempt amount used</td><td id="aea"></td></tr>
+    <tr><td>Taxable gains</td><td id="tg"></td></tr>
+    <tr><td>Taxed at 18%</td><td id="b18"></td></tr>
+    <tr><td>Taxed at 24%</td><td id="b24"></td></tr>
+    <tr><td><strong>Capital Gains Tax</strong></td><td><strong id="tax"></strong></td></tr>
+    <tr><td>Do you need to report?</td><td id="rep"></td></tr>
+  </table>
+</div>
+<h2>The rules in short</h2>
+<ul>
+  <li>The first £3,000 of net gains a year is tax-free. Gains are then taxed at 18% while they fit in your unused basic rate band and 24% above it.</li>
+  <li>This year's losses must be set against this year's gains in full. Losses from earlier years are only used to bring gains down to £3,000, so the allowance isn't wasted.</li>
+  <li>You must report if you have tax to pay, or if your total proceeds are over £50,000 even with no tax due. Losses must be reported within 4 years to carry them forward.</li>
+  <li>Shares of the same company, and each cryptoasset, are pooled: buys on the same day and in the 30 days after a sale are matched first. That's what the paid calculator below works out.</li>
+</ul>
+<p><a href="https://lifeboat-apps.com/products.html"><strong>Capital Gains Tax Calculator: Shares and Crypto (£12)</strong></a>: enter every buy and sell; it applies the same-day, 30-day and Section 104 pool rules for you and gives the figures for your tax return.</p>
+<p class="date">A guide only, not tax advice. 2026/27 rates; residential property has its own rules and 60-day reporting.</p>
+<div class="calc" id="signup">
+<h2 style="margin-top:0">Get a reminder before each HMRC deadline</h2>
+<p>One short email before 31 January, 31 July and each quarterly update, with what to check and pay. Free. Unsubscribe any time.</p>
+<form method="POST" action="https://745e5746.sibforms.com/serve/MUIFAIwZN9xcO-ZwPWRQCWYUCPoi871J6eX5y9BTlNmKHRS33gkvKItZV7yNVd-h9MSvJoU9jmchfCXZjo-fZHLmIuqC4dZHFtCCvC3KT4JmwkvGL6Uc-snhbYOeUfLuUc9Oh_nGDoXyLs-sCRM96-trNwL5rf8y1PkK6sjvIxNu4czTXcYYKbPWixZtmocytnnSFvOpzvJCaVMVPA" target="_blank">
+<label>Your email<input type="email" name="EMAIL" required autocomplete="email"></label>
+<input type="text" name="email_address_check" value="" style="display:none" tabindex="-1" autocomplete="off">
+<input type="hidden" name="locale" value="en">
+<button type="submit" style="padding:10px 18px;font-size:16px;border-radius:6px;border:0;background:#1d4ed8;color:#fff;cursor:pointer">Send me reminders</button>
+</form>
+<p class="date">We'll email you a link to confirm. Emails are sent with Brevo. See our <a href="privacy.html">privacy notice</a>.</p>
+</div>
+<script>
+(function(){
+  var g=new Intl.NumberFormat('en-GB',{style:'currency',currency:'GBP',maximumFractionDigits:2}), M=Math.max, m=Math.min;
+  function v(id){ var x=parseFloat(document.getElementById(id).value); return isNaN(x)||x<0?0:x; }
+  function set(id,t){ document.getElementById(id).textContent=t; }
+  function calc(){
+    var gains=v('gains'), loss=v('loss'), bf=v('bf'), proc=v('proc'), inc=v('inc');
+    var net=gains-loss, bfu=net>3000?m(bf,net-3000):0, after=M(0,net)-bfu, aea=m(3000,M(0,after)), tg=M(0,after-3000);
+    var pa=M(0,12570-M(0,inc-100000)/2), ti=M(0,inc-pa), room=M(0,37700-ti);
+    var b18=m(tg,room), b24=tg-b18, tax=b18*.18+b24*.24;
+    set('net', net<0? g.format(net)+' (a loss to carry forward)':g.format(net)); set('bfu',g.format(bfu)); set('aea',g.format(aea)); set('tg',g.format(tg));
+    set('b18',g.format(b18)); set('b24',g.format(b24)); set('tax',g.format(tax));
+    set('rep', tax>0 ? 'Yes: on your Self Assessment return (deadline 31 January 2028), or with the real-time service' : (proc>50000 ? 'Yes: proceeds over £50,000, even with no tax to pay' : (net<0 ? 'Only if you want to claim the loss' : 'No')));
+  }
+  document.querySelectorAll('#cg input').forEach(function(i){ i.addEventListener('input',calc); }); calc();
+})();
+</script>
+
+<footer><p>Lifeboat · Apps and migrations for Atlassian Cloud, built on Forge · <a href="mailto:support@lifeboat-apps.com">support@lifeboat-apps.com</a></p><p class="flinks"><a href="switching.html">Switching from Connect</a> · <a href="legacy-apps.html">LEGACY apps checklist</a> · <a href="data-center-custom-apps.html">Data Center custom apps</a> · <a href="privacy.html">Privacy</a> · <a href="security.html">Security</a> · <a href="eula.html">Licence agreement</a> · <a href="support-policy.html">Support policy</a> · <a href="service-terms.html">Service terms</a></p></footer>
+</main>
+</body>
+</html>
