@@ -122,14 +122,25 @@ footer{margin-top:48px;color:var(--muted);font-size:14px;border-top:1px solid va
       t+='<tr><td>'+x[0]+'</td><td>'+f1(R.max)+' ('+R.where+')</td><td>'+f1(L.max)+' ('+L.where+')</td><td>'+f1(R.CT)+'</td><td>'+f1(L.CT)+'</td></tr>';
     });
     document.getElementById('thick').innerHTML=t;
-    // side-on drawing, horizontal meridian, 1.67
-    function shape(o,x0,label){
-      var s=6, w=A*1.2*s/6*1.0, cx=x0+w/2, nas=o.nasal, tem=o.temporal, ct=o.CT;
-      var L=x0, Rr=x0+w, y=70;
-      var p='M'+L+','+(y-tem*s/2)+' Q'+cx+','+(y-ct*s/2-(ct-tem)*s/4)+' '+Rr+','+(y-nas*s/2)+' L'+Rr+','+(y+nas*s/2)+' Q'+cx+','+(y+ct*s/2+(ct-tem)*s/4)+' '+L+','+(y+tem*s/2)+' Z';
-      return '<path d="'+p+'" fill="#dbeafe" stroke="#1d4ed8"/><text x="'+cx+'" y="18" text-anchor="middle" font-size="13">'+label+'</text><text x="'+L+'" y="128" font-size="11">temporal '+f1(tem)+'</text><text x="'+Rr+'" y="128" font-size="11" text-anchor="end">nasal '+f1(nas)+'</text><text x="'+cx+'" y="145" font-size="11" text-anchor="middle">centre '+f1(ct)+' mm</text>';
+    // side-on drawing across the horizontal meridian, 1.67, as seen facing the patient
+    function draw(S,C,ax,dec,ct,x0,label,mirror){
+      var n=1.67, Fh=mer(S,C,ax,180), sx=5, sy=6, mid=95, w=A*sx, pts=[], i, x, t;
+      for(i=0;i<=40;i++){ x=-(A/2+dec)+A*i/40; t=ct-(Fh>0?1:-1)*sag(Fh,n,Math.abs(x)); pts.push([x,t]); }
+      function X(x){ var u=(x+(A/2+dec))*sx; return mirror? x0+w-u : x0+u; }
+      var top=pts.map(function(p){return X(p[0])+','+(mid-p[1]*sy/2).toFixed(1);}).join(' ');
+      var bot=pts.slice().reverse().map(function(p){return X(p[0])+','+(mid+p[1]*sy/2).toFixed(1);}).join(' ');
+      var tem=pts[0][1], nas=pts[40][1], xt=X(pts[0][0]), xn=X(pts[40][0]), xc=X(0);
+      return '<text x="'+(x0+w/2)+'" y="20" text-anchor="middle" font-size="14" font-weight="600">'+label+'</text>'+
+        '<polygon points="'+top+' '+bot+'" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>'+
+        '<line x1="'+xc+'" y1="40" x2="'+xc+'" y2="150" stroke="#94a3b8" stroke-dasharray="3,3"/>'+
+        '<text x="'+xc+'" y="170" text-anchor="middle" font-size="12">optical centre '+f1(ct)+' mm</text>'+
+        '<text x="'+xt+'" y="192" text-anchor="'+(mirror?'end':'start')+'" font-size="12">temporal '+f1(tem)+' mm</text>'+
+        '<text x="'+xn+'" y="192" text-anchor="'+(mirror?'start':'end')+'" font-size="12">nasal '+f1(nas)+' mm</text>';
     }
-    if(R67&&L67) document.getElementById('draw').innerHTML='<svg viewBox="0 0 640 150" width="100%" style="max-width:640px" role="img" aria-label="Side view of the lenses in 1.67">'+shape(R67,20,'Right, 1.67, side view across')+shape(L67,340,'Left, 1.67, side view across')+'</svg>';
+    if(R67&&L67){
+      var W=A*5;
+      document.getElementById('draw').innerHTML='<p class="date">Side view across the horizontal meridian in 1.67, as you face the patient. Thickness is drawn 1.2× larger than width.</p><svg viewBox="0 0 '+(2*W+60)+' 200" width="100%" style="max-width:'+(2*W+60)+'px" role="img" aria-label="Side view of both lenses in 1.67">'+draw(v('rs'),v('rc'),v('ra'),dr,R67.CT,10,'Right',false)+draw(v('ls'),v('lc'),v('la'),dl,L67.CT,W+50,'Left',true)+'</svg>';
+    }
     var z='<tr><th>Eye size A</th><th>Decentration</th><th>Min blank</th><th>Thickest point, 1.67</th></tr>';
     for(var a=A-6;a<=A+6;a+=2){
       if(a<38) continue;
