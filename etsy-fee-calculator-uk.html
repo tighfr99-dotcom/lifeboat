@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Etsy fee calculator UK 2026: fees, VAT and profit per sale | Lifeboat</title>
+<meta name="description" content="See every fee Etsy takes from a sale, including the 20% VAT on fees for sellers who aren&#x27;t VAT registered, and what you actually make after materials...">
+<link rel="canonical" href="https://lifeboat-apps.com/etsy-fee-calculator-uk.html">
+<style>
+:root{color-scheme:light dark;--bg:#ffffff;--ink:#14171c;--muted:#5a6472;--line:#e3e7ec;--navy:#13315C}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1720;--ink:#e8edf3;--muted:#9aa7b6;--line:#26313d;--navy:#9fb8dc}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+main{max-width:720px;margin:0 auto;padding:40px 20px 64px}
+a{color:var(--navy)}
+header{display:flex;gap:16px;align-items:center;margin-bottom:24px}
+header a{text-decoration:none;color:inherit;display:flex;gap:14px;align-items:center}
+header strong{font-size:22px}
+nav{display:flex;flex-wrap:wrap;gap:6px 18px;padding:10px 0;border-block:1px solid var(--line);margin-bottom:32px}
+nav a{font-weight:600;text-decoration:none;padding:8px 0}
+h1{font-size:36px;line-height:1.1;margin:0 0 6px}
+h2{font-size:22px;margin:28px 0 6px}
+.date{color:var(--muted);font-size:14px;margin:0 0 18px}
+ol{padding-left:1.3em}li{margin-bottom:8px}
+code{font-size:14px;overflow-wrap:anywhere}
+footer{margin-top:48px;color:var(--muted);font-size:14px;border-top:1px solid var(--line);padding-top:16px}
+.cards{display:grid;gap:16px}
+.card{border:1px solid var(--line);border-radius:10px;padding:18px}
+.card h2{margin-top:0}
+.hero{font-size:19px;color:var(--ink)}
+.cta{display:inline-block;background:var(--navy);color:var(--bg);padding:10px 16px;border-radius:8px;font-weight:600;text-decoration:none}
+.three{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin:24px 0 8px}
+.calc{border:1px solid var(--line);border-radius:10px;padding:18px;margin:18px 0;background:#f7f9fc}.calc label{display:block;font-weight:600;margin:0 0 12px}.calc input,.calc select{display:block;width:100%;max-width:260px;margin-top:6px;padding:8px;font-size:16px;border:1px solid var(--line);border-radius:6px}.calc table{margin-top:14px;background:#fff}table{border-collapse:collapse;width:100%;font-size:15px}th,td{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+</style>
+</head>
+<body>
+<main>
+<header><a href="index.html"><svg width="44" height="44" viewBox="0 0 144 144" aria-hidden="true"><rect width="144" height="144" rx="28" fill="#13315C"/><g transform="translate(72 72)"><circle r="44" fill="none" stroke="#fff" stroke-width="22"/><circle r="44" fill="none" stroke="#F2542D" stroke-width="22" stroke-dasharray="34.56 34.56" stroke-dashoffset="17.28"/></g></svg><strong>Lifeboat</strong></a></header>
+<nav aria-label="Site"><a href="index.html">Apps</a><a href="services.html">Migration service</a><a href="products.html">Templates and kits</a><a href="guides.html">Guides</a><a href="support.html">Support</a></nav>
+<h1>Etsy fee calculator UK</h1>
+<p class="date">Free calculator · for UK Etsy sellers · Updated 21 December 2026</p>
+<p>See every fee Etsy takes from a sale, including the 20% VAT on fees for sellers who aren't VAT registered, and what you actually make after materials and postage. Nothing you type leaves this page.</p>
+<div class="calc" id="et">
+  <label>Item price (£)<input type="number" id="price" value="24" min="0" step="0.01"></label>
+  <label>Postage you charge the buyer (£)<input type="number" id="post" value="3.50" min="0" step="0.01"></label>
+  <label>What the postage actually costs you (£)<input type="number" id="postcost" value="3.20" min="0" step="0.01"></label>
+  <label>Materials and packaging (£)<input type="number" id="mat" value="6" min="0" step="0.01"></label>
+  <label>Sale came through Offsite Ads?<select id="oa"><option value="0">No</option><option value="0.15">Yes: 15%</option><option value="0.12">Yes: 12% (shop over $10,000 a year)</option></select></label>
+  <label>Are you VAT registered (VAT number given to Etsy)?<select id="vat"><option value="0.2">No</option><option value="0">Yes</option></select></label>
+  <table>
+    <tr><td>Listing fee</td><td id="lf"></td></tr>
+    <tr><td>Transaction fee (6.5% of item and postage)</td><td id="tf"></td></tr>
+    <tr><td>Payment processing (4% + £0.20)</td><td id="pp"></td></tr>
+    <tr><td>Regulatory operating fee (0.48%)</td><td id="rof"></td></tr>
+    <tr><td>Offsite Ads</td><td id="oaf"></td></tr>
+    <tr><td>VAT on fees</td><td id="vf"></td></tr>
+    <tr><td><strong>Total Etsy fees</strong></td><td><strong id="fees"></strong></td></tr>
+    <tr><td>Fees as a share of what the buyer paid</td><td id="pct"></td></tr>
+    <tr><td><strong>Profit on this sale</strong></td><td><strong id="profit"></strong></td></tr>
+    <tr><td>Price you'd need for a 30% profit margin</td><td id="need"></td></tr>
+  </table>
+</div>
+<h2>The fees in short</h2>
+<ul>
+  <li>Listing: $0.20 (about £0.16) each time an item is listed or renewed, including after each sale.</li>
+  <li>Transaction: 6.5% of the item price, postage and gift wrap. Payment processing: 4% + £0.20 on the order total. Regulatory operating fee: 0.48% from 22 June 2026.</li>
+  <li>Offsite Ads: 15% of the order (12% once your shop sells over $10,000 in a year), only on sales from those ads.</li>
+  <li>Sellers in the UK without a VAT number pay 20% VAT on Etsy's fees and can't reclaim it.</li>
+</ul>
+<p>Selling over £1,000 a year? You'll need to tell HMRC. <a href="vinted-ebay-tax-checker.html">Check whether you need to register</a>.</p>
+<p><a href="https://tighboat.gumroad.com/l/etsy-seller-bookkeeping-uk"><strong>Etsy Seller Bookkeeping UK (£12)</strong></a>: log each order and the workbook works out every fee, your payout and profit, month by month, with the totals for your tax return.</p>
+<p class="date">A guide only. Fees as published by Etsy for UK sellers; check your own statement.</p>
+<div class="calc" id="signup">
+<h2 style="margin-top:0">Get a reminder before each HMRC deadline</h2>
+<p>One short email before 31 January, 31 July and each quarterly update, with what to check and pay. Free. Unsubscribe any time.</p>
+<form method="POST" action="https://745e5746.sibforms.com/serve/MUIFAIwZN9xcO-ZwPWRQCWYUCPoi871J6eX5y9BTlNmKHRS33gkvKItZV7yNVd-h9MSvJoU9jmchfCXZjo-fZHLmIuqC4dZHFtCCvC3KT4JmwkvGL6Uc-snhbYOeUfLuUc9Oh_nGDoXyLs-sCRM96-trNwL5rf8y1PkK6sjvIxNu4czTXcYYKbPWixZtmocytnnSFvOpzvJCaVMVPA" target="_blank">
+<label>Your email<input type="email" name="EMAIL" required autocomplete="email"></label>
+<input type="text" name="email_address_check" value="" style="display:none" tabindex="-1" autocomplete="off">
+<input type="hidden" name="locale" value="en">
+<button type="submit" style="padding:10px 18px;font-size:16px;border-radius:6px;border:0;background:#1d4ed8;color:#fff;cursor:pointer">Send me reminders</button>
+</form>
+<p class="date">We'll email you a link to confirm. Emails are sent with Brevo. See our <a href="privacy.html">privacy notice</a>.</p>
+</div>
+<script>
+(function(){
+  var g=new Intl.NumberFormat('en-GB',{style:'currency',currency:'GBP'});
+  function v(id){ var x=parseFloat(document.getElementById(id).value); return isNaN(x)||x<0?0:x; }
+  function set(id,t){ document.getElementById(id).textContent=t; }
+  function fees(price,post,oa,vat){ var o=price+post; return { lf:0.16, tf:o*0.065, pp:o*0.04+0.20, rof:o*0.0048, oa:o*oa, vat:vat, total:(0.16+o*(0.065+0.04+0.0048+oa)+0.20)*(1+vat) }; }
+  function calc(){
+    var price=v('price'), post=v('post'), oa=parseFloat(document.getElementById('oa').value), vat=parseFloat(document.getElementById('vat').value);
+    var f=fees(price,post,oa,vat), base=f.lf+f.tf+f.pp+f.rof+f.oa;
+    set('lf',g.format(f.lf)); set('tf',g.format(f.tf)); set('pp',g.format(f.pp)); set('rof',g.format(f.rof)); set('oaf',g.format(f.oa)); set('vf',g.format(base*vat)); set('fees',g.format(f.total));
+    set('pct', price+post>0?(f.total/(price+post)*100).toFixed(1)+'%':'-');
+    var profit=price+post-f.total-v('postcost')-v('mat'); set('profit',g.format(profit));
+    var need=null; for(var p=0.5;p<=2000;p+=0.05){ var q=fees(p,post,oa,vat); if(p+post-q.total-v('postcost')-v('mat')>=0.3*(p+post)){ need=p; break; } }
+    set('need', need?g.format(Math.ceil(need*20)/20):'Over £2,000');
+  }
+  document.querySelectorAll('#et input,#et select').forEach(function(i){ i.addEventListener('input',calc); i.addEventListener('change',calc); }); calc();
+})();
+</script>
+
+<footer><p>Lifeboat · Apps and migrations for Atlassian Cloud, built on Forge · <a href="mailto:support@lifeboat-apps.com">support@lifeboat-apps.com</a></p><p class="flinks"><a href="switching.html">Switching from Connect</a> · <a href="legacy-apps.html">LEGACY apps checklist</a> · <a href="data-center-custom-apps.html">Data Center custom apps</a> · <a href="privacy.html">Privacy</a> · <a href="security.html">Security</a> · <a href="eula.html">Licence agreement</a> · <a href="support-policy.html">Support policy</a> · <a href="service-terms.html">Service terms</a></p></footer>
+</main>
+</body>
+</html>

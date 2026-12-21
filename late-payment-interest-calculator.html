@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Late payment interest calculator UK: statutory interest and compensation | Lifeboat</title>
+<meta name="description" content="If a business customer pays you late, the law lets you charge interest at 8% above the Bank of England reference rate, plus fixed compensation of £40,...">
+<link rel="canonical" href="https://lifeboat-apps.com/late-payment-interest-calculator.html">
+<style>
+:root{color-scheme:light dark;--bg:#ffffff;--ink:#14171c;--muted:#5a6472;--line:#e3e7ec;--navy:#13315C}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1720;--ink:#e8edf3;--muted:#9aa7b6;--line:#26313d;--navy:#9fb8dc}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+main{max-width:720px;margin:0 auto;padding:40px 20px 64px}
+a{color:var(--navy)}
+header{display:flex;gap:16px;align-items:center;margin-bottom:24px}
+header a{text-decoration:none;color:inherit;display:flex;gap:14px;align-items:center}
+header strong{font-size:22px}
+nav{display:flex;flex-wrap:wrap;gap:6px 18px;padding:10px 0;border-block:1px solid var(--line);margin-bottom:32px}
+nav a{font-weight:600;text-decoration:none;padding:8px 0}
+h1{font-size:36px;line-height:1.1;margin:0 0 6px}
+h2{font-size:22px;margin:28px 0 6px}
+.date{color:var(--muted);font-size:14px;margin:0 0 18px}
+ol{padding-left:1.3em}li{margin-bottom:8px}
+code{font-size:14px;overflow-wrap:anywhere}
+footer{margin-top:48px;color:var(--muted);font-size:14px;border-top:1px solid var(--line);padding-top:16px}
+.cards{display:grid;gap:16px}
+.card{border:1px solid var(--line);border-radius:10px;padding:18px}
+.card h2{margin-top:0}
+.hero{font-size:19px;color:var(--ink)}
+.cta{display:inline-block;background:var(--navy);color:var(--bg);padding:10px 16px;border-radius:8px;font-weight:600;text-decoration:none}
+.three{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin:24px 0 8px}
+.calc{border:1px solid var(--line);border-radius:10px;padding:18px;margin:18px 0;background:#f7f9fc}.calc label{display:block;font-weight:600;margin:0 0 12px}.calc input,.calc select{display:block;width:100%;max-width:260px;margin-top:6px;padding:8px;font-size:16px;border:1px solid var(--line);border-radius:6px}.calc table{margin-top:14px;background:#fff}table{border-collapse:collapse;width:100%;font-size:15px}th,td{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+</style>
+</head>
+<body>
+<main>
+<header><a href="index.html"><svg width="44" height="44" viewBox="0 0 144 144" aria-hidden="true"><rect width="144" height="144" rx="28" fill="#13315C"/><g transform="translate(72 72)"><circle r="44" fill="none" stroke="#fff" stroke-width="22"/><circle r="44" fill="none" stroke="#F2542D" stroke-width="22" stroke-dasharray="34.56 34.56" stroke-dashoffset="17.28"/></g></svg><strong>Lifeboat</strong></a></header>
+<nav aria-label="Site"><a href="index.html">Apps</a><a href="services.html">Migration service</a><a href="products.html">Templates and kits</a><a href="guides.html">Guides</a><a href="support.html">Support</a></nav>
+<h1>Late payment interest calculator</h1>
+<p class="date">Free calculator · for invoices to UK business customers · Updated 21 December 2026</p>
+<p>If a business customer pays you late, the law lets you charge interest at 8% above the Bank of England reference rate, plus fixed compensation of £40, £70 or £100. Work out what you can claim on an invoice. Nothing you type leaves this page.</p>
+<div class="calc" id="lp">
+  <label>Invoice amount (£, including VAT)<input type="number" id="amt" value="2400" min="0" step="0.01"></label>
+  <label>Date payment was due<input type="date" id="due" value="2026-10-31"></label>
+  <label>Date paid (leave blank if still unpaid)<input type="date" id="paid" value=""></label>
+  <table>
+    <tr><td>Days late</td><td id="days"></td></tr>
+    <tr><td>Reference rate for that due date</td><td id="ref"></td></tr>
+    <tr><td>Statutory interest rate</td><td id="rate"></td></tr>
+    <tr><td>Interest per day</td><td id="daily"></td></tr>
+    <tr><td>Interest so far</td><td id="int"></td></tr>
+    <tr><td>Fixed compensation</td><td id="comp"></td></tr>
+    <tr><td><strong>Total you can claim on top of the invoice</strong></td><td><strong id="tot"></strong></td></tr>
+  </table>
+</div>
+<h2>The rules in short</h2>
+<ul>
+  <li>This comes from the Late Payment of Commercial Debts (Interest) Act 1998. It applies to business-to-business invoices only, not to consumers, and not where your contract sets its own reasonable late payment terms.</li>
+  <li>If no payment date was agreed, payment is due 30 days after the customer received the invoice or the goods or services, whichever is later.</li>
+  <li>The reference rate is the Bank of England Bank Rate on 31 December for debts falling due from January to June, and on 30 June for July to December. It stays fixed for that debt.</li>
+  <li>Simple interest only. Compensation is £40 for debts under £1,000, £70 from £1,000 to £9,999.99 and £100 from £10,000. You can also claim reasonable recovery costs above that.</li>
+</ul>
+<p><a href="https://lifeboat-apps.com/products.html"><strong>Invoice and Late Payment Tracker (£9)</strong></a>: log every invoice and see what's due, what's overdue, an aged debt summary and the interest and compensation on each one, with chase letter wording.</p>
+<p class="date">A guide only, not legal advice. Reference rate for January to June 2027 assumes Bank Rate stays at 4% to 31 December 2026.</p>
+<div class="calc" id="signup">
+<h2 style="margin-top:0">Get a reminder before each HMRC deadline</h2>
+<p>One short email before 31 January, 31 July and each quarterly update, with what to check and pay. Free. Unsubscribe any time.</p>
+<form method="POST" action="https://745e5746.sibforms.com/serve/MUIFAIwZN9xcO-ZwPWRQCWYUCPoi871J6eX5y9BTlNmKHRS33gkvKItZV7yNVd-h9MSvJoU9jmchfCXZjo-fZHLmIuqC4dZHFtCCvC3KT4JmwkvGL6Uc-snhbYOeUfLuUc9Oh_nGDoXyLs-sCRM96-trNwL5rf8y1PkK6sjvIxNu4czTXcYYKbPWixZtmocytnnSFvOpzvJCaVMVPA" target="_blank">
+<label>Your email<input type="email" name="EMAIL" required autocomplete="email"></label>
+<input type="text" name="email_address_check" value="" style="display:none" tabindex="-1" autocomplete="off">
+<input type="hidden" name="locale" value="en">
+<button type="submit" style="padding:10px 18px;font-size:16px;border-radius:6px;border:0;background:#1d4ed8;color:#fff;cursor:pointer">Send me reminders</button>
+</form>
+<p class="date">We'll email you a link to confirm. Emails are sent with Brevo. See our <a href="privacy.html">privacy notice</a>.</p>
+</div>
+<script>
+(function(){
+  var REF=[['2023-01-01',3.5],['2023-07-01',5.0],['2024-01-01',5.25],['2024-07-01',5.25],['2025-01-01',4.75],['2025-07-01',4.25],['2026-01-01',3.75],['2026-07-01',3.75],['2027-01-01',4.0],['2027-07-01',4.0]];
+  var g=new Intl.NumberFormat('en-GB',{style:'currency',currency:'GBP'});
+  function set(id,t){ document.getElementById(id).textContent=t; }
+  function d(s){ var p=s.split('-'); return Date.UTC(+p[0],+p[1]-1,+p[2]); }
+  function calc(){
+    var amt=parseFloat(document.getElementById('amt').value)||0, due=document.getElementById('due').value, paid=document.getElementById('paid').value;
+    if(!due){ return; }
+    var now=new Date(), end=paid?d(paid):Date.UTC(now.getFullYear(),now.getMonth(),now.getDate());
+    var days=Math.max(0,Math.round((end-d(due))/86400000)), ref=null;
+    REF.forEach(function(r){ if(d(due)>=d(r[0])) ref=r[1]; });
+    set('days',days);
+    if(ref===null){ set('ref','Before 2023: look up the rate'); ['rate','daily','int','comp','tot'].forEach(function(i){set(i,'-');}); return; }
+    var rate=8+ref, daily=Math.round(amt*rate/100/365*100)/100, interest=days>0?Math.round(amt*rate/100/365*days*100)/100:0, comp=days>0?(amt<1000?40:(amt<10000?70:100)):0;
+    set('ref',ref.toFixed(2)+'%'); set('rate',rate.toFixed(2)+'%'); set('daily',g.format(daily)); set('int',g.format(interest)); set('comp',g.format(comp)); set('tot',g.format(interest+comp));
+  }
+  document.querySelectorAll('#lp input').forEach(function(i){ i.addEventListener('input',calc); i.addEventListener('change',calc); }); calc();
+})();
+</script>
+
+<footer><p>Lifeboat · Apps and migrations for Atlassian Cloud, built on Forge · <a href="mailto:support@lifeboat-apps.com">support@lifeboat-apps.com</a></p><p class="flinks"><a href="switching.html">Switching from Connect</a> · <a href="legacy-apps.html">LEGACY apps checklist</a> · <a href="data-center-custom-apps.html">Data Center custom apps</a> · <a href="privacy.html">Privacy</a> · <a href="security.html">Security</a> · <a href="eula.html">Licence agreement</a> · <a href="support-policy.html">Support policy</a> · <a href="service-terms.html">Service terms</a></p></footer>
+</main>
+</body>
+</html>
