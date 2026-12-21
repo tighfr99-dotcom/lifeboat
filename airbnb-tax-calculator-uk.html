@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Airbnb tax calculator UK: short-let profit and tax since the holiday let rules ended | Lifeboat</title>
+<meta name="description" content="Work out your profit and tax on a short-let. Since 6 April 2025 furnished holiday lets are taxed like any other rental: mortgage interest only gets a...">
+<link rel="canonical" href="https://lifeboat-apps.com/airbnb-tax-calculator-uk.html">
+<style>
+:root{color-scheme:light dark;--bg:#ffffff;--ink:#14171c;--muted:#5a6472;--line:#e3e7ec;--navy:#13315C}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1720;--ink:#e8edf3;--muted:#9aa7b6;--line:#26313d;--navy:#9fb8dc}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+main{max-width:720px;margin:0 auto;padding:40px 20px 64px}
+a{color:var(--navy)}
+header{display:flex;gap:16px;align-items:center;margin-bottom:24px}
+header a{text-decoration:none;color:inherit;display:flex;gap:14px;align-items:center}
+header strong{font-size:22px}
+nav{display:flex;flex-wrap:wrap;gap:6px 18px;padding:10px 0;border-block:1px solid var(--line);margin-bottom:32px}
+nav a{font-weight:600;text-decoration:none;padding:8px 0}
+h1{font-size:36px;line-height:1.1;margin:0 0 6px}
+h2{font-size:22px;margin:28px 0 6px}
+.date{color:var(--muted);font-size:14px;margin:0 0 18px}
+ol{padding-left:1.3em}li{margin-bottom:8px}
+code{font-size:14px;overflow-wrap:anywhere}
+footer{margin-top:48px;color:var(--muted);font-size:14px;border-top:1px solid var(--line);padding-top:16px}
+.cards{display:grid;gap:16px}
+.card{border:1px solid var(--line);border-radius:10px;padding:18px}
+.card h2{margin-top:0}
+.hero{font-size:19px;color:var(--ink)}
+.cta{display:inline-block;background:var(--navy);color:var(--bg);padding:10px 16px;border-radius:8px;font-weight:600;text-decoration:none}
+.three{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin:24px 0 8px}
+.calc{border:1px solid var(--line);border-radius:10px;padding:18px;margin:18px 0;background:#f7f9fc}.calc label{display:block;font-weight:600;margin:0 0 12px}.calc input,.calc select{display:block;width:100%;max-width:260px;margin-top:6px;padding:8px;font-size:16px;border:1px solid var(--line);border-radius:6px}.calc table{margin-top:14px;background:#fff}table{border-collapse:collapse;width:100%;font-size:15px}th,td{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+</style>
+</head>
+<body>
+<main>
+<header><a href="index.html"><svg width="44" height="44" viewBox="0 0 144 144" aria-hidden="true"><rect width="144" height="144" rx="28" fill="#13315C"/><g transform="translate(72 72)"><circle r="44" fill="none" stroke="#fff" stroke-width="22"/><circle r="44" fill="none" stroke="#F2542D" stroke-width="22" stroke-dasharray="34.56 34.56" stroke-dashoffset="17.28"/></g></svg><strong>Lifeboat</strong></a></header>
+<nav aria-label="Site"><a href="index.html">Apps</a><a href="services.html">Migration service</a><a href="calculators.html">Free calculators</a><a href="products.html">Templates and kits</a><a href="guides.html">Guides</a><a href="support.html">Support</a></nav>
+<h1>Airbnb and short-let tax calculator (UK)</h1>
+<p class="date">Free calculator · hosts letting a whole property · Updated 21 December 2026</p>
+<p>Work out your profit and tax on a short-let. Since 6 April 2025 furnished holiday lets are taxed like any other rental: mortgage interest only gets a basic-rate credit, and from April 2027 property income has its own higher rates. Nothing you type leaves this page.</p>
+<div class="calc" id="sl">
+  <label>Average nightly rate (£)<input type="number" id="rate" value="120" min="0"></label>
+  <label>Nights booked a year<input type="number" id="nights" value="180" min="0" max="366"></label>
+  <label>Cleaning fees charged to guests a year (£)<input type="number" id="clean" value="2700" min="0"></label>
+  <label>Platform host fee (% of bookings)<input type="number" id="fee" value="15.5" min="0" step="0.5"></label>
+  <label>Cleaning, laundry and supplies a year (£)<input type="number" id="cleancost" value="4500" min="0"></label>
+  <label>Bills, council tax or business rates, insurance, repairs and other costs a year (£)<input type="number" id="costs" value="6500" min="0"></label>
+  <label>Mortgage interest a year (£)<input type="number" id="int" value="5400" min="0"></label>
+  <label>Your other income a year: salary, pension, profits (£)<input type="number" id="other" value="40000" min="0"></label>
+  <table>
+    <tr><th></th><th>2026/27</th><th>2027/28</th></tr>
+    <tr><td>Income from bookings and cleaning fees</td><td id="inc" colspan="2"></td></tr>
+    <tr><td>Profit before mortgage interest</td><td id="pbi" colspan="2"></td></tr>
+    <tr><td>Tax on the short-let</td><td id="t26"></td><td id="t27"></td></tr>
+    <tr><td><strong>You keep after interest and tax</strong></td><td><strong id="k26"></strong></td><td><strong id="k27"></strong></td></tr>
+    <tr><td>Occupancy</td><td id="occ" colspan="2"></td></tr>
+  </table>
+</div>
+<h2>What changed</h2>
+<ul>
+  <li>The furnished holiday lettings regime ended on 5 April 2025. Mortgage interest now gets a 20% tax credit (24% from 2027/28) instead of being deducted in full, and profits no longer count as relevant earnings for pensions.</li>
+  <li>From 6 April 2027 property income is taxed at 24%, 44% and 49% (Budget 2026).</li>
+  <li>If you let a room in your own home, Rent a Room relief lets you earn £7,500 a year tax-free instead.</li>
+</ul>
+<p><a href="https://lifeboat-apps.com/products.html"><strong>Short-Let Profit and Tax Tracker (£12)</strong></a>: log every booking and cost, track occupancy and nightly rates by month, and get the figures for the property pages of your tax return.</p>
+<p class="date">A guide only, not tax advice. England, Wales and Northern Ireland. Ignores capital allowances on items bought before April 2025.</p>
+<div class="calc" id="signup">
+<h2 style="margin-top:0">Get a reminder before each HMRC deadline</h2>
+<p>One short email before 31 January, 31 July and each quarterly update, with what to check and pay. Free. Unsubscribe any time.</p>
+<form method="POST" action="https://745e5746.sibforms.com/serve/MUIFAIwZN9xcO-ZwPWRQCWYUCPoi871J6eX5y9BTlNmKHRS33gkvKItZV7yNVd-h9MSvJoU9jmchfCXZjo-fZHLmIuqC4dZHFtCCvC3KT4JmwkvGL6Uc-snhbYOeUfLuUc9Oh_nGDoXyLs-sCRM96-trNwL5rf8y1PkK6sjvIxNu4czTXcYYKbPWixZtmocytnnSFvOpzvJCaVMVPA" target="_blank">
+<label>Your email<input type="email" name="EMAIL" required autocomplete="email"></label>
+<input type="text" name="email_address_check" value="" style="display:none" tabindex="-1" autocomplete="off">
+<input type="hidden" name="locale" value="en">
+<button type="submit" style="padding:10px 18px;font-size:16px;border-radius:6px;border:0;background:#1d4ed8;color:#fff;cursor:pointer">Send me reminders</button>
+</form>
+<p class="date">We'll email you a link to confirm. Emails are sent with Brevo. See our <a href="privacy.html">privacy notice</a>.</p>
+</div>
+<script>
+(function(){
+  var g=new Intl.NumberFormat('en-GB',{style:'currency',currency:'GBP',maximumFractionDigits:0}), M=Math.max, m=Math.min;
+  function bands(s,e,b,h,a){ return M(0,m(e,37700)-M(s,0))*b + M(0,m(e,125140)-M(s,37700))*h + M(0,e-M(s,125140))*a; }
+  function pa(t){ return M(0,12570-M(0,t-100000)/2); }
+  function v(id){ var x=parseFloat(document.getElementById(id).value); return isNaN(x)||x<0?0:x; }
+  function set(id,t){ document.getElementById(id).textContent=t; }
+  function tax(profit,interest,other,b,h,a,cr){
+    var p=pa(other+M(0,profit)), bp=pa(other), base=bands(0,M(0,other-bp),.2,.4,.45), ot=bands(0,M(0,other-p),.2,.4,.45);
+    var s=M(0,other-p), e=s+M(0,M(0,profit)-M(0,p-other));
+    return M(0, ot-base+bands(s,e,b,h,a)-cr*m(interest,M(0,profit),M(0,other+M(0,profit)-p)));
+  }
+  function calc(){
+    var book=v('rate')*v('nights'), inc=book+v('clean'), fees=inc*v('fee')/100, pbi=inc-fees-v('cleancost')-v('costs'), it=v('int'), o=v('other');
+    var a=tax(pbi,it,o,.2,.4,.45,.2), b=tax(pbi,it,o,.24,.44,.49,.24);
+    set('inc',g.format(inc)); set('pbi',g.format(pbi)); set('t26',g.format(a)); set('t27',g.format(b));
+    set('k26',g.format(pbi-it-a)); set('k27',g.format(pbi-it-b)); set('occ',Math.round(v('nights')/365*100)+'% of nights booked');
+  }
+  document.querySelectorAll('#sl input').forEach(function(i){ i.addEventListener('input',calc); }); calc();
+})();
+</script>
+
+<footer><p>Lifeboat · Apps and migrations for Atlassian Cloud, built on Forge · <a href="mailto:support@lifeboat-apps.com">support@lifeboat-apps.com</a></p><p class="flinks"><a href="switching.html">Switching from Connect</a> · <a href="legacy-apps.html">LEGACY apps checklist</a> · <a href="data-center-custom-apps.html">Data Center custom apps</a> · <a href="privacy.html">Privacy</a> · <a href="security.html">Security</a> · <a href="eula.html">Licence agreement</a> · <a href="support-policy.html">Support policy</a> · <a href="service-terms.html">Service terms</a></p></footer>
+</main>
+</body>
+</html>

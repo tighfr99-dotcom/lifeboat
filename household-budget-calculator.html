@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Household budget calculator UK 2027: where your money goes each month | Lifeboat</title>
+<meta name="description" content="Add up what comes in and goes out each month, see what&#x27;s left, and compare your spending with the 50/30/20 rule of thumb. Nothing you type leaves this...">
+<link rel="canonical" href="https://lifeboat-apps.com/household-budget-calculator.html">
+<style>
+:root{color-scheme:light dark;--bg:#ffffff;--ink:#14171c;--muted:#5a6472;--line:#e3e7ec;--navy:#13315C}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1720;--ink:#e8edf3;--muted:#9aa7b6;--line:#26313d;--navy:#9fb8dc}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+main{max-width:720px;margin:0 auto;padding:40px 20px 64px}
+a{color:var(--navy)}
+header{display:flex;gap:16px;align-items:center;margin-bottom:24px}
+header a{text-decoration:none;color:inherit;display:flex;gap:14px;align-items:center}
+header strong{font-size:22px}
+nav{display:flex;flex-wrap:wrap;gap:6px 18px;padding:10px 0;border-block:1px solid var(--line);margin-bottom:32px}
+nav a{font-weight:600;text-decoration:none;padding:8px 0}
+h1{font-size:36px;line-height:1.1;margin:0 0 6px}
+h2{font-size:22px;margin:28px 0 6px}
+.date{color:var(--muted);font-size:14px;margin:0 0 18px}
+ol{padding-left:1.3em}li{margin-bottom:8px}
+code{font-size:14px;overflow-wrap:anywhere}
+footer{margin-top:48px;color:var(--muted);font-size:14px;border-top:1px solid var(--line);padding-top:16px}
+.cards{display:grid;gap:16px}
+.card{border:1px solid var(--line);border-radius:10px;padding:18px}
+.card h2{margin-top:0}
+.hero{font-size:19px;color:var(--ink)}
+.cta{display:inline-block;background:var(--navy);color:var(--bg);padding:10px 16px;border-radius:8px;font-weight:600;text-decoration:none}
+.three{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin:24px 0 8px}
+.calc{border:1px solid var(--line);border-radius:10px;padding:18px;margin:18px 0;background:#f7f9fc}.calc label{display:block;font-weight:600;margin:0 0 12px}.calc input,.calc select{display:block;width:100%;max-width:260px;margin-top:6px;padding:8px;font-size:16px;border:1px solid var(--line);border-radius:6px}.calc table{margin-top:14px;background:#fff}table{border-collapse:collapse;width:100%;font-size:15px}th,td{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+</style>
+</head>
+<body>
+<main>
+<header><a href="index.html"><svg width="44" height="44" viewBox="0 0 144 144" aria-hidden="true"><rect width="144" height="144" rx="28" fill="#13315C"/><g transform="translate(72 72)"><circle r="44" fill="none" stroke="#fff" stroke-width="22"/><circle r="44" fill="none" stroke="#F2542D" stroke-width="22" stroke-dasharray="34.56 34.56" stroke-dashoffset="17.28"/></g></svg><strong>Lifeboat</strong></a></header>
+<nav aria-label="Site"><a href="index.html">Apps</a><a href="services.html">Migration service</a><a href="calculators.html">Free calculators</a><a href="products.html">Templates and kits</a><a href="guides.html">Guides</a><a href="support.html">Support</a></nav>
+<h1>Household budget calculator</h1>
+<p class="date">Free calculator · UK households · Updated 21 December 2026</p>
+<p>Add up what comes in and goes out each month, see what's left, and compare your spending with the 50/30/20 rule of thumb. Nothing you type leaves this page.</p>
+<div class="calc" id="hb">
+  <h2 style="margin-top:0">Money in each month (after tax)</h2>
+  <label>Take-home pay, all earners (£)<input type="number" class="in" value="3400" min="0"></label>
+  <label>Benefits, Child Benefit and other income (£)<input type="number" class="in" value="0" min="0"></label>
+  <h2>Needs</h2>
+  <label>Rent or mortgage (£)<input type="number" class="need" value="1050" min="0"></label>
+  <label>Council tax (£)<input type="number" class="need" value="165" min="0"></label>
+  <label>Energy and water (£)<input type="number" class="need" value="190" min="0"></label>
+  <label>Food shopping (£)<input type="number" class="need" value="380" min="0"></label>
+  <label>Transport, fuel and insurance (£)<input type="number" class="need" value="210" min="0"></label>
+  <label>Phone, broadband and other bills (£)<input type="number" class="need" value="75" min="0"></label>
+  <label>Childcare and minimum debt payments (£)<input type="number" class="need" value="0" min="0"></label>
+  <h2>Wants</h2>
+  <label>Eating out, takeaways and going out (£)<input type="number" class="want" value="180" min="0"></label>
+  <label>Subscriptions and memberships (£)<input type="number" class="want" value="45" min="0"></label>
+  <label>Clothes, gifts, holidays and other spending (£)<input type="number" class="want" value="220" min="0"></label>
+  <h2>Savings and extra debt payments</h2>
+  <label>Savings, pension top-ups, overpayments (£)<input type="number" class="save" value="300" min="0"></label>
+  <table>
+    <tr><th></th><th>Each month</th><th>Share of income</th><th>Rule of thumb</th></tr>
+    <tr><td>Needs</td><td id="n"></td><td id="np"></td><td>50%</td></tr>
+    <tr><td>Wants</td><td id="w"></td><td id="wp"></td><td>30%</td></tr>
+    <tr><td>Savings and debt</td><td id="s"></td><td id="sp"></td><td>20%</td></tr>
+    <tr><td><strong>Left over (or short)</strong></td><td><strong id="left"></strong></td><td colspan="2" id="tip"></td></tr>
+    <tr><td>A year</td><td id="year" colspan="3"></td></tr>
+  </table>
+</div>
+<p>50/30/20 is a rough guide. With UK rents, needs often take more than 50%: that's normal, and the aim is a positive "left over" line that you then move into savings on payday.</p>
+<p>Paying off cards or loans? <a href="debt-payoff-calculator.html">See which order clears them fastest</a>.</p>
+<p><a href="https://lifeboat-apps.com/products.html"><strong>UK Household Budget Planner 2027 (£9)</strong></a>: 34 budget categories, a spending log, savings pots, yearly costs turned into monthly amounts, and a monthly dashboard.</p>
+<p class="date">A guide only, not financial advice.</p>
+<div class="calc" id="signup">
+<h2 style="margin-top:0">Get a reminder before each HMRC deadline</h2>
+<p>One short email before 31 January, 31 July and each quarterly update, with what to check and pay. Free. Unsubscribe any time.</p>
+<form method="POST" action="https://745e5746.sibforms.com/serve/MUIFAIwZN9xcO-ZwPWRQCWYUCPoi871J6eX5y9BTlNmKHRS33gkvKItZV7yNVd-h9MSvJoU9jmchfCXZjo-fZHLmIuqC4dZHFtCCvC3KT4JmwkvGL6Uc-snhbYOeUfLuUc9Oh_nGDoXyLs-sCRM96-trNwL5rf8y1PkK6sjvIxNu4czTXcYYKbPWixZtmocytnnSFvOpzvJCaVMVPA" target="_blank">
+<label>Your email<input type="email" name="EMAIL" required autocomplete="email"></label>
+<input type="text" name="email_address_check" value="" style="display:none" tabindex="-1" autocomplete="off">
+<input type="hidden" name="locale" value="en">
+<button type="submit" style="padding:10px 18px;font-size:16px;border-radius:6px;border:0;background:#1d4ed8;color:#fff;cursor:pointer">Send me reminders</button>
+</form>
+<p class="date">We'll email you a link to confirm. Emails are sent with Brevo. See our <a href="privacy.html">privacy notice</a>.</p>
+</div>
+<script>
+(function(){
+  var g=new Intl.NumberFormat('en-GB',{style:'currency',currency:'GBP',maximumFractionDigits:0});
+  function sum(c){ return Array.prototype.reduce.call(document.querySelectorAll('#hb .'+c),function(a,e){ var x=parseFloat(e.value); return a+(isNaN(x)||x<0?0:x); },0); }
+  function set(id,t){ document.getElementById(id).textContent=t; }
+  function pc(x,t){ return t>0?Math.round(x/t*100)+'%':'-'; }
+  function calc(){
+    var i=sum('in'), n=sum('need'), w=sum('want'), s=sum('save'), l=i-n-w-s;
+    set('n',g.format(n)); set('w',g.format(w)); set('s',g.format(s)); set('np',pc(n,i)); set('wp',pc(w,i)); set('sp',pc(s,i));
+    set('left',g.format(l)); set('year',g.format(l*12)+' left over a year');
+    set('tip', l<0?'You\u2019re spending more than comes in: start with the wants.':(l>0?'Move this into savings on payday so it doesn\u2019t get spent.':'Every pound has a job.'));
+  }
+  document.querySelectorAll('#hb input').forEach(function(e){ e.addEventListener('input',calc); }); calc();
+})();
+</script>
+
+<footer><p>Lifeboat · Apps and migrations for Atlassian Cloud, built on Forge · <a href="mailto:support@lifeboat-apps.com">support@lifeboat-apps.com</a></p><p class="flinks"><a href="switching.html">Switching from Connect</a> · <a href="legacy-apps.html">LEGACY apps checklist</a> · <a href="data-center-custom-apps.html">Data Center custom apps</a> · <a href="privacy.html">Privacy</a> · <a href="security.html">Security</a> · <a href="eula.html">Licence agreement</a> · <a href="support-policy.html">Support policy</a> · <a href="service-terms.html">Service terms</a></p></footer>
+</main>
+</body>
+</html>
