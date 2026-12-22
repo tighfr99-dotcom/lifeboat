@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pension inheritance tax calculator 2027: how much your family loses from April 2027 | Lifeboat</title>
+<meta name="description" content="For deaths on or after 6 April 2027, most unused pension pots count as part of your estate for inheritance tax. See what that means for your family:...">
+<link rel="canonical" href="https://lifeboat-apps.com/pension-inheritance-tax-calculator.html">
+<style>
+:root{color-scheme:light dark;--bg:#ffffff;--ink:#14171c;--muted:#5a6472;--line:#e3e7ec;--navy:#13315C}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1720;--ink:#e8edf3;--muted:#9aa7b6;--line:#26313d;--navy:#9fb8dc}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+main{max-width:720px;margin:0 auto;padding:40px 20px 64px}
+a{color:var(--navy)}
+header{display:flex;gap:16px;align-items:center;margin-bottom:24px}
+header a{text-decoration:none;color:inherit;display:flex;gap:14px;align-items:center}
+header strong{font-size:22px}
+nav{display:flex;flex-wrap:wrap;gap:6px 18px;padding:10px 0;border-block:1px solid var(--line);margin-bottom:32px}
+nav a{font-weight:600;text-decoration:none;padding:8px 0}
+h1{font-size:36px;line-height:1.1;margin:0 0 6px}
+h2{font-size:22px;margin:28px 0 6px}
+.date{color:var(--muted);font-size:14px;margin:0 0 18px}
+ol{padding-left:1.3em}li{margin-bottom:8px}
+code{font-size:14px;overflow-wrap:anywhere}
+footer{margin-top:48px;color:var(--muted);font-size:14px;border-top:1px solid var(--line);padding-top:16px}
+.cards{display:grid;gap:16px}
+.card{border:1px solid var(--line);border-radius:10px;padding:18px}
+.card h2{margin-top:0}
+.hero{font-size:19px;color:var(--ink)}
+.cta{display:inline-block;background:var(--navy);color:var(--bg);padding:10px 16px;border-radius:8px;font-weight:600;text-decoration:none}
+.three{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin:24px 0 8px}
+.calc{border:1px solid var(--line);border-radius:10px;padding:18px;margin:18px 0;background:#f7f9fc}.calc label{display:block;font-weight:600;margin:0 0 12px}.calc input,.calc select{display:block;width:100%;max-width:260px;margin-top:6px;padding:8px;font-size:16px;border:1px solid var(--line);border-radius:6px}.calc table{margin-top:14px;background:#fff}table{border-collapse:collapse;width:100%;font-size:15px}th,td{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+</style>
+</head>
+<body>
+<main>
+<header><a href="index.html"><svg width="44" height="44" viewBox="0 0 144 144" aria-hidden="true"><rect width="144" height="144" rx="28" fill="#13315C"/><g transform="translate(72 72)"><circle r="44" fill="none" stroke="#fff" stroke-width="22"/><circle r="44" fill="none" stroke="#F2542D" stroke-width="22" stroke-dasharray="34.56 34.56" stroke-dashoffset="17.28"/></g></svg><strong>Lifeboat</strong></a></header>
+<nav aria-label="Site"><a href="index.html">Apps</a><a href="services.html">Migration service</a><a href="calculators.html">Free calculators</a><a href="products.html">Templates and kits</a><a href="guides.html">Guides</a><a href="support.html">Support</a></nav>
+<h1>Pension inheritance tax calculator</h1>
+<p class="date">Free calculator · UK · Updated 22 December 2026</p>
+<p>For deaths on or after 6 April 2027, most unused pension pots count as part of your estate for inheritance tax. See what that means for your family: the inheritance tax now and from April 2027, and what your children would actually receive from your pension after income tax. Nothing you type leaves this page.</p>
+<div class="calc" id="ph">
+  <label>Your home (£)<input type="number" id="home" value="450000" min="0"></label>
+  <label>Savings, investments and other assets (£)<input type="number" id="other" value="200000" min="0"></label>
+  <label>Mortgage and other debts, plus funeral costs (£)<input type="number" id="debt" value="10000" min="0"></label>
+  <label>Unused pension pots (defined contribution) (£)<input type="number" id="pen" value="350000" min="0"></label>
+  <label>Is your home going to your children or grandchildren?<select id="desc"><option value="1">Yes</option><option value="0">No</option></select></label>
+  <label>Allowances passed on from a late husband, wife or civil partner<select id="tr"><option value="0">None</option><option value="1">All of theirs (they left everything to me)</option><option value="0.5">Half of theirs</option></select></label>
+  <label>Your age at death<select id="age"><option value="0">Under 75</option><option value="1" selected>75 or over</option></select></label>
+  <label>Your children's Income Tax rate on the pension<select id="itr"><option value="0.2">20%</option><option value="0.4" selected>40%</option><option value="0.45">45%</option></select></label>
+  <table>
+    <tr><th></th><th>Rules before 6 April 2027</th><th>From 6 April 2027</th></tr>
+    <tr><td>Estate counted for inheritance tax</td><td id="e0"></td><td id="e1"></td></tr>
+    <tr><td>Tax-free allowances</td><td id="a0"></td><td id="a1"></td></tr>
+    <tr><td><strong>Inheritance tax</strong></td><td><strong id="t0"></strong></td><td><strong id="t1"></strong></td></tr>
+    <tr><td>Income tax on the pension (your children)</td><td id="i0"></td><td id="i1"></td></tr>
+    <tr><td>Your children keep from the pension</td><td id="k0"></td><td id="k1"></td></tr>
+    <tr><td><strong>Your family receives in total</strong></td><td><strong id="f0"></strong></td><td><strong id="f1"></strong></td></tr>
+  </table>
+  <p id="sum" style="margin:12px 0 0;font-weight:600"></p>
+</div>
+<h2>How it's worked out</h2>
+<ul>
+  <li>Everyone has a £325,000 nil-rate band. Leaving your home to children or grandchildren adds a residence nil-rate band of up to £175,000. Both are frozen until April 2031, and unused allowances can pass from a late spouse or civil partner.</li>
+  <li>The residence nil-rate band shrinks by £1 for every £2 the estate is over £2 million. From April 2027 your pension counts towards that £2 million, so a large pot can also cost you this allowance.</li>
+  <li>Inheritance tax is 40% above the allowances. The share that falls on the pension is worked out in proportion to its value.</li>
+  <li>If you die at 75 or over, your children also pay Income Tax on what they draw from the pension, but only on what's left after the inheritance tax. If you die under 75, they normally pay no Income Tax on it.</li>
+  <li>Pensions left to a husband, wife, civil partner or charity are outside inheritance tax, and so is death-in-service cover.</li>
+</ul>
+<h2>Things people look at before April 2027</h2>
+<ul>
+  <li>Who your pension expression of wish form names, and whether a spouse should come first.</li>
+  <li>Taking money out to use, or to give away out of surplus income (regular gifts from income can be free of inheritance tax).</li>
+  <li>Whether your estate is near £2 million once your pension is added.</li>
+</ul>
+<p>These are big decisions: a regulated financial adviser can look at your whole position.</p>
+<p><a href="pension-calculator.html">Free pension calculator</a>: what your pot could be worth at retirement and the income it could pay.</p>
+<p class="date">A guide only, not financial or tax advice. Assumes UK-domiciled, no lifetime gifts in the last seven years, no business or agricultural relief, and a defined contribution pension with no annuity. Based on Finance Act 2026 and HMRC's technical note (May 2026).</p>
+<div class="calc" id="signup">
+<h2 style="margin-top:0">Get a reminder before each HMRC deadline</h2>
+<p>One short email before 31 January, 31 July and each quarterly update, with what to check and pay. Free. Unsubscribe any time.</p>
+<form method="POST" action="https://745e5746.sibforms.com/serve/MUIFAIwZN9xcO-ZwPWRQCWYUCPoi871J6eX5y9BTlNmKHRS33gkvKItZV7yNVd-h9MSvJoU9jmchfCXZjo-fZHLmIuqC4dZHFtCCvC3KT4JmwkvGL6Uc-snhbYOeUfLuUc9Oh_nGDoXyLs-sCRM96-trNwL5rf8y1PkK6sjvIxNu4czTXcYYKbPWixZtmocytnnSFvOpzvJCaVMVPA" target="_blank">
+<label>Your email<input type="email" name="EMAIL" required autocomplete="email"></label>
+<input type="text" name="email_address_check" value="" style="display:none" tabindex="-1" autocomplete="off">
+<input type="hidden" name="locale" value="en">
+<button type="submit" style="padding:10px 18px;font-size:16px;border-radius:6px;border:0;background:#1d4ed8;color:#fff;cursor:pointer">Send me reminders</button>
+</form>
+<p class="date">We'll email you a link to confirm. Emails are sent with Brevo. See our <a href="privacy.html">privacy notice</a>.</p>
+</div>
+<script>
+(function(){
+  var g=new Intl.NumberFormat('en-GB',{style:'currency',currency:'GBP',maximumFractionDigits:0}), M=Math.max, m=Math.min;
+  function v(id){ var x=parseFloat(document.getElementById(id).value); return isNaN(x)||x<0?0:x; }
+  function s(id){ return parseFloat(document.getElementById(id).value); }
+  function set(id,t){ document.getElementById(id).textContent=t; }
+  function iht(est, home, desc, tr){
+    var nrb=325000*(1+tr), rn=0;
+    if(desc){ rn=m(home,175000*(1+tr)); rn=M(0,rn-M(0,est-2000000)/2); }
+    return {allow:nrb+rn, tax:M(0,est-nrb-rn)*0.4};
+  }
+  function calc(){
+    var home=v('home'), pen=v('pen'), desc=s('desc')===1, tr=s('tr'), old75=s('age')===1, itr=s('itr');
+    var rest=M(0,home+v('other')-v('debt'));
+    var a=iht(rest,home,desc,tr), it0=old75?pen*itr:0, k0=pen-it0;
+    var est1=rest+pen, b=iht(est1,home,desc,tr), penT=est1>0?b.tax*pen/est1:0, it1=old75?(pen-penT)*itr:0, k1=pen-penT-it1;
+    set('e0',g.format(rest)); set('e1',g.format(est1));
+    set('a0',g.format(a.allow)); set('a1',g.format(b.allow));
+    set('t0',g.format(a.tax)); set('t1',g.format(b.tax));
+    set('i0',g.format(it0)); set('i1',g.format(it1));
+    set('k0',g.format(k0)); set('k1',g.format(k1));
+    var f0=rest-a.tax+k0, f1=est1-b.tax-it1; set('f0',g.format(f0)); set('f1',g.format(f1));
+    set('sum', f0-f1>0.5 ? 'From April 2027 your family would receive '+g.format(f0-f1)+' less. Of each £1 in your pension, they would keep '+(pen?Math.round(k1/pen*100):0)+'p.' : 'On these figures the April 2027 change makes no difference.');
+  }
+  document.querySelectorAll('#ph input,#ph select').forEach(function(i){ i.addEventListener('input',calc); i.addEventListener('change',calc); }); calc();
+})();
+</script>
+
+<footer><p>Lifeboat · Apps and migrations for Atlassian Cloud, built on Forge · <a href="mailto:support@lifeboat-apps.com">support@lifeboat-apps.com</a></p><p class="flinks"><a href="switching.html">Switching from Connect</a> · <a href="legacy-apps.html">LEGACY apps checklist</a> · <a href="data-center-custom-apps.html">Data Center custom apps</a> · <a href="privacy.html">Privacy</a> · <a href="security.html">Security</a> · <a href="eula.html">Licence agreement</a> · <a href="support-policy.html">Support policy</a> · <a href="service-terms.html">Service terms</a></p></footer>
+</main>
+</body>
+</html>
