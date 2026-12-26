@@ -108,7 +108,7 @@ footer{margin-top:48px;color:var(--muted);font-size:14px;border-top:1px solid va
 </div>
 <script>
 (function(){
-  var g=new Intl.NumberFormat('en-GB',{style:'currency',currency:'GBP',minimumFractionDigits:0,maximumFractionDigits:2});
+  var g0=new Intl.NumberFormat('en-GB',{style:'currency',currency:'GBP',minimumFractionDigits:0,maximumFractionDigits:0}), g2=new Intl.NumberFormat('en-GB',{style:'currency',currency:'GBP',minimumFractionDigits:2,maximumFractionDigits:2}), g={format:function(x){ return Math.abs(x-Math.round(x))<0.005?g0.format(x):g2.format(x); }};
   var CAP={gb:{'26':751,'25':719},ni:{'26':783,'25':749}};
   function v(id){ var x=parseFloat(document.getElementById(id).value); return isNaN(x)||x<0?0:x; }
   function set(id,t){ document.getElementById(id).textContent=t; }
