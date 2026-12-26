@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HMRC payment plan calculator 2027: monthly payments and interest if you can't pay by 31 January | Lifeboat</title>
+<meta name="description" content="Can&#x27;t pay your Self Assessment bill in full by 31 January? HMRC lets most people spread it over monthly Direct Debits with a Time to Pay plan. See what...">
+<link rel="canonical" href="https://lifeboat-apps.com/hmrc-payment-plan-calculator.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can I pay my Self Assessment bill in instalments?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. If you owe £30,000 or less, have filed your return and have no other HMRC debts or plans, you can set up a payment plan online and pay by monthly Direct Debit. Otherwise you can ask HMRC for a plan by phone."}}, {"@type": "Question", "name": "How long can an HMRC payment plan last?", "acceptedAnswer": {"@type": "Answer", "text": "Online Self Assessment plans are usually spread over up to 12 months. If you need longer, contact HMRC; they decide based on what you can afford."}}, {"@type": "Question", "name": "Does a payment plan stop interest?", "acceptedAnswer": {"@type": "Answer", "text": "No. Interest is charged at 8% a year (base rate plus 4%) on what's unpaid from 1 February, and it's built into your instalments. A plan does stop the 5% late payment penalties if you set it up in time and keep to it."}}, {"@type": "Question", "name": "Can I include my payment on account in the plan?", "acceptedAnswer": {"@type": "Answer", "text": "The online plan covers the Self Assessment amounts you owe, which on 31 January usually means the balancing payment and the first payment on account. If you think your 2026/27 income will be lower, you can also ask HMRC to reduce your payments on account, which shrinks the bill."}}, {"@type": "Question", "name": "What's the deadline to set up a plan for the January 2027 bill?", "acceptedAnswer": {"@type": "Answer", "text": "To use the online service, set it up within 60 days of 31 January 2027, so by 1 April 2027. Set it up before 3 March 2027 to be sure of avoiding the first 5% late payment penalty."}}]}</script>
+<style>
+:root{color-scheme:light dark;--bg:#ffffff;--ink:#14171c;--muted:#5a6472;--line:#e3e7ec;--navy:#13315C}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1720;--ink:#e8edf3;--muted:#9aa7b6;--line:#26313d;--navy:#9fb8dc}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+main{max-width:720px;margin:0 auto;padding:40px 20px 64px}
+a{color:var(--navy)}
+header{display:flex;gap:16px;align-items:center;margin-bottom:24px}
+header a{text-decoration:none;color:inherit;display:flex;gap:14px;align-items:center}
+header strong{font-size:22px}
+nav{display:flex;flex-wrap:wrap;gap:6px 18px;padding:10px 0;border-block:1px solid var(--line);margin-bottom:32px}
+nav a{font-weight:600;text-decoration:none;padding:8px 0}
+h1{font-size:36px;line-height:1.1;margin:0 0 6px}
+h2{font-size:22px;margin:28px 0 6px}
+.date{color:var(--muted);font-size:14px;margin:0 0 18px}
+ol{padding-left:1.3em}li{margin-bottom:8px}
+code{font-size:14px;overflow-wrap:anywhere}
+footer{margin-top:48px;color:var(--muted);font-size:14px;border-top:1px solid var(--line);padding-top:16px}
+.cards{display:grid;gap:16px}
+.card{border:1px solid var(--line);border-radius:10px;padding:18px}
+.card h2{margin-top:0}
+.hero{font-size:19px;color:var(--ink)}
+.cta{display:inline-block;background:var(--navy);color:var(--bg);padding:10px 16px;border-radius:8px;font-weight:600;text-decoration:none}
+.three{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin:24px 0 8px}
+.calc{border:1px solid var(--line);border-radius:10px;padding:18px;margin:18px 0;background:#f7f9fc}.calc label{display:block;font-weight:600;margin:0 0 12px}.calc input,.calc select{display:block;width:100%;max-width:260px;margin-top:6px;padding:8px;font-size:16px;border:1px solid var(--line);border-radius:6px}.calc table{margin-top:14px;background:#fff}table{border-collapse:collapse;width:100%;font-size:15px}th,td{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+</style>
+</head>
+<body>
+<main>
+<header><a href="index.html"><svg width="44" height="44" viewBox="0 0 144 144" aria-hidden="true"><rect width="144" height="144" rx="28" fill="#13315C"/><g transform="translate(72 72)"><circle r="44" fill="none" stroke="#fff" stroke-width="22"/><circle r="44" fill="none" stroke="#F2542D" stroke-width="22" stroke-dasharray="34.56 34.56" stroke-dashoffset="17.28"/></g></svg><strong>Lifeboat</strong></a></header>
+<nav aria-label="Site"><a href="index.html">Apps</a><a href="services.html">Migration service</a><a href="calculators.html">Free calculators</a><a href="products.html">Templates and kits</a><a href="guides.html">Guides</a><a href="support.html">Support</a></nav>
+<h1>HMRC payment plan calculator</h1>
+<p class="date">Free calculator · Self Assessment due 31 January 2027 · Updated 26 December 2026</p>
+<p>Can't pay your Self Assessment bill in full by 31 January? HMRC lets most people spread it over monthly Direct Debits with a Time to Pay plan. See what each payment would be, what the interest costs, and whether you can set the plan up online. Nothing you type leaves this page.</p>
+<div class="calc" id="ttp">
+  <label>Balancing payment for 2025/26 (£)<input type="number" id="bal" value="3200" min="0"></label>
+  <label>First payment on account for 2026/27, also due 31 January (£)<input type="number" id="poa" value="1600" min="0"></label>
+  <label>Amount you can pay now, on 31 January (£)<input type="number" id="now" value="0" min="0"></label>
+  <label>Months to spread the rest over<select id="n"><option>2</option><option>3</option><option>4</option><option>6</option><option>9</option><option selected>12</option></select></label>
+  <fieldset style="border:0;padding:0;margin:8px 0">
+    <legend style="font-weight:600">To set up a plan online you must:</legend>
+    <label style="display:block"><input type="checkbox" id="c1" checked> have filed your 2025/26 return</label>
+    <label style="display:block"><input type="checkbox" id="c2" checked> have no other tax debts or HMRC payment plans</label>
+    <label style="display:block"><input type="checkbox" id="c3" checked> be setting it up by 1 April 2027 (within 60 days of the deadline)</label>
+  </fieldset>
+  <table>
+    <tr><td>Left to spread</td><td id="left"></td></tr>
+    <tr><td>Monthly Direct Debit</td><td id="pay"></td></tr>
+    <tr><td>Interest at 8% a year</td><td id="int"></td></tr>
+    <tr><td>Total you pay through the plan</td><td id="tot"></td></tr>
+    <tr><td>Late payment penalties avoided by having a plan</td><td id="pen"></td></tr>
+  </table>
+  <p id="res" style="margin:12px 0 0;font-weight:600"></p>
+</div>
+<p>Not sure what you owe? Use the <a href="january-tax-bill-calculator.html">January tax bill calculator</a> first. Missed the deadline? See <a href="self-assessment-late-penalty-calculator.html">what filing or paying late costs</a>.</p>
+<h2>How HMRC payment plans work</h2>
+<ul>
+  <li><strong>Who can set one up online:</strong> you've filed your latest return, you owe £30,000 or less, you have no other HMRC debts or payment plans, and you're within 60 days of the payment deadline. For the 31 January 2027 bill that means by 1 April 2027.</li>
+  <li><strong>Owe more, or need longer?</strong> You can still ask for a plan, but you have to call the Self Assessment Payment Helpline instead of using the online service. HMRC will ask about your income and spending.</li>
+  <li><strong>Interest still applies.</strong> HMRC adds interest at the Bank of England base rate plus 4%, which has been 8% a year since 24 November 2026. The plan includes it in your Direct Debits.</li>
+  <li><strong>Penalties don't.</strong> Late payment penalties are 5% of the unpaid tax at 30 days, 6 months and 12 months. A plan agreed before the penalty date, and kept to, stops them. The first one hits on 3 March 2027.</li>
+  <li><strong>Miss a payment</strong> and HMRC can cancel the plan and ask for everything at once, with penalties.</li>
+  <li><strong>File first.</strong> You can't set up an online plan until your return is filed, and filing late adds its own £100 penalty.</li>
+</ul>
+<h2>Worked examples</h2>
+<p>These use the calculator above. Interest is worked out monthly on the balance left, so HMRC's own figures may differ by a few pounds.</p>
+<ul>
+  <li><strong>Priya</strong> owes £3,200 balancing payment plus a £1,600 payment on account: £4,800 in all. Spread over 12 months, she pays about £418 a month and £211 in interest. Over 6 months it's about £819 a month and £113 in interest.</li>
+  <li><strong>Tom</strong> owes £12,000 and can't pay any of it on 31 January. Twelve payments of about £1,044 cost him about £526 in interest. Without a plan, paying the same way would also cost late payment penalties of 5% on whatever balancing payment was still unpaid on 3 March and again on 1 August.</li>
+  <li><strong>Sam</strong> owes £2,000 and expects a client payment in March. Three payments of about £676 cost about £27 in interest.</li>
+</ul>
+<p class="upsell-img"><a href="https://shop.lifeboat-apps.com/l/self-assessment-tax-bill-planner"><img src="img/planner-cover.jpg" alt="" width="960" height="540" loading="lazy" style="width:100%;max-width:420px;height:auto;border-radius:6px;border:1px solid #ddd"></a></p>
+<p><a href="https://shop.lifeboat-apps.com/l/self-assessment-tax-bill-planner"><strong>Don't want to be here next January? The Self Assessment Tax Bill Planner (£9)</strong></a> shows what you'll owe on 31 January and 31 July and how much to put aside each month to have it ready.</p>
+<h2>Questions people ask</h2>
+<h3>Can I pay my Self Assessment bill in instalments?</h3>
+<p>Yes. If you owe £30,000 or less, have filed your return and have no other HMRC debts or plans, you can set up a payment plan online and pay by monthly Direct Debit. Otherwise you can ask HMRC for a plan by phone.</p>
+<h3>How long can an HMRC payment plan last?</h3>
+<p>Online Self Assessment plans are usually spread over up to 12 months. If you need longer, contact HMRC; they decide based on what you can afford.</p>
+<h3>Does a payment plan stop interest?</h3>
+<p>No. Interest is charged at 8% a year (base rate plus 4%) on what's unpaid from 1 February, and it's built into your instalments. A plan does stop the 5% late payment penalties if you set it up in time and keep to it.</p>
+<h3>Can I include my payment on account in the plan?</h3>
+<p>The online plan covers the Self Assessment amounts you owe, which on 31 January usually means the balancing payment and the first payment on account. If you think your 2026/27 income will be lower, you can also ask HMRC to reduce your payments on account, which shrinks the bill.</p>
+<h3>What's the deadline to set up a plan for the January 2027 bill?</h3>
+<p>To use the online service, set it up within 60 days of 31 January 2027, so by 1 April 2027. Set it up before 3 March 2027 to be sure of avoiding the first 5% late payment penalty.</p>
+<p class="date">A guide only, not tax advice. Assumes interest at 8% a year throughout, worked out monthly on the balance left, with the first instalment one month after 31 January. HMRC sets the actual plan and figures. Check eligibility in your HMRC online account.</p>
+<div class="calc" id="signup">
+<h2 style="margin-top:0">Get a reminder before each HMRC deadline</h2>
+<p>One short email before 31 January, 31 July and each quarterly update, with what to check and pay. Free. Unsubscribe any time.</p>
+<form method="POST" action="https://745e5746.sibforms.com/serve/MUIFAIwZN9xcO-ZwPWRQCWYUCPoi871J6eX5y9BTlNmKHRS33gkvKItZV7yNVd-h9MSvJoU9jmchfCXZjo-fZHLmIuqC4dZHFtCCvC3KT4JmwkvGL6Uc-snhbYOeUfLuUc9Oh_nGDoXyLs-sCRM96-trNwL5rf8y1PkK6sjvIxNu4czTXcYYKbPWixZtmocytnnSFvOpzvJCaVMVPA==" target="_blank">
+<label>Your email<input type="email" name="EMAIL" required autocomplete="email"></label>
+<input type="text" name="email_address_check" value="" style="display:none" tabindex="-1" autocomplete="off">
+<input type="hidden" name="locale" value="en">
+<input type="hidden" name="html_type" value="simple">
+<button type="submit" style="padding:10px 18px;font-size:16px;border-radius:6px;border:0;background:#1d4ed8;color:#fff;cursor:pointer">Send me reminders</button>
+</form>
+<p id="signup-done" style="display:none;font-weight:600">Nearly done: check your inbox (and spam folder) and click the link to confirm.</p>
+<script>
+(function(){var f=document.querySelector('#signup form');if(!f||!window.fetch)return;f.addEventListener('submit',function(e){e.preventDefault();var b=f.querySelector('button');b.disabled=true;b.textContent='Sending...';fetch(f.action,{method:'POST',mode:'no-cors',body:new FormData(f)}).then(function(){f.style.display='none';document.getElementById('signup-done').style.display='block';}).catch(function(){f.submit();});});})();
+</script>
+<p class="date">We'll email you a link to confirm. Emails are sent with Brevo. See our <a href="privacy.html">privacy notice</a>.</p>
+</div>
+<script>
+(function(){
+  var g=new Intl.NumberFormat('en-GB',{style:'currency',currency:'GBP',minimumFractionDigits:0,maximumFractionDigits:0});
+  function v(id){ var x=parseFloat(document.getElementById(id).value); return isNaN(x)||x<0?0:x; }
+  function set(id,t){ document.getElementById(id).textContent=t; }
+  function calc(){
+    var bal=v('bal'), poa=v('poa'), now=v('now'), n=parseInt(document.getElementById('n').value,10);
+    var owe=bal+poa, left=Math.max(0,owe-now), r=0.08/12;
+    var pay=left>0?left*r/(1-Math.pow(1+r,-n)):0, tot=pay*n, it=tot-left;
+    // balancing payment share still unpaid on the penalty dates, if paid the same way with no plan
+    var share=owe>0?Math.max(0,bal-now)/Math.max(1e-9,left):0; share=Math.min(1,share);
+    function unpaidAfter(k){ var b=left; for(var i=0;i<k;i++){ b=b*(1+r)-pay; } return Math.max(0,b); }
+    var pen=0; if(left>0){ pen+=0.05*unpaidAfter(1)*share; if(n>6) pen+=0.05*unpaidAfter(6)*share; }
+    set('left',g.format(left)); set('pay',left?g.format(pay)+' × '+n:'-'); set('int',g.format(it)); set('tot',g.format(tot)); set('pen',pen?'about '+g.format(pen):'-');
+    var ok=document.getElementById('c1').checked&&document.getElementById('c2').checked&&document.getElementById('c3').checked;
+    var msg;
+    if(!left) msg='Nothing left to spread: pay in full by 31 January and there is no interest.';
+    else if(owe>30000) msg='You owe more than £30,000, so you can\'t use the online service. Call the Self Assessment Payment Helpline to ask for a plan.';
+    else if(!ok) msg='You can\'t set this up online until every box above is ticked. You can still call HMRC to ask for a plan.';
+    else msg='You can probably set this up online in your HMRC account. Do it before 3 March 2027 to avoid the first late payment penalty.';
+    set('res',msg);
+  }
+  document.querySelectorAll('#ttp input,#ttp select').forEach(function(i){ i.addEventListener('input',calc); i.addEventListener('change',calc); }); calc();
+})();
+</script>
+
+<footer><p>Lifeboat · Apps and migrations for Atlassian Cloud, built on Forge · <a href="mailto:support@lifeboat-apps.com">support@lifeboat-apps.com</a></p><p class="flinks"><a href="switching.html">Switching from Connect</a> · <a href="legacy-apps.html">LEGACY apps checklist</a> · <a href="data-center-custom-apps.html">Data Center custom apps</a> · <a href="affiliates.html">Affiliates: earn 30%</a> · <a href="privacy.html">Privacy</a> · <a href="security.html">Security</a> · <a href="eula.html">Licence agreement</a> · <a href="support-policy.html">Support policy</a> · <a href="service-terms.html">Service terms</a></p></footer>
+</main>
+</body>
+</html>
