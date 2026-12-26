@@ -70,9 +70,9 @@ footer{margin-top:48px;color:var(--muted);font-size:14px;border-top:1px solid va
 <h2>Worked examples</h2>
 <p>These use the cap for redundancies on or after 6 April 2026 in Great Britain.</p>
 <ul>
-  <li><strong>Leah</strong> is 38, has worked there 9 years and earns £620 a week. All 9 years were at age 22 or over, so she gets 9 weeks: £5,580.</li>
-  <li><strong>Mo</strong> is 50 with 20 years' service on £900 a week. His pay is capped at £751. Ten years at age 41 or over give 15 weeks, and ten years aged 31 to 40 give 10 weeks: 25 weeks, £18,775.</li>
-  <li><strong>Nia</strong> is 23 with 4 years' service on £450 a week. Two years under 22 give 1 week, and two years at 22 or over give 2 weeks: 3 weeks, £1,350.</li>
+  <li><strong>Leah</strong> is 38, has worked there 9 years and earns £620 a week. All 9 full years were worked when she was 22 to 40, so she gets 9 weeks: £5,580.</li>
+  <li><strong>Mo</strong> is 50 with 20 years' service on £900 a week. His pay is capped at £751. Nine full years when he was 41 or over give 13.5 weeks, and eleven years when he was 30 to 40 give 11 weeks: 24.5 weeks, £18,399.50.</li>
+  <li><strong>Nia</strong> is 23 with 4 years' service on £450 a week. One full year when she was 22 gives 1 week, and three years when she was 19 to 21 give 1.5 weeks: 2.5 weeks, £1,125.</li>
   <li><strong>Owen</strong> has worked there 18 months, so he isn't entitled to statutory redundancy pay. Check his contract for anything extra.</li>
 </ul>
 <p>Facing a gap in income? Plan the months ahead with the <a href="household-budget-calculator.html">household budget calculator</a>, and see what a new salary would leave you with the <a href="take-home-pay-calculator.html">take-home pay calculator</a>. Thinking of going freelance? Try the <a href="freelance-day-rate-calculator.html">day rate calculator</a>.</p>
@@ -89,7 +89,7 @@ footer{margin-top:48px;color:var(--muted);font-size:14px;border-top:1px solid va
 <p>Usually your normal gross weekly pay before tax. If your hours or pay vary, it's the average over the last 12 weeks. It's capped at £751 a week in Great Britain (£783 in Northern Ireland).</p>
 <h3>Can I get more than statutory redundancy pay?</h3>
 <p>Yes, if your contract or your employer's redundancy policy offers enhanced pay. Statutory redundancy pay is only the legal minimum.</p>
-<p class="date">A guide only, not legal advice. Assumes continuous service and that each complete year of service ended on the anniversary of your start date. Check with ACAS or GOV.UK's redundancy pay calculator if your situation is unusual.</p>
+<p class="date">A guide only, not legal advice. Assumes continuous service, and counts each full year of service by the age you were throughout it, as the official ready reckoner does. Check with ACAS or GOV.UK's redundancy pay calculator if your situation is unusual.</p>
 <div class="calc" id="signup">
 <h2 style="margin-top:0">Get a reminder before each HMRC deadline</h2>
 <p>One short email before 31 January, 31 July and each quarterly update, with what to check and pay. Free. Unsubscribe any time.</p>
@@ -115,7 +115,7 @@ footer{margin-top:48px;color:var(--muted);font-size:14px;border-top:1px solid va
   function calc(){
     var age=Math.floor(v('age')), yrs=Math.floor(v('yrs')), pay=v('pay'), reg=document.getElementById('reg').value, w=document.getElementById('when').value;
     var cap=CAP[reg][w], wk=Math.min(pay,cap), n=Math.min(20,yrs), weeks=0;
-    for(var i=0;i<n;i++){ var a=age-i; weeks+= a>=41?1.5:(a>=22?1:0.5); }
+    for(var i=0;i<n;i++){ var a=age-1-i; weeks+= a>=41?1.5:(a>=22?1:0.5); }
     var ok=yrs>=2, tot=ok?weeks*wk:0;
     set('wk',g.format(wk)+(pay>cap?' (capped at '+g.format(cap)+')':'')); set('cnt',ok?n:'-'); set('wks',ok?weeks:'-'); set('tot',g.format(tot));
     var res;
