@@ -120,7 +120,7 @@ footer{margin-top:48px;color:var(--muted);font-size:14px;border-top:1px solid va
     else if(raw==='0T') out='No tax-free allowance on this job: all your pay is taxed. Often used when HMRC doesn\'t have your details yet. If this is your main job, check your HMRC account.';
     else if((m=/^K(\d+)$/.exec(raw))){ var k=+m[1]*10; out='K code: '+g.format(k)+' a year is added to your taxable pay, because untaxed income or benefits are worth more than your allowance. Your employer can\'t take more than half your pay in tax.'; }
     else if((m=/^(\d+)([LMNT])$/.exec(raw))){
-      var n=+m[1], a=n*10+9, L=m[2];
+      var n=+m[1], a=n*10, L=m[2];
       out='You can earn about '+g.format(a)+' a year tax-free from this job ('+g.format(a/12)+' a month).';
       if(n===1257&&L==='L') d.push('1257L is the standard code for 2026/27: the full £12,570 Personal Allowance.');
       else if(L==='M') d.push('M: you\'ve received £1,260 of your partner\'s allowance through Marriage Allowance.');
