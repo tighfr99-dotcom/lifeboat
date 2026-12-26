@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Take-home pay calculator 2026/27 UK: salary after tax, National Insurance, pension and student loan | Lifeboat</title>
-<meta name="description" content="Enter your salary and see what you take home each year, month and week after Income Tax, National Insurance, pension and student loan. For employees in...">
+<meta name="description" content="Enter your salary and see what you take home each year, month and week after Income Tax, National Insurance, pension and student loan. For employees...">
 <link rel="canonical" href="https://lifeboat-apps.com/take-home-pay-calculator.html">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much is £30,000 after tax in 2026/27?", "acceptedAnswer": {"@type": "Answer", "text": "About £25,119.60 a year, or £2,093.30 a month, with no pension or student loan: £3,486 Income Tax and £1,394.40 National Insurance. Use the calculator for your own pension and loan."}}, {"@type": "Question", "name": "What is the tax-free Personal Allowance for 2026/27?", "acceptedAnswer": {"@type": "Answer", "text": "£12,570, the same as in recent years. It's reduced by £1 for every £2 of income over £100,000."}}, {"@type": "Question", "name": "How much National Insurance do employees pay in 2026/27?", "acceptedAnswer": {"@type": "Answer", "text": "8% on earnings between £12,570 and £50,270 a year, and 2% on earnings above that."}}, {"@type": "Question", "name": "Is salary sacrifice better than a normal pension contribution?", "acceptedAnswer": {"@type": "Answer", "text": "It usually leaves you more, because it saves National Insurance as well as Income Tax. It can affect things based on your salary, such as some mortgage applications and statutory pay, so check with your employer."}}, {"@type": "Question", "name": "Does this work for Scotland?", "acceptedAnswer": {"@type": "Answer", "text": "No. Scotland has its own Income Tax bands and rates, so this calculator will overstate or understate your tax. National Insurance and student loans work the same across the UK."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much is £30,000 after tax in 2026/27?", "acceptedAnswer": {"@type": "Answer", "text": "About £25,119.60 a year, or £2,093.30 a month, with no pension or student loan: £3,486 Income Tax and £1,394.40 National Insurance. Use the calculator for your own pension and loan."}}, {"@type": "Question", "name": "What is the tax-free Personal Allowance for 2026/27?", "acceptedAnswer": {"@type": "Answer", "text": "£12,570, the same as in recent years. It's reduced by £1 for every £2 of income over £100,000."}}, {"@type": "Question", "name": "How much National Insurance do employees pay in 2026/27?", "acceptedAnswer": {"@type": "Answer", "text": "8% on earnings between £12,570 and £50,270 a year, and 2% on earnings above that."}}, {"@type": "Question", "name": "Is salary sacrifice better than a normal pension contribution?", "acceptedAnswer": {"@type": "Answer", "text": "It usually leaves you more, because it saves National Insurance as well as Income Tax. It can affect things based on your salary, such as some mortgage applications and statutory pay, so check with your employer."}}, {"@type": "Question", "name": "Does this work for Scotland?", "acceptedAnswer": {"@type": "Answer", "text": "Yes: tick \"I live in Scotland\" and it uses the six Scottish Income Tax bands for 2026/27, from the 19% starter rate to the 48% top rate. National Insurance and student loans are the same across the UK."}}]}</script>
 <style>
 :root{color-scheme:light dark;--bg:#ffffff;--ink:#14171c;--muted:#5a6472;--line:#e3e7ec;--navy:#13315C}
 @media (prefers-color-scheme:dark){:root{--bg:#0f1720;--ink:#e8edf3;--muted:#9aa7b6;--line:#26313d;--navy:#9fb8dc}}
@@ -43,13 +43,14 @@ footer{margin-top:48px;color:var(--muted);font-size:14px;border-top:1px solid va
 <nav aria-label="Site"><a href="index.html">Apps</a><a href="services.html">Migration service</a><a href="calculators.html">Free calculators</a><a href="products.html">Templates and kits</a><a href="guides.html">Guides</a><a href="support.html">Support</a></nav>
 <h1>Take-home pay calculator 2026/27</h1>
 <p class="date">Free calculator · 2026/27 tax year (6 April 2026 to 5 April 2027) · Updated 26 December 2026</p>
-<p>Enter your salary and see what you take home each year, month and week after Income Tax, National Insurance, pension and student loan. For employees in England, Wales and Northern Ireland. Nothing you type leaves this page.</p>
+<p>Enter your salary and see what you take home each year, month and week after Income Tax, National Insurance, pension and student loan. For employees anywhere in the UK, with Scottish Income Tax rates if you tick the box. Nothing you type leaves this page.</p>
 <div class="calc" id="thp">
   <label>Annual salary before tax, including any bonus (£)<input type="number" id="sal" value="35000" min="0"></label>
   <label>Your pension contribution (% of salary)<input type="number" id="pp" value="5" min="0" max="100" step="0.5"></label>
   <label>How it's taken<select id="pt"><option value="ss">Salary sacrifice (saves tax and NI)</option><option value="np">Net pay (saves tax)</option><option value="ras" selected>Relief at source (provider claims basic-rate relief)</option></select></label>
   <label>Student loan<select id="sl"><option value="0">None</option><option value="26900">Plan 1</option><option value="29385" selected>Plan 2</option><option value="33795">Plan 4</option><option value="25000">Plan 5</option></select></label>
   <label style="display:block"><input type="checkbox" id="pg"> Postgraduate Loan as well</label>
+  <label style="display:block"><input type="checkbox" id="sc"> I live in Scotland (use Scottish Income Tax rates)</label>
   <table>
     <tr><th></th><th>Year</th><th>Month</th><th>Week</th></tr>
     <tr><td>Salary</td><td id="a0"></td><td id="m0"></td><td id="w0"></td></tr>
@@ -70,6 +71,15 @@ footer{margin-top:48px;color:var(--muted);font-size:14px;border-top:1px solid va
   <tr><td>Additional rate: over £125,140</td><td>45%</td></tr>
 </table>
 <p>The Personal Allowance shrinks by £1 for every £2 of income over £100,000, so it's gone at £125,140. Employee National Insurance is 8% on earnings between £12,570 and £50,270 and 2% above. Student loans are 9% over your plan's threshold, and 6% over £21,000 for a Postgraduate Loan.</p>
+<table style="margin-top:14px">
+  <tr><th>Scottish Income Tax 2026/27</th><th>Rate</th></tr>
+  <tr><td>Starter: £12,571 to £16,537</td><td>19%</td></tr>
+  <tr><td>Basic: £16,538 to £29,526</td><td>20%</td></tr>
+  <tr><td>Intermediate: £29,527 to £43,662</td><td>21%</td></tr>
+  <tr><td>Higher: £43,663 to £75,000</td><td>42%</td></tr>
+  <tr><td>Advanced: £75,001 to £125,140</td><td>45%</td></tr>
+  <tr><td>Top: over £125,140</td><td>48%</td></tr>
+</table>
 <h2>Worked examples</h2>
 <ul>
   <li><strong>£25,000</strong>, no pension or loan: Income Tax £2,486, NI £994.40, take-home £21,519.60 a year (£1,793.30 a month).</li>
@@ -90,8 +100,8 @@ footer{margin-top:48px;color:var(--muted);font-size:14px;border-top:1px solid va
 <h3>Is salary sacrifice better than a normal pension contribution?</h3>
 <p>It usually leaves you more, because it saves National Insurance as well as Income Tax. It can affect things based on your salary, such as some mortgage applications and statutory pay, so check with your employer.</p>
 <h3>Does this work for Scotland?</h3>
-<p>No. Scotland has its own Income Tax bands and rates, so this calculator will overstate or understate your tax. National Insurance and student loans work the same across the UK.</p>
-<p class="date">A guide only. Assumes a standard 1257L tax code, the whole salary paid evenly through the year, and no benefits in kind, other income or Scottish Income Tax. Payroll works per pay period, so your payslip may differ slightly.</p>
+<p>Yes: tick "I live in Scotland" and it uses the six Scottish Income Tax bands for 2026/27, from the 19% starter rate to the 48% top rate. National Insurance and student loans are the same across the UK.</p>
+<p class="date">A guide only. Assumes a standard 1257L tax code, the whole salary paid evenly through the year, and no benefits in kind or other income. Payroll works per pay period, so your payslip may differ slightly.</p>
 <div class="calc" id="signup">
 <h2 style="margin-top:0">Get a reminder before each HMRC deadline</h2>
 <p>One short email before 31 January, 31 July and each quarterly update, with what to check and pay. Free. Unsubscribe any time.</p>
@@ -118,13 +128,19 @@ footer{margin-top:48px;color:var(--muted);font-size:14px;border-top:1px solid va
     var t=Math.max(0,ti-pa), b=37700, top=125140;
     return 0.2*Math.min(t,b)+0.4*Math.max(0,Math.min(ti,top)-pa-b)+0.45*Math.max(0,ti-top);
   }
+  function stax(ti){
+    var pa=12570; if(ti>100000) pa=Math.max(0,12570-Math.floor((ti-100000)/2));
+    var t=Math.max(0,ti-pa), L=[0,3967,16956,31092,62430,Math.max(62430,125140-pa)], R=[0.19,0.20,0.21,0.42,0.45], x=0;
+    for(var i=0;i<5;i++) x+=R[i]*Math.max(0,Math.min(t,L[i+1])-L[i]);
+    return x+0.48*Math.max(0,t-L[5]);
+  }
   function calc(){
     var sal=v('sal'), pc=Math.min(100,v('pp'))/100, pt=document.getElementById('pt').value, slt=parseFloat(document.getElementById('sl').value), pg=document.getElementById('pg').checked;
     var pen=sal*pc, taxable=sal, niable=sal, net_pen=pen, relief=0;
     if(pt==='ss'){ taxable=sal-pen; niable=sal-pen; }
     else if(pt==='np'){ taxable=sal-pen; }
     else { net_pen=pen*0.8; relief=pen-net_pen; }
-    var it=Math.round(tax(taxable)*100)/100;
+    var it=Math.round((document.getElementById('sc').checked?stax(taxable):tax(taxable))*100)/100;
     var ni=0.08*Math.max(0,Math.min(niable,50270)-12570)+0.02*Math.max(0,niable-50270); ni=Math.round(ni*100)/100;
     var slb=pt==='ss'?sal-pen:sal, sl=0;
     if(slt) sl+=Math.floor(Math.max(0,slb-slt)*0.09*100)/100;
@@ -135,7 +151,7 @@ footer{margin-top:48px;color:var(--muted);font-size:14px;border-top:1px solid va
     var res='You take home '+g.format(takehome/12)+' a month.';
     if(pt==='ras'&&pen>0) res+=' Your pension provider adds '+g.format(relief)+' of basic-rate tax relief'+(taxable>50270?'; claim the extra higher-rate relief through Self Assessment or by contacting HMRC':'')+'.';
     if(pt==='ss'&&pen>0) res+=' Salary sacrifice: your pay is cut by '+g.format(pen)+', all of which goes into your pension.';
-    if(taxable>100000&&taxable<=125140) res+=' You\'re in the £100k to £125,140 band, where you lose Personal Allowance: an effective 60% tax rate.';
+    if(taxable>100000&&taxable<=125140) res+=' You\'re in the £100k to £125,140 band, where you lose Personal Allowance: an effective '+(document.getElementById('sc').checked?'67.5%':'60%')+' tax rate.';
     set('res',res);
   }
   document.querySelectorAll('#thp input,#thp select').forEach(function(i){ i.addEventListener('input',calc); i.addEventListener('change',calc); }); calc();
