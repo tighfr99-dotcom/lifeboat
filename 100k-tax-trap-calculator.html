@@ -28,6 +28,9 @@ footer{margin-top:48px;color:var(--muted);font-size:14px;border-top:1px solid va
 .cards{display:grid;gap:16px}
 .card{border:1px solid var(--line);border-radius:10px;padding:18px}
 .card h2{margin-top:0}
+.related{border-top:1px solid var(--line);margin-top:32px;padding-top:8px}
+.related ul{columns:2;column-gap:24px}
+@media(max-width:600px){.related ul{columns:1}}
 .hero{font-size:19px;color:var(--ink)}
 .cta{display:inline-block;background:var(--navy);color:var(--bg);padding:10px 16px;border-radius:8px;font-weight:600;text-decoration:none}
 .three{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin:24px 0 8px}
@@ -122,7 +125,7 @@ footer{margin-top:48px;color:var(--muted);font-size:14px;border-top:1px solid va
   document.querySelectorAll('#tt input').forEach(function(i){ i.addEventListener('input',calc); }); calc();
 })();
 </script>
-
+<section class="related"><h2>More free calculators: tax deadlines and self-employment</h2><ul><li><a href="do-i-need-a-tax-return.html">Do I need a tax return?</a></li><li><a href="january-tax-bill-calculator.html">January tax bill</a></li><li><a href="hmrc-payment-plan-calculator.html">HMRC payment plan</a></li><li><a href="self-assessment-late-penalty-calculator.html">Self Assessment late penalties</a></li><li><a href="self-employed-tax-calculator.html">Self-employed tax</a></li><li><a href="making-tax-digital-checker.html">Making Tax Digital checker</a></li><li><a href="freelance-day-rate-calculator.html">Freelance day rate</a></li><li><a href="salary-dividend-calculator.html">Salary vs dividends</a></li></ul><p><a href="calculators.html">All calculators</a></p></section>
 <footer><p>Lifeboat · Free UK tax and money calculators, spreadsheets, and apps for Atlassian Cloud · <a href="mailto:support@lifeboat-apps.com">support@lifeboat-apps.com</a></p><p class="flinks"><a href="switching.html">Switching from Connect</a> · <a href="legacy-apps.html">LEGACY apps checklist</a> · <a href="data-center-custom-apps.html">Data Center custom apps</a> · <a href="affiliates.html">Affiliates: earn 30%</a> · <a href="privacy.html">Privacy</a> · <a href="security.html">Security</a> · <a href="eula.html">Licence agreement</a> · <a href="support-policy.html">Support policy</a> · <a href="service-terms.html">Service terms</a></p></footer>
 </main>
 </body>
