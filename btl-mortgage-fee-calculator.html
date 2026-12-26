@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buy-to-let mortgage fee or no fee calculator: which deal is cheaper after Section 24 | Lifeboat</title>
+<meta name="description" content="A low rate with a big arrangement fee, or a higher rate with no fee? Compare two interest-only buy-to-let deals over the fixed period, including...">
+<link rel="canonical" href="https://lifeboat-apps.com/btl-mortgage-fee-calculator.html">
+<style>
+:root{color-scheme:light dark;--bg:#ffffff;--ink:#14171c;--muted:#5a6472;--line:#e3e7ec;--navy:#13315C}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1720;--ink:#e8edf3;--muted:#9aa7b6;--line:#26313d;--navy:#9fb8dc}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+main{max-width:720px;margin:0 auto;padding:40px 20px 64px}
+a{color:var(--navy)}
+header{display:flex;gap:16px;align-items:center;margin-bottom:24px}
+header a{text-decoration:none;color:inherit;display:flex;gap:14px;align-items:center}
+header strong{font-size:22px}
+nav{display:flex;flex-wrap:wrap;gap:6px 18px;padding:10px 0;border-block:1px solid var(--line);margin-bottom:32px}
+nav a{font-weight:600;text-decoration:none;padding:8px 0}
+h1{font-size:36px;line-height:1.1;margin:0 0 6px}
+h2{font-size:22px;margin:28px 0 6px}
+.date{color:var(--muted);font-size:14px;margin:0 0 18px}
+ol{padding-left:1.3em}li{margin-bottom:8px}
+code{font-size:14px;overflow-wrap:anywhere}
+footer{margin-top:48px;color:var(--muted);font-size:14px;border-top:1px solid var(--line);padding-top:16px}
+.cards{display:grid;gap:16px}
+.card{border:1px solid var(--line);border-radius:10px;padding:18px}
+.card h2{margin-top:0}
+.hero{font-size:19px;color:var(--ink)}
+.cta{display:inline-block;background:var(--navy);color:var(--bg);padding:10px 16px;border-radius:8px;font-weight:600;text-decoration:none}
+.three{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin:24px 0 8px}
+.calc{border:1px solid var(--line);border-radius:10px;padding:18px;margin:18px 0;background:#f7f9fc}.calc label{display:block;font-weight:600;margin:0 0 12px}.calc input,.calc select{display:block;width:100%;max-width:260px;margin-top:6px;padding:8px;font-size:16px;border:1px solid var(--line);border-radius:6px}.calc table{margin-top:14px;background:#fff}table{border-collapse:collapse;width:100%;font-size:15px}th,td{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+</style>
+</head>
+<body>
+<main>
+<header><a href="index.html"><svg width="44" height="44" viewBox="0 0 144 144" aria-hidden="true"><rect width="144" height="144" rx="28" fill="#13315C"/><g transform="translate(72 72)"><circle r="44" fill="none" stroke="#fff" stroke-width="22"/><circle r="44" fill="none" stroke="#F2542D" stroke-width="22" stroke-dasharray="34.56 34.56" stroke-dashoffset="17.28"/></g></svg><strong>Lifeboat</strong></a></header>
+<nav aria-label="Site"><a href="index.html">Apps</a><a href="services.html">Migration service</a><a href="calculators.html">Free calculators</a><a href="products.html">Templates and kits</a><a href="guides.html">Guides</a><a href="support.html">Support</a></nav>
+<h1>Buy-to-let mortgage: fee or no fee?</h1>
+<p class="date">Free calculator · UK landlords · Updated 26 December 2026</p>
+<p>A low rate with a big arrangement fee, or a higher rate with no fee? Compare two interest-only buy-to-let deals over the fixed period, including interest on a fee added to the loan, and see the cost after the Section 24 tax credit. Nothing you type leaves this page.</p>
+<div class="calc" id="bf">
+  <label>Loan (£)<input type="number" id="loan" value="220000" min="0"></label>
+  <label>Fixed period (years)<input type="number" id="yrs" value="2" min="1" max="10"></label>
+  <label>Deal A: interest rate (%)<input type="number" id="ra" value="5.2" step="0.01" min="0"></label>
+  <label>Deal A: fee (£)<input type="number" id="fa" value="6188" min="0"></label>
+  <label>Deal A: fee is<select id="ha"><option value="add">Added to the loan</option><option value="pay">Paid upfront</option></select></label>
+  <label>Deal B: interest rate (%)<input type="number" id="rb" value="6.99" step="0.01" min="0"></label>
+  <label>Deal B: fee (£)<input type="number" id="fb" value="0" min="0"></label>
+  <label>Deal B: fee is<select id="hb"><option value="add">Added to the loan</option><option value="pay">Paid upfront</option></select></label>
+  <label>Savings rate on cash you'd otherwise keep (%)<input type="number" id="sv" value="4" step="0.1" min="0"></label>
+  <label>Finance cost tax credit<select id="cr"><option value="0.20">20% (to 5 April 2027)</option><option value="0.24" selected>24% (from 6 April 2027)</option></select></label>
+  <table>
+    <tr><th></th><th>Deal A</th><th>Deal B</th></tr>
+    <tr><td>Monthly interest</td><td id="ma"></td><td id="mb"></td></tr>
+    <tr><td>Interest over the fixed period</td><td id="ia"></td><td id="ib"></td></tr>
+    <tr><td>Fee, and lost savings interest if paid upfront</td><td id="xa"></td><td id="xb"></td></tr>
+    <tr><td><strong>Total cost</strong></td><td><strong id="ta"></strong></td><td><strong id="tb"></strong></td></tr>
+    <tr><td>Tax credit (Section 24)</td><td id="ca"></td><td id="cb"></td></tr>
+    <tr><td><strong>Cost after the tax credit</strong></td><td><strong id="na"></strong></td><td><strong id="nb"></strong></td></tr>
+  </table>
+  <p id="out" style="margin:12px 0 0;font-weight:600"></p>
+</div>
+<h2>How it's worked out</h2>
+<ul>
+  <li><strong>Interest only.</strong> Each deal's cost is the interest for the fixed period plus the fee. A fee added to the loan also costs interest, and you still owe it at the end.</li>
+  <li><strong>Paying the fee upfront</strong> avoids interest on it but costs the savings interest that money would have earned.</li>
+  <li><strong>Section 24.</strong> For landlords who own property in their own name, mortgage interest and arrangement fees are both finance costs. Neither is deducted from rent; instead you get a tax credit on them: 20% until 5 April 2027, and 24% from 6 April 2027 when property income tax rates rise to 24%, 44% and 49%. Because both deals get the same credit, it rarely changes which is cheaper. It does change how much you save.</li>
+  <li><strong>Limited companies</strong> deduct interest and fees in full against Corporation Tax, so the saving after tax is bigger.</li>
+  <li><strong>Not included:</strong> early repayment charges, valuation and legal fees, broker fees, or what rates might be when the fix ends. A deal with no early repayment charge leaves you free to switch if rates fall.</li>
+</ul>
+<p><a href="landlord-2027-tax-calculator.html">Landlord 2027 tax calculator</a>: what the April 2027 rates cost you. · <a href="rental-yield-calculator.html">Rental yield calculator</a></p>
+<p class="date">A guide only, not mortgage or tax advice. Speak to a mortgage broker before choosing a deal.</p>
+<div class="calc" id="signup">
+<h2 style="margin-top:0">Get a reminder before each HMRC deadline</h2>
+<p>One short email before 31 January, 31 July and each quarterly update, with what to check and pay. Free. Unsubscribe any time.</p>
+<form method="POST" action="https://745e5746.sibforms.com/serve/MUIFAIwZN9xcO-ZwPWRQCWYUCPoi871J6eX5y9BTlNmKHRS33gkvKItZV7yNVd-h9MSvJoU9jmchfCXZjo-fZHLmIuqC4dZHFtCCvC3KT4JmwkvGL6Uc-snhbYOeUfLuUc9Oh_nGDoXyLs-sCRM96-trNwL5rf8y1PkK6sjvIxNu4czTXcYYKbPWixZtmocytnnSFvOpzvJCaVMVPA" target="_blank">
+<label>Your email<input type="email" name="EMAIL" required autocomplete="email"></label>
+<input type="text" name="email_address_check" value="" style="display:none" tabindex="-1" autocomplete="off">
+<input type="hidden" name="locale" value="en">
+<button type="submit" style="padding:10px 18px;font-size:16px;border-radius:6px;border:0;background:#1d4ed8;color:#fff;cursor:pointer">Send me reminders</button>
+</form>
+<p class="date">We'll email you a link to confirm. Emails are sent with Brevo. See our <a href="privacy.html">privacy notice</a>.</p>
+</div>
+<script>
+(function(){
+  var g=new Intl.NumberFormat('en-GB',{style:'currency',currency:'GBP',maximumFractionDigits:0});
+  function v(id){ var x=parseFloat(document.getElementById(id).value); return isNaN(x)||x<0?0:x; }
+  function s(id){ return document.getElementById(id).value; }
+  function set(id,t){ document.getElementById(id).textContent=t; }
+  function deal(loan,rate,fee,how,yrs,sv,cr){
+    var bal=loan+(how==='add'?fee:0), mi=bal*rate/100/12, int=bal*rate/100*yrs, lost=how==='pay'?fee*sv/100*yrs:0;
+    var tot=int+fee+lost, credit=(int+fee)*cr;
+    return {mi:mi,int:int,x:fee+lost,lost:lost,tot:tot,credit:credit,net:tot-credit};
+  }
+  function calc(){
+    var loan=v('loan'), yrs=Math.max(1,v('yrs')), sv=v('sv'), cr=parseFloat(s('cr'));
+    var a=deal(loan,v('ra'),v('fa'),s('ha'),yrs,sv,cr), b=deal(loan,v('rb'),v('fb'),s('hb'),yrs,sv,cr);
+    [['a',a],['b',b]].forEach(function(p){ var k=p[0],d=p[1];
+      set('m'+k,g.format(d.mi)); set('i'+k,g.format(d.int)); set('x'+k,g.format(d.x)+(d.lost?' (incl. '+g.format(d.lost)+' lost interest)':''));
+      set('t'+k,g.format(d.tot)); set('c'+k,'\u2212'+g.format(d.credit)); set('n'+k,g.format(d.net)); });
+    var diff=b.net-a.net;
+    set('out', Math.abs(diff)<1?'The two deals cost the same over '+yrs+' years.':(diff>0?'Deal A':'Deal B')+' is cheaper by '+g.format(Math.abs(diff))+' over '+yrs+' years, after the tax credit.');
+  }
+  document.querySelectorAll('#bf input,#bf select').forEach(function(i){ i.addEventListener('input',calc); i.addEventListener('change',calc); }); calc();
+})();
+</script>
+
+<footer><p>Lifeboat · Apps and migrations for Atlassian Cloud, built on Forge · <a href="mailto:support@lifeboat-apps.com">support@lifeboat-apps.com</a></p><p class="flinks"><a href="switching.html">Switching from Connect</a> · <a href="legacy-apps.html">LEGACY apps checklist</a> · <a href="data-center-custom-apps.html">Data Center custom apps</a> · <a href="privacy.html">Privacy</a> · <a href="security.html">Security</a> · <a href="eula.html">Licence agreement</a> · <a href="support-policy.html">Support policy</a> · <a href="service-terms.html">Service terms</a></p></footer>
+</main>
+</body>
+</html>
