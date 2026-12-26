@@ -50,6 +50,7 @@ footer{margin-top:48px;color:var(--muted);font-size:14px;border-top:1px solid va
   <label>Allowable business costs (£)<input type="number" id="costs" value="6500" min="0"></label>
   <label>Salary from a job, before tax (£, 0 if none)<input type="number" id="job" value="0" min="0"></label>
   <label>Tax already taken from that job through PAYE (£)<input type="number" id="paye" value="0" min="0"></label>
+  <label style="display:block"><input type="checkbox" id="sc"> I live in Scotland (use Scottish Income Tax rates)</label>
   <table>
     <tr><td>Profit</td><td id="profit"></td></tr>
     <tr><td>Use the £1,000 trading allowance instead?</td><td id="ta"></td></tr>
@@ -102,7 +103,7 @@ footer{margin-top:48px;color:var(--muted);font-size:14px;border-top:1px solid va
 <p><a href="https://shop.lifeboat-apps.com/l/free-sole-trader-income-expenses-log"><strong>Free Sole Trader Income and Expenses Log</strong></a>: a free spreadsheet to log what you earn and spend, with your profit for the tax year.</p>
 <p><a href="https://shop.lifeboat-apps.com/l/uk-sole-trader-tax-tracker"><strong>UK Sole Trader Tax Tracker (£12)</strong></a>: log income, expenses and mileage through the year and get the figures for each box of your tax return.</p>
 <p>Doing your tax return? The <a href="https://shop.lifeboat-apps.com/l/self-assessment-pack-2027"><strong>Self Assessment Pack 2027 (£19)</strong></a> has the Tax Bill Planner, the Sole Trader Tax Tracker and the Reseller Tracker together, £11 less than buying them separately.</p>
-<p class="date">A guide only, not tax advice. 2026/27 rates for England, Wales and Northern Ireland; ignores student loans and pension contributions.</p>
+<p class="date">A guide only, not tax advice. 2026/27 rates for England, Wales and Northern Ireland, or Scottish Income Tax rates if ticked (National Insurance is the same across the UK); ignores student loans and pension contributions.</p>
 <div class="calc" id="signup">
 <h2 style="margin-top:0">Get a reminder before each HMRC deadline</h2>
 <p>One short email before 31 January, 31 July and each quarterly update, with what to check and pay. Free. Unsubscribe any time.</p>
@@ -122,7 +123,9 @@ footer{margin-top:48px;color:var(--muted);font-size:14px;border-top:1px solid va
 <script>
 (function(){
   var g=new Intl.NumberFormat('en-GB',{style:'currency',currency:'GBP',maximumFractionDigits:0}), M=Math.max, m=Math.min;
-  function bands(s,e){ return M(0,m(e,37700)-M(s,0))*.2 + M(0,m(e,125140)-M(s,37700))*.4 + M(0,e-M(s,125140))*.45; }
+  function ruk(s,e){ return M(0,m(e,37700)-M(s,0))*.2 + M(0,m(e,125140)-M(s,37700))*.4 + M(0,e-M(s,125140))*.45; }
+  function scum(t){ var L=[0,3967,16956,31092,62430,125140], R=[.19,.20,.21,.42,.45], x=0; for(var i=0;i<5;i++) x+=R[i]*M(0,m(t,L[i+1])-L[i]); return x+.48*M(0,t-125140); }
+  function bands(s,e){ return document.getElementById('sc').checked ? scum(e)-scum(s) : ruk(s,e); }
   function v(id){ var x=parseFloat(document.getElementById(id).value); return isNaN(x)||x<0?0:x; }
   function set(id,t){ document.getElementById(id).textContent=t; }
   function calc(){
