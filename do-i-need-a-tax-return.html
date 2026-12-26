@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Do I need to file a tax return for 2025/26? Free Self Assessment checker | Lifeboat</title>
+<meta name="description" content="Tick what applied to you in 2025/26 to see whether you need to file a Self Assessment tax return by 31 January 2027. Nothing you tick leaves this page.">
+<link rel="canonical" href="https://lifeboat-apps.com/do-i-need-a-tax-return.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What's the deadline if I need to file?", "acceptedAnswer": {"@type": "Answer", "text": "File online by 31 January 2027 and pay what you owe. If you've never filed before, register for Self Assessment first: HMRC posts your Unique Taxpayer Reference, which can take up to 10 working days."}}, {"@type": "Question", "name": "What if I only went over the limit by a little?", "acceptedAnswer": {"@type": "Answer", "text": "The rules still apply: £1,001 of trading income needs a return. You can use the £1,000 trading allowance instead of your costs, so your taxable profit may be small or nothing."}}, {"@type": "Question", "name": "HMRC sent me a notice but I don't think I need to file. What should I do?", "acceptedAnswer": {"@type": "Answer", "text": "Contact HMRC before 31 January to ask them to cancel it. If you don't, and you don't file, you can still be charged the £100 late filing penalty."}}]}</script>
+<style>
+:root{color-scheme:light dark;--bg:#ffffff;--ink:#14171c;--muted:#5a6472;--line:#e3e7ec;--navy:#13315C}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1720;--ink:#e8edf3;--muted:#9aa7b6;--line:#26313d;--navy:#9fb8dc}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+main{max-width:720px;margin:0 auto;padding:40px 20px 64px}
+a{color:var(--navy)}
+header{display:flex;gap:16px;align-items:center;margin-bottom:24px}
+header a{text-decoration:none;color:inherit;display:flex;gap:14px;align-items:center}
+header strong{font-size:22px}
+nav{display:flex;flex-wrap:wrap;gap:6px 18px;padding:10px 0;border-block:1px solid var(--line);margin-bottom:32px}
+nav a{font-weight:600;text-decoration:none;padding:8px 0}
+h1{font-size:36px;line-height:1.1;margin:0 0 6px}
+h2{font-size:22px;margin:28px 0 6px}
+.date{color:var(--muted);font-size:14px;margin:0 0 18px}
+ol{padding-left:1.3em}li{margin-bottom:8px}
+code{font-size:14px;overflow-wrap:anywhere}
+footer{margin-top:48px;color:var(--muted);font-size:14px;border-top:1px solid var(--line);padding-top:16px}
+.cards{display:grid;gap:16px}
+.card{border:1px solid var(--line);border-radius:10px;padding:18px}
+.card h2{margin-top:0}
+.hero{font-size:19px;color:var(--ink)}
+.cta{display:inline-block;background:var(--navy);color:var(--bg);padding:10px 16px;border-radius:8px;font-weight:600;text-decoration:none}
+.three{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin:24px 0 8px}
+.calc{border:1px solid var(--line);border-radius:10px;padding:18px;margin:18px 0;background:#f7f9fc}.calc label{display:block;font-weight:600;margin:0 0 12px}.calc input,.calc select{display:block;width:100%;max-width:260px;margin-top:6px;padding:8px;font-size:16px;border:1px solid var(--line);border-radius:6px}.calc table{margin-top:14px;background:#fff}table{border-collapse:collapse;width:100%;font-size:15px}th,td{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+</style>
+</head>
+<body>
+<main>
+<header><a href="index.html"><svg width="44" height="44" viewBox="0 0 144 144" aria-hidden="true"><rect width="144" height="144" rx="28" fill="#13315C"/><g transform="translate(72 72)"><circle r="44" fill="none" stroke="#fff" stroke-width="22"/><circle r="44" fill="none" stroke="#F2542D" stroke-width="22" stroke-dasharray="34.56 34.56" stroke-dashoffset="17.28"/></g></svg><strong>Lifeboat</strong></a></header>
+<nav aria-label="Site"><a href="index.html">Apps</a><a href="services.html">Migration service</a><a href="calculators.html">Free calculators</a><a href="products.html">Templates and kits</a><a href="guides.html">Guides</a><a href="support.html">Support</a></nav>
+<h1>Do I need to file a tax return?</h1>
+<p class="date">Free checker · 2025/26 tax year (6 April 2025 to 5 April 2026) · Updated 26 December 2026</p>
+<p>Tick what applied to you in 2025/26 to see whether you need to file a Self Assessment tax return by 31 January 2027. Nothing you tick leaves this page.</p>
+<div class="calc" id="tr">
+  <label><input type="checkbox" id="se"> I was self-employed or sold things as a side hustle (bought to resell, or made)</label>
+  <label style="margin-left:24px">My sales from that, before costs (£)<input type="number" id="sales" value="0" min="0"></label>
+  <label><input type="checkbox" id="pt"> I was a partner in a business partnership</label>
+  <label><input type="checkbox" id="rent"> I received rent from a property (not a room in my own home)</label>
+  <label style="margin-left:24px">Rent received, before costs (£)<input type="number" id="rgross" value="0" min="0"></label>
+  <label style="margin-left:24px">Rental profit, after costs (£)<input type="number" id="rprofit" value="0" min="0"></label>
+  <label><input type="checkbox" id="room"> I let a room in my own home for more than £7,500</label>
+  <label>Savings interest I received (£)<input type="number" id="int" value="0" min="0"></label>
+  <label>Dividends I received outside an ISA or pension (£)<input type="number" id="div" value="0" min="0"></label>
+  <label><input type="checkbox" id="cgt"> I sold shares, crypto or a second property with gains over £3,000, or sold assets for over £50,000 in total</label>
+  <label><input type="checkbox" id="cb"> I or my partner got Child Benefit and my income was over £60,000</label>
+  <label><input type="checkbox" id="foreign"> I had income from abroad</label>
+  <label><input type="checkbox" id="hmrc"> HMRC sent me a notice to file a return</label>
+  <p id="res" style="font-weight:600;margin:14px 0 6px"></p>
+  <ul id="why"></ul>
+</div>
+
+<h2>Worked examples</h2>
+<h3>1. Employee with a Vinted side hustle</h3>
+<p>Ana has a salary and sold £1,400 of things she bought to resell. That's over the £1,000 trading allowance, so she <strong>needs to file</strong>. If she'd only sold her own old clothes, it wouldn't count as trading.</p>
+<h3>2. Accidental landlord</h3>
+<p>Ben lets out the flat he used to live in. The rent is £9,600 a year and his profit after costs is £3,100. His rent is under £10,000, but his profit is over £2,500, so he <strong>needs to file</strong>.</p>
+<h3>3. Saver with a large pot</h3>
+<p>Cleo earned £1,800 of savings interest and has no other untaxed income. Interest under £10,000 doesn't usually need a return. HMRC will collect any tax due through her tax code or send her a calculation, so she <strong>probably doesn't need to file</strong>.</p>
+
+<h2>Questions people ask</h2>
+<h3>What's the deadline if I need to file?</h3>
+<p>File online by 31 January 2027 and pay what you owe. If you've never filed before, register for Self Assessment first: HMRC posts your Unique Taxpayer Reference, which can take up to 10 working days.</p>
+<h3>What if I only went over the limit by a little?</h3>
+<p>The rules still apply: £1,001 of trading income needs a return. You can use the £1,000 trading allowance instead of your costs, so your taxable profit may be small or nothing.</p>
+<h3>HMRC sent me a notice but I don't think I need to file. What should I do?</h3>
+<p>Contact HMRC before 31 January to ask them to cancel it. If you don't, and you don't file, you can still be charged the £100 late filing penalty.</p>
+
+<h2>The rules this checker uses</h2>
+<ul>
+<li>Self-employment or trading income over £1,000 (the trading allowance) before costs.</li>
+<li>Partners in a partnership always file.</li>
+<li>Rental income of £10,000 or more before costs, or £2,500 or more after costs. Below that, you can usually tell HMRC instead of filing.</li>
+<li>Rent a Room income over £7,500.</li>
+<li>Savings interest or dividends of £10,000 or more.</li>
+<li>Capital gains above the £3,000 annual exempt amount, or total sale proceeds over £50,000.</li>
+<li>The High Income Child Benefit Charge (income over £60,000) unless you've arranged to pay it through your tax code.</li>
+<li>Foreign income, or a notice to file from HMRC.</li>
+</ul>
+<p>Need to file? Work through the <a href="self-assessment-checklist-31-january-2027.html">31 January checklist</a> and see what you'll pay with the <a href="january-tax-bill-calculator.html">January tax bill calculator</a>.</p>
+<div class="calc" id="signup">
+<h2 style="margin-top:0">Get a reminder before each HMRC deadline</h2>
+<p>One short email before 31 January, 31 July and each quarterly update, with what to check and pay. Free. Unsubscribe any time.</p>
+<form method="POST" action="https://745e5746.sibforms.com/serve/MUIFAIwZN9xcO-ZwPWRQCWYUCPoi871J6eX5y9BTlNmKHRS33gkvKItZV7yNVd-h9MSvJoU9jmchfCXZjo-fZHLmIuqC4dZHFtCCvC3KT4JmwkvGL6Uc-snhbYOeUfLuUc9Oh_nGDoXyLs-sCRM96-trNwL5rf8y1PkK6sjvIxNu4czTXcYYKbPWixZtmocytnnSFvOpzvJCaVMVPA==" target="_blank">
+<label>Your email<input type="email" name="EMAIL" required autocomplete="email"></label>
+<input type="text" name="email_address_check" value="" style="display:none" tabindex="-1" autocomplete="off">
+<input type="hidden" name="locale" value="en">
+<input type="hidden" name="html_type" value="simple">
+<button type="submit" style="padding:10px 18px;font-size:16px;border-radius:6px;border:0;background:#1d4ed8;color:#fff;cursor:pointer">Send me reminders</button>
+</form>
+<p id="signup-done" style="display:none;font-weight:600">Nearly done: check your inbox (and spam folder) and click the link to confirm.</p>
+<script>
+(function(){var f=document.querySelector('#signup form');if(!f||!window.fetch)return;f.addEventListener('submit',function(e){e.preventDefault();var b=f.querySelector('button');b.disabled=true;b.textContent='Sending...';fetch(f.action,{method:'POST',mode:'no-cors',body:new FormData(f)}).then(function(){f.style.display='none';document.getElementById('signup-done').style.display='block';}).catch(function(){f.submit();});});})();
+</script>
+<p class="date">We'll email you a link to confirm. Emails are sent with Brevo. See our <a href="privacy.html">privacy notice</a>.</p>
+</div>
+<p class="date">A guide only, not tax advice. For your own situation, use HMRC's checker on GOV.UK.</p>
+<script>
+(function(){
+  function v(id){ var x=parseFloat(document.getElementById(id).value); return isNaN(x)||x<0?0:x; }
+  function c(id){ return document.getElementById(id).checked; }
+  function calc(){
+    var r=[], maybe=[];
+    if(c('se') && v('sales')>1000) r.push('Your trading income is over the £1,000 trading allowance.');
+    if(c('se') && v('sales')<=1000) maybe.push('Trading income of £1,000 or less is covered by the trading allowance.');
+    if(c('pt')) r.push('Partners in a business partnership always file.');
+    if(c('rent') && (v('rgross')>=10000 || v('rprofit')>=2500)) r.push('Your rental income is £10,000 or more before costs, or £2,500 or more after costs.');
+    if(c('rent') && v('rgross')<10000 && v('rprofit')<2500 && v('rprofit')>0) maybe.push('Rental profit under £2,500: you can usually tell HMRC and have it collected through your tax code instead.');
+    if(c('rent') && v('rgross')<=1000 && v('rgross')>0) maybe.push('Rent of £1,000 or less is covered by the property allowance.');
+    if(c('room')) r.push('Rent a Room income over £7,500 needs a return.');
+    if(v('int')>=10000) r.push('Savings interest of £10,000 or more.');
+    if(v('div')>=10000) r.push('Dividends of £10,000 or more.');
+    if(v('div')>500 && v('div')<10000) maybe.push('Dividends over the £500 allowance but under £10,000: tell HMRC, who can collect the tax through your tax code.');
+    if(c('cgt')) r.push('Capital gains over £3,000, or sale proceeds over £50,000, need reporting.');
+    if(c('cb')) r.push('The High Income Child Benefit Charge, unless you\u2019ve arranged to pay it through your tax code.');
+    if(c('foreign')) r.push('Income from abroad usually needs a return.');
+    if(c('hmrc')) r.push('HMRC sent you a notice to file: you must file or ask them to cancel it.');
+    var res=document.getElementById('res'), why=document.getElementById('why');
+    if(r.length){ res.textContent='Yes: you need to file a 2025/26 tax return by 31 January 2027.'; res.style.color='#b42318'; }
+    else { res.textContent='On what you\u2019ve ticked, you probably don\u2019t need to file.'; res.style.color='#067647'; }
+    why.innerHTML=r.concat(maybe).map(function(t){return '<li>'+t+'</li>';}).join('');
+  }
+  document.querySelectorAll('#tr input').forEach(function(i){ i.addEventListener('input',calc); i.addEventListener('change',calc); }); calc();
+})();
+</script>
+
+<footer><p>Lifeboat · Apps and migrations for Atlassian Cloud, built on Forge · <a href="mailto:support@lifeboat-apps.com">support@lifeboat-apps.com</a></p><p class="flinks"><a href="switching.html">Switching from Connect</a> · <a href="legacy-apps.html">LEGACY apps checklist</a> · <a href="data-center-custom-apps.html">Data Center custom apps</a> · <a href="affiliates.html">Affiliates: earn 30%</a> · <a href="privacy.html">Privacy</a> · <a href="security.html">Security</a> · <a href="eula.html">Licence agreement</a> · <a href="support-policy.html">Support policy</a> · <a href="service-terms.html">Service terms</a></p></footer>
+</main>
+</body>
+</html>
