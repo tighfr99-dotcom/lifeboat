@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rent a Room scheme calculator 2026/27: is your lodger income tax-free? | Lifeboat</title>
+<meta name="description" content="Let a furnished room in your own home to a lodger? The first £7,500 a year can be tax-free. See whether you owe anything, whether Rent a Room relief or...">
+<link rel="canonical" href="https://lifeboat-apps.com/rent-a-room-calculator.html">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is lodger income tax-free in the UK?", "acceptedAnswer": {"@type": "Answer", "text": "Up to £7,500 a year it usually is, under the Rent a Room scheme, if the lodger lives in furnished accommodation in your main home. The limit is £3,750 each if someone else also receives income from letting rooms in the same home."}}, {"@type": "Question", "name": "Do I need to tell HMRC about my lodger?", "acceptedAnswer": {"@type": "Answer", "text": "Not if you receive £7,500 or less in the tax year: the relief applies automatically. If you receive more, you must complete a Self Assessment tax return and either claim the relief or declare your profit."}}, {"@type": "Question", "name": "Can I claim expenses and Rent a Room relief?", "acceptedAnswer": {"@type": "Answer", "text": "No. If you use the relief, you pay tax on what you received minus £7,500 and can't take off expenses. If your expenses are more than £7,500, the normal way (income minus expenses) is usually cheaper."}}, {"@type": "Question", "name": "Does Rent a Room relief apply to Airbnb?", "acceptedAnswer": {"@type": "Answer", "text": "It can, if you let a furnished room in the home you live in, for example guests staying in your spare room. It doesn't apply if you let a whole property you don't live in. For that, see the Airbnb tax calculator."}}, {"@type": "Question", "name": "Can I use Rent a Room relief if I rent my home?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, you don't need to own the home, but check your tenancy agreement allows a lodger. Owners should check their mortgage lender and insurer are happy too."}}]}</script>
+<style>
+:root{color-scheme:light dark;--bg:#ffffff;--ink:#14171c;--muted:#5a6472;--line:#e3e7ec;--navy:#13315C}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1720;--ink:#e8edf3;--muted:#9aa7b6;--line:#26313d;--navy:#9fb8dc}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+main{max-width:720px;margin:0 auto;padding:40px 20px 64px}
+a{color:var(--navy)}
+header{display:flex;gap:16px;align-items:center;margin-bottom:24px}
+header a{text-decoration:none;color:inherit;display:flex;gap:14px;align-items:center}
+header strong{font-size:22px}
+nav{display:flex;flex-wrap:wrap;gap:6px 18px;padding:10px 0;border-block:1px solid var(--line);margin-bottom:32px}
+nav a{font-weight:600;text-decoration:none;padding:8px 0}
+h1{font-size:36px;line-height:1.1;margin:0 0 6px}
+h2{font-size:22px;margin:28px 0 6px}
+.date{color:var(--muted);font-size:14px;margin:0 0 18px}
+ol{padding-left:1.3em}li{margin-bottom:8px}
+code{font-size:14px;overflow-wrap:anywhere}
+footer{margin-top:48px;color:var(--muted);font-size:14px;border-top:1px solid var(--line);padding-top:16px}
+.cards{display:grid;gap:16px}
+.card{border:1px solid var(--line);border-radius:10px;padding:18px}
+.card h2{margin-top:0}
+.hero{font-size:19px;color:var(--ink)}
+.cta{display:inline-block;background:var(--navy);color:var(--bg);padding:10px 16px;border-radius:8px;font-weight:600;text-decoration:none}
+.three{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin:24px 0 8px}
+.calc{border:1px solid var(--line);border-radius:10px;padding:18px;margin:18px 0;background:#f7f9fc}.calc label{display:block;font-weight:600;margin:0 0 12px}.calc input,.calc select{display:block;width:100%;max-width:260px;margin-top:6px;padding:8px;font-size:16px;border:1px solid var(--line);border-radius:6px}.calc table{margin-top:14px;background:#fff}table{border-collapse:collapse;width:100%;font-size:15px}th,td{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+</style>
+</head>
+<body>
+<main>
+<header><a href="index.html"><svg width="44" height="44" viewBox="0 0 144 144" aria-hidden="true"><rect width="144" height="144" rx="28" fill="#13315C"/><g transform="translate(72 72)"><circle r="44" fill="none" stroke="#fff" stroke-width="22"/><circle r="44" fill="none" stroke="#F2542D" stroke-width="22" stroke-dasharray="34.56 34.56" stroke-dashoffset="17.28"/></g></svg><strong>Lifeboat</strong></a></header>
+<nav aria-label="Site"><a href="index.html">Apps</a><a href="services.html">Migration service</a><a href="calculators.html">Free calculators</a><a href="products.html">Templates and kits</a><a href="guides.html">Guides</a><a href="support.html">Support</a></nav>
+<h1>Rent a Room scheme calculator</h1>
+<p class="date">Free calculator · 2025/26 and 2026/27 tax years · Updated 26 December 2026</p>
+<p>Let a furnished room in your own home to a lodger? The first £7,500 a year can be tax-free. See whether you owe anything, whether Rent a Room relief or claiming your expenses works out cheaper, and whether you need to tell HMRC. Nothing you type leaves this page.</p>
+<div class="calc" id="rar">
+  <label>Total received from your lodger in the tax year, including any charges for meals, cleaning or laundry (£)<input type="number" id="g" value="9600" min="0"></label>
+  <label>Your expenses for the letting, such as extra bills, insurance, repairs and furnishing the room (£)<input type="number" id="e" value="1500" min="0"></label>
+  <label>Your other taxable income: salary, pension, self-employed profit (£)<input type="number" id="o" value="32000" min="0"></label>
+  <label style="display:block"><input type="checkbox" id="sh"> Someone else also gets income from letting rooms in the same home (your limit halves to £3,750)</label>
+  <table>
+    <tr><th></th><th>Taxable</th><th>Tax</th></tr>
+    <tr><td>Rent a Room relief</td><td id="ta"></td><td id="xa"></td></tr>
+    <tr><td>Normal way: income minus expenses</td><td id="tb"></td><td id="xb"></td></tr>
+    <tr><td>£1,000 property allowance instead of expenses</td><td id="tc"></td><td id="xc"></td></tr>
+  </table>
+  <p id="res" style="margin:12px 0 0;font-weight:600"></p>
+  <p id="note" style="margin:8px 0 0"></p>
+</div>
+<p>Tax worked out at 2026/27 rates (20%, 40% and 45%, with a £12,570 Personal Allowance). The figures are the same for 2025/26.</p>
+<h2>How Rent a Room relief works</h2>
+<ul>
+  <li><strong>Who it's for:</strong> anyone letting furnished accommodation in their only or main home, such as a lodger, a room for a student, or bed and breakfast guests. You can own the home or rent it.</li>
+  <li><strong>The limit:</strong> £7,500 a year. If someone else also receives income from letting rooms in the same home, such as a partner, each of you gets £3,750.</li>
+  <li><strong>Count everything the lodger pays you,</strong> including any charges for meals, cleaning or laundry, before taking off expenses.</li>
+  <li><strong>£7,500 or less:</strong> it's tax-free automatically and you don't need to tell HMRC. You can opt out if your expenses are higher than your income and you want to claim the loss.</li>
+  <li><strong>Over £7,500:</strong> you must fill in a tax return. You then choose: pay tax on what you received minus £7,500 (tick the Rent a Room box), or pay tax on your profit after expenses. You can't take off expenses as well as the £7,500.</li>
+  <li><strong>It doesn't cover</strong> letting a separate self-contained flat, a home you don't live in, or rooms used as offices or for business.</li>
+  <li><strong>The property allowance:</strong> you can't use the £1,000 property allowance and Rent a Room relief on the same income, so it's only worth it if it beats both.</li>
+</ul>
+<h2>Worked examples</h2>
+<ul>
+  <li><strong>Amy</strong> earns £32,000 and gets £550 a month from a lodger: £6,600 a year. It's under £7,500, so she pays no tax and doesn't need to tell HMRC.</li>
+  <li><strong>Ben</strong> earns £32,000 and gets £800 a month: £9,600. With Rent a Room relief he pays tax on £2,100: £420. Claiming his £1,500 of expenses instead would mean tax on £8,100: £1,620. Relief saves him £1,200, but he needs a tax return.</li>
+  <li><strong>Cara</strong> earns £55,000, so she's a higher-rate taxpayer. On the same £9,600 her tax is £840 with the relief, against £1,760 claiming £5,200 of expenses.</li>
+  <li><strong>Dev</strong> earns £32,000, gets £12,000 from two lodgers and spends £8,500 on bills, repairs and furniture. Rent a Room relief leaves tax of £900; claiming expenses leaves £700. Here the normal way wins by £200.</li>
+</ul>
+<p>Thinking of letting a whole property instead? Use the <a href="rental-yield-calculator.html">rental yield calculator</a>, and see <a href="landlord-tax-2027.html">how landlord tax changes from April 2027</a>.</p>
+<p class="upsell-img"><a href="https://shop.lifeboat-apps.com/l/free-landlord-income-expenses-log"><img src="img/free-landlord-cover.jpg" alt="" width="960" height="540" loading="lazy" style="width:100%;max-width:420px;height:auto;border-radius:6px;border:1px solid #ddd"></a></p>
+<p><a href="https://shop.lifeboat-apps.com/l/free-landlord-income-expenses-log"><strong>Keep a record of what your lodger pays: free Landlord Income and Expenses Log</strong></a>. Rent in, costs out and the totals for any tax year, so you know if you go over £7,500.</p>
+<h2>Questions people ask</h2>
+<h3>Is lodger income tax-free in the UK?</h3>
+<p>Up to £7,500 a year it usually is, under the Rent a Room scheme, if the lodger lives in furnished accommodation in your main home. The limit is £3,750 each if someone else also receives income from letting rooms in the same home.</p>
+<h3>Do I need to tell HMRC about my lodger?</h3>
+<p>Not if you receive £7,500 or less in the tax year: the relief applies automatically. If you receive more, you must complete a Self Assessment tax return and either claim the relief or declare your profit.</p>
+<h3>Can I claim expenses and Rent a Room relief?</h3>
+<p>No. If you use the relief, you pay tax on what you received minus £7,500 and can't take off expenses. If your expenses are more than £7,500, the normal way (income minus expenses) is usually cheaper.</p>
+<h3>Does Rent a Room relief apply to Airbnb?</h3>
+<p>It can, if you let a furnished room in the home you live in, for example guests staying in your spare room. It doesn't apply if you let a whole property you don't live in. For that, see the <a href="airbnb-tax-calculator-uk.html">Airbnb tax calculator</a>.</p>
+<h3>Can I use Rent a Room relief if I rent my home?</h3>
+<p>Yes, you don't need to own the home, but check your tenancy agreement allows a lodger. Owners should check their mortgage lender and insurer are happy too.</p>
+<p class="date">A guide only, not tax advice. Uses 2026/27 Income Tax rates for England, Wales and Northern Ireland and assumes your other income is taxed first. Doesn't include National Insurance (not charged on lodger income), Scottish rates or a trade such as a full-service guest house.</p>
+<div class="calc" id="signup">
+<h2 style="margin-top:0">Get a reminder before each HMRC deadline</h2>
+<p>One short email before 31 January, 31 July and each quarterly update, with what to check and pay. Free. Unsubscribe any time.</p>
+<form method="POST" action="https://745e5746.sibforms.com/serve/MUIFAIwZN9xcO-ZwPWRQCWYUCPoi871J6eX5y9BTlNmKHRS33gkvKItZV7yNVd-h9MSvJoU9jmchfCXZjo-fZHLmIuqC4dZHFtCCvC3KT4JmwkvGL6Uc-snhbYOeUfLuUc9Oh_nGDoXyLs-sCRM96-trNwL5rf8y1PkK6sjvIxNu4czTXcYYKbPWixZtmocytnnSFvOpzvJCaVMVPA==" target="_blank">
+<label>Your email<input type="email" name="EMAIL" required autocomplete="email"></label>
+<input type="text" name="email_address_check" value="" style="display:none" tabindex="-1" autocomplete="off">
+<input type="hidden" name="locale" value="en">
+<input type="hidden" name="html_type" value="simple">
+<button type="submit" style="padding:10px 18px;font-size:16px;border-radius:6px;border:0;background:#1d4ed8;color:#fff;cursor:pointer">Send me reminders</button>
+</form>
+<p id="signup-done" style="display:none;font-weight:600">Nearly done: check your inbox (and spam folder) and click the link to confirm.</p>
+<script>
+(function(){var f=document.querySelector('#signup form');if(!f||!window.fetch)return;f.addEventListener('submit',function(e){e.preventDefault();var b=f.querySelector('button');b.disabled=true;b.textContent='Sending...';fetch(f.action,{method:'POST',mode:'no-cors',body:new FormData(f)}).then(function(){f.style.display='none';document.getElementById('signup-done').style.display='block';}).catch(function(){f.submit();});});})();
+</script>
+<p class="date">We'll email you a link to confirm. Emails are sent with Brevo. See our <a href="privacy.html">privacy notice</a>.</p>
+</div>
+<script>
+(function(){
+  var g=new Intl.NumberFormat('en-GB',{style:'currency',currency:'GBP',minimumFractionDigits:0,maximumFractionDigits:0});
+  function v(id){ var x=parseFloat(document.getElementById(id).value); return isNaN(x)||x<0?0:x; }
+  function set(id,t){ document.getElementById(id).textContent=t; }
+  function tax(i){
+    var pa=12570; if(i>100000) pa=Math.max(0,pa-(i-100000)/2);
+    var t=Math.max(0,i-pa), b1=37700, top=Math.max(0,125140-pa);
+    return 0.2*Math.min(t,b1)+0.4*Math.max(0,Math.min(t,top)-b1)+0.45*Math.max(0,t-Math.max(top,b1));
+  }
+  function calc(){
+    var gr=v('g'), ex=v('e'), o=v('o'), L=document.getElementById('sh').checked?3750:7500;
+    var A=Math.max(0,gr-L), B=Math.max(0,gr-ex), C=Math.max(0,gr-1000);
+    var xa=tax(o+A)-tax(o), xb=tax(o+B)-tax(o), xc=tax(o+C)-tax(o);
+    set('ta',g.format(A)); set('tb',g.format(B)); set('tc',g.format(C));
+    set('xa',g.format(xa)); set('xb',g.format(xb)); set('xc',g.format(xc));
+    var res, note='';
+    if(gr<=L){
+      res='Tax-free: what you received is within your £'+L.toLocaleString('en-GB')+' limit, so there is nothing to pay and nothing to tell HMRC.';
+      if(ex>gr) note='Your expenses are higher than your income. You could opt out of the relief on a tax return to record a loss of '+g.format(ex-gr)+' to carry forward.';
+    } else {
+      var best=Math.min(xa,xb,xc);
+      if(best===xa) res='Rent a Room relief is cheapest: tax of '+g.format(xa)+', saving '+g.format(Math.min(xb,xc)-xa)+'. You need a tax return and must tick the Rent a Room box.';
+      else if(best===xb) res='Claiming your expenses is cheapest: tax of '+g.format(xb)+', '+g.format(xa-xb)+' less than with Rent a Room relief. Declare the income and expenses on a tax return.';
+      else res='The £1,000 property allowance is cheapest: tax of '+g.format(xc)+'. Declare it on a tax return.';
+      note='Over £'+L.toLocaleString('en-GB')+' means a Self Assessment tax return. For 2025/26 that is due by 31 January 2027.';
+    }
+    set('res',res); set('note',note);
+  }
+  document.querySelectorAll('#rar input').forEach(function(i){ i.addEventListener('input',calc); i.addEventListener('change',calc); }); calc();
+})();
+</script>
+
+<footer><p>Lifeboat · Apps and migrations for Atlassian Cloud, built on Forge · <a href="mailto:support@lifeboat-apps.com">support@lifeboat-apps.com</a></p><p class="flinks"><a href="switching.html">Switching from Connect</a> · <a href="legacy-apps.html">LEGACY apps checklist</a> · <a href="data-center-custom-apps.html">Data Center custom apps</a> · <a href="affiliates.html">Affiliates: earn 30%</a> · <a href="privacy.html">Privacy</a> · <a href="security.html">Security</a> · <a href="eula.html">Licence agreement</a> · <a href="support-policy.html">Support policy</a> · <a href="service-terms.html">Service terms</a></p></footer>
+</main>
+</body>
+</html>
