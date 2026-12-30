@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lifeboat Time in Status for Jira guide | Lifeboat</title>
+<meta name="description" content="Coming soon to the Atlassian Marketplace. Built on Forge and Runs on Atlassian: it reads Jira&#x27;s own history and your data never leaves Jira.">
+<link rel="canonical" href="https://lifeboat-apps.com/time-in-status.html">
+
+
+<style>
+:root{color-scheme:light dark;--bg:#ffffff;--ink:#14171c;--muted:#5a6472;--line:#e3e7ec;--navy:#13315C}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1720;--ink:#e8edf3;--muted:#9aa7b6;--line:#26313d;--navy:#9fb8dc}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+main{max-width:720px;margin:0 auto;padding:40px 20px 64px}
+a{color:var(--navy)}
+header{display:flex;gap:16px;align-items:center;margin-bottom:24px}
+header a{text-decoration:none;color:inherit;display:flex;gap:14px;align-items:center}
+header strong{font-size:22px}
+nav{display:flex;flex-wrap:wrap;gap:6px 18px;padding:10px 0;border-block:1px solid var(--line);margin-bottom:32px}
+nav a{font-weight:600;text-decoration:none;padding:8px 0}
+h1{font-size:36px;line-height:1.1;margin:0 0 6px}
+h2{font-size:22px;margin:28px 0 6px}
+.date{color:var(--muted);font-size:14px;margin:0 0 18px}
+ol{padding-left:1.3em}li{margin-bottom:8px}
+code{font-size:14px;overflow-wrap:anywhere}
+footer{margin-top:48px;color:var(--muted);font-size:14px;border-top:1px solid var(--line);padding-top:16px}
+.cards{display:grid;gap:16px}
+.card{border:1px solid var(--line);border-radius:10px;padding:18px}
+.card h2{margin-top:0}
+.cta-box{background:#eef4fb;border:1px solid #c9d8ea;border-radius:8px;padding:12px 14px;margin:14px 0}
+.jump{margin:6px 0 14px;font-size:15px}.jump a{font-weight:600}
+.related{border-top:1px solid var(--line);margin-top:32px;padding-top:8px}
+.related ul{columns:2;column-gap:24px}
+@media(max-width:600px){.related ul{columns:1}}
+.hero{font-size:19px;color:var(--ink)}
+.cta{display:inline-block;background:var(--navy);color:var(--bg);padding:10px 16px;border-radius:8px;font-weight:600;text-decoration:none}
+.three{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin:24px 0 8px}
+.calc{border:1px solid var(--line);border-radius:10px;padding:18px;margin:18px 0;background:#f7f9fc}.calc label{display:block;font-weight:600;margin:0 0 12px}.calc input,.calc select{display:block;width:100%;max-width:260px;margin-top:6px;padding:8px;font-size:16px;border:1px solid var(--line);border-radius:6px}.calc table{margin-top:14px;background:#fff}table{border-collapse:collapse;width:100%;font-size:15px}th,td{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+</style>
+</head>
+<body>
+<main>
+<header><a href="index.html"><svg width="44" height="44" viewBox="0 0 144 144" aria-hidden="true"><rect width="144" height="144" rx="28" fill="#13315C"/><g transform="translate(72 72)"><circle r="44" fill="none" stroke="#fff" stroke-width="22"/><circle r="44" fill="none" stroke="#F2542D" stroke-width="22" stroke-dasharray="34.56 34.56" stroke-dashoffset="17.28"/></g></svg><strong>Lifeboat</strong></a></header>
+<nav aria-label="Site"><a href="index.html">Apps</a><a href="services.html">Migration service</a><a href="calculators.html">Free calculators</a><a href="products.html">Templates and kits</a><a href="guides.html">Guides</a><a href="support.html">Support</a></nav>
+<h1>Lifeboat Time in Status for Jira</h1>
+<p class="date">User guide</p>
+<div class="cta-box"><p style="margin:0"><strong>Coming soon to the Atlassian Marketplace.</strong> Built on Forge and Runs on Atlassian: it reads Jira's own history and your data never leaves Jira.</p></div>
+<p>Lifeboat Time in Status shows how long work items spend in each status, with cycle time and lead time, averages and medians. Use it to find where work waits, and export the results to Excel or CSV.</p>
+<h2>Where to find it</h2>
+<ul>
+  <li><strong>On a work item:</strong> open <strong>Time in status</strong> in the work item's side panel. It lists each status with how long the work item has spent there, the status it is in now, and its cycle and lead time.</li>
+  <li><strong>Report across Jira:</strong> click <strong>Apps</strong> in the top bar and choose <strong>Lifeboat Time in Status</strong>.</li>
+  <li><strong>Report for a project:</strong> open the project and click the <strong>Time in Status</strong> tab (it may be under <strong>More</strong>).</li>
+</ul>
+<h2>Run a report</h2>
+<ol>
+  <li>Pick a saved filter or type JQL, for example <code>project = ABC AND resolved >= -30d</code>.</li>
+  <li>Choose the columns: <strong>One per status</strong>, or <strong>To Do / In Progress / Done</strong> to group statuses by their Jira category.</li>
+  <li>Choose <strong>Days</strong> or <strong>Hours</strong>, and <strong>Calendar time</strong> or <strong>Weekdays only</strong> (Monday to Friday in your time zone).</li>
+  <li>Click <strong>Show report</strong>. The top of the table shows the average and median for each status, and cards show cycle and lead time.</li>
+  <li>Click <strong>Download Excel</strong> or <strong>Download CSV</strong> to export every row.</li>
+</ol>
+<p>Changing the options redraws the report straight away, without reading Jira again. Your options are remembered for next time.</p>
+<h2>How times are counted</h2>
+<ul>
+  <li>A work item is in its first status from the moment it is created. Each status change starts the next status.</li>
+  <li>If a work item goes back to a status, the time adds up.</li>
+  <li>The current status counts up to now.</li>
+  <li><strong>Cycle time</strong> runs from the first move into an In Progress status to the first move into a Done status after that.</li>
+  <li><strong>Lead time</strong> runs from creation to the resolution date (or the first move into Done if there is no resolution date).</li>
+</ul>
+<h2>Limits</h2>
+<ul>
+  <li>Up to 2,000 work items per report. The table on screen shows the first 1,000; the downloads include them all.</li>
+</ul>
+<h2>Where your data is stored</h2>
+<p>Lifeboat Time in Status stores nothing but your report options, which are saved as a property on your own Jira user. It reads work items and their status history as the person viewing the report, so Jira permissions always apply. Nothing leaves Atlassian.</p>
+
+<footer><p>Lifeboat · Free UK tax and money calculators, spreadsheets, and apps for Atlassian Cloud · <a href="mailto:support@lifeboat-apps.com">support@lifeboat-apps.com</a></p><p class="flinks"><a href="switching.html">Switching from Connect</a> · <a href="legacy-apps.html">LEGACY apps checklist</a> · <a href="data-center-custom-apps.html">Data Center custom apps</a> · <a href="affiliates.html">Affiliates: earn 30%</a> · <a href="privacy.html">Privacy</a> · <a href="security.html">Security</a> · <a href="eula.html">Licence agreement</a> · <a href="support-policy.html">Support policy</a> · <a href="service-terms.html">Service terms</a></p></footer>
+</main>
+</body>
+</html>
