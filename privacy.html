@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy policy | Lifeboat</title>
-<meta name="description" content="This policy covers all apps published by Lifeboat on the Atlassian Marketplace, including Lifeboat CQL Search, Lifeboat Bulk Actions, Lifeboat BDD...">
+<meta name="description" content="This policy covers every app Lifeboat publishes on the Atlassian Marketplace, including Lifeboat Suite for Jira. Customers who need the contract terms...">
 <link rel="canonical" href="https://lifeboat-apps.com/privacy.html">
 
 
@@ -45,37 +45,40 @@ footer{margin-top:48px;color:var(--muted);font-size:14px;border-top:1px solid va
 <header><a href="index.html"><svg width="44" height="44" viewBox="0 0 144 144" aria-hidden="true"><rect width="144" height="144" rx="28" fill="#13315C"/><g transform="translate(72 72)"><circle r="44" fill="none" stroke="#fff" stroke-width="22"/><circle r="44" fill="none" stroke="#F2542D" stroke-width="22" stroke-dasharray="34.56 34.56" stroke-dashoffset="17.28"/></g></svg><strong>Lifeboat</strong></a></header>
 <nav aria-label="Site"><a href="index.html">Apps</a><a href="services.html">Migration service</a><a href="calculators.html">Free calculators</a><a href="products.html">Templates and kits</a><a href="guides.html">Guides</a><a href="support.html">Support</a></nav>
 <h1>Privacy policy</h1>
-<p class="date">Last updated 10 December 2026</p>
-<p>This policy covers all apps published by Lifeboat on the Atlassian Marketplace, including Lifeboat CQL Search, Lifeboat Bulk Actions, Lifeboat BDD Scenarios, Lifeboat Trophies, Lifeboat Trophies for Confluence and Lifeboat Questions &amp; Answers.</p>
-<h2>What data our apps access</h2>
-<p>Lifeboat CQL Search runs searches against your Confluence site using the Confluence Query Language (CQL). To display results it reads content metadata (titles, spaces, authors, dates, labels and search excerpts) through Atlassian's APIs, as the signed-in user. Users only ever see content they already have permission to view.</p>
-<p>Lifeboat Bulk Actions reads the same metadata to list pages, and changes pages only when you run an action: adding or removing labels, changing your own watch status, copying, moving or trashing pages. Every change is made as you, with your permissions.</p>
-<p>Lifeboat BDD Scenarios stores the scenario text you write, and counts derived from it, as a property on the Jira issue it belongs to, inside your own Jira site. It reads issue keys, summaries and statuses to list features in a project. It sends nothing outside Atlassian.</p>
-<p>Lifeboat Trophies (Jira and Confluence) records which Atlassian account earned points for which event (issue key or page title, event type, time), the achievements unlocked, and award notes people write. This is stored in Atlassian Forge storage for your site, is visible to users of the app on that site, and is deleted when the app is uninstalled or an administrator resets it.</p>
-<p>Lifeboat Questions &amp; Answers stores the questions, answers, tags and votes people post, with the author's Atlassian account ID, the space key and timestamps. This is stored in Atlassian Forge storage for your site, shown only to people who can view the question's space, and deleted when the app is uninstalled or the author or an administrator deletes it.</p>
-<h2>What data we store</h2>
-<p>Lifeboat stores only what each app needs to work, and only inside Atlassian (in your Jira or Confluence site, or in Atlassian's Forge storage for your site). We never copy it to our own servers.</p>
+<p class="date">Last updated 1 January 2027</p>
+<p>This policy covers every app Lifeboat publishes on the Atlassian Marketplace, including Lifeboat Suite for Jira. Customers who need the contract terms for personal data should read the <a href="dpa.html">Data Processing Agreement</a>.</p>
+<h2>The short version</h2>
 <ul>
-  <li><strong>CQL Search and Bulk Actions:</strong> nothing. Macro settings are saved by Confluence as part of the page, like any other macro.</li>
-  <li><strong>BDD Scenarios:</strong> the scenario text you write, saved on the Jira issue itself.</li>
-  <li><strong>Trophies (Jira and Confluence):</strong> points, achievements, recent activity, award notes and admin settings, linked to Atlassian account IDs.</li>
-  <li><strong>Icons for Confluence:</strong> nothing beyond the icon settings, saved in the page as part of the macro.</li>
-  <li><strong>CSV Table for Confluence:</strong> nothing. Attachments are read from Confluence as the viewing user each time the page is shown; pasted CSV text and settings are saved in the page as part of the macro.</li>
-  <li><strong>Page Approvals for Confluence:</strong> approval records: page ID, version, title and space key; the Atlassian account IDs of the requester and approvers; decisions, dates and notes. Stored in Atlassian-hosted Forge storage for your site. Closed accounts are replaced with "former user" within a day. Optional notification comments are posted to the page as the requesting or deciding user.</li>
-  <li><strong>Epic Progress for Jira:</strong> nothing. Work items are read from Jira as the viewing user each time the panel or gadget is shown; the gadget's JQL query is saved by Jira as part of the dashboard.</li>
-  <li><strong>Planning Poker for Jira:</strong> planning sessions (name, card deck, the work item keys, estimates), votes, and the Atlassian account IDs of the facilitator and the people who joined. Stored in Forge storage for your site; sessions idle for 30 days are deleted with their votes. Closed accounts are removed daily.</li>
-  <li><strong>Calendar for Jira:</strong> nothing. Work items are read from Jira as the viewing user and date changes are made as that user; each person's view settings are saved as a property on their own Jira user; a dashboard gadget's settings are saved by Jira with the dashboard.</li>
-  <li><strong>Retrospectives for Jira:</strong> retrospectives (name, format, actions and linked work item keys), cards and their authors' Atlassian account IDs, votes, and the account IDs of people who joined. Stored in Forge storage for your site; with anonymous cards the author is never shown to others. Retrospectives idle for 90 days are deleted; closed accounts are removed daily.</li>
-  <li><strong>Timesheets for Jira:</strong> stores no data. Work items and worklogs (including the names of the people who logged time) are read from Jira as the signed-in user when the report is opened, and shown only in their browser.</li>
-  <li><strong>Standup for Jira:</strong> daily updates (yesterday, today, blockers) and the Atlassian account ID of each author. Stored in Forge storage for your site. Updates are deleted after 90 days; updates from closed accounts are removed daily.</li>
-  <li><strong>RTL for Confluence:</strong> the text you write, saved inside the Confluence page as part of the macro.</li>
-  <li><strong>Questions &amp; Answers:</strong> questions, answers, tags and votes, linked to the Atlassian account ID of the person who posted or voted.</li>
+  <li>Every Lifeboat app is built on Atlassian Forge and Runs on Atlassian. Nothing is sent outside Atlassian, and we run no servers of our own.</li>
+  <li>Apps read your Jira or Confluence data as the person using them, so people only see what Jira or Confluence already lets them see.</li>
+  <li>Most apps keep no personal data at all. The apps that do are listed below, with what they keep and for how long.</li>
+  <li>We don't sell data, use it for advertising, or look at your content. We see your data only if you send it to us in a support request.</li>
 </ul>
-<p>We store account IDs only, never names, email addresses or avatars; those are shown live from Atlassian. Every day the apps check stored account IDs with Atlassian's personal data reporting service. When an Atlassian account is closed, Trophies deletes that person's data and Questions &amp; Answers removes their votes and shows their posts as written by "Former user". Uninstalling an app deletes all of its Forge storage.</p>
-<h2>Where the apps run</h2>
-<p>Our apps are built on Atlassian Forge and run entirely on Atlassian's infrastructure. No data is sent to servers operated by Lifeboat or any third party. We use no analytics, tracking or AI services.</p>
-<h2>Data sharing</h2>
-<p>We do not sell, share or transfer your data. We have no access to it.</p>
+<h2>Apps that keep personal data</h2>
+<table>
+  <tr><th>App</th><th>What it keeps</th><th>How long</th></tr>
+  <tr><td>Reminders, and Lifeboat Suite for Jira</td><td>The Atlassian account ID of the person who set each reminder, with its work item key, time and note</td><td>Until the reminder is sent or deleted; removed within a day when the account is closed</td></tr>
+  <tr><td>Standup</td><td>The account ID of the author of each update, with the update</td><td>90 days; removed within a day when the account is closed</td></tr>
+  <tr><td>Page Approvals</td><td>Account IDs of requesters and approvers, with decisions, dates and notes</td><td>The last 20 finished requests per page; closed accounts replaced with "former user" within a day</td></tr>
+  <tr><td>Planning Poker, Retrospectives</td><td>Account IDs of people who joined a session, with their votes and cards</td><td>Until the session is deleted or the app is uninstalled</td></tr>
+  <tr><td>Questions &amp; Answers</td><td>The account ID of each question's and answer's author</td><td>Until the post is deleted or the app is uninstalled</td></tr>
+  <tr><td>Trophies for Jira and Confluence</td><td>Account IDs with points, achievements and award notes</td><td>Until an admin resets it or the app is uninstalled</td></tr>
+</table>
+<p>These apps report the account IDs they keep to Atlassian's personal data reporting service every day, as Atlassian requires, and act on closed accounts.</p>
+<h2>Apps that keep only settings or your own content</h2>
+<ul>
+  <li><strong>Issue Templates:</strong> the templates you save, in the app's storage for your site.</li>
+  <li><strong>Checklists:</strong> each checklist on its work item, and checklist templates in the app's storage.</li>
+  <li><strong>Risk Register:</strong> risk details on each work item.</li>
+  <li><strong>Release Notes:</strong> each space's saved settings.</li>
+  <li><strong>BDD Scenarios:</strong> the scenarios you write, on their work item.</li>
+  <li><strong>Time in Status, Issue History, Excel Export, Calendar:</strong> your own view options, saved on your Jira user.</li>
+  <li><strong>Charts, Epic Progress, Timesheets:</strong> gadget settings, kept by Jira with the dashboard.</li>
+  <li><strong>CSV Table, Icons, LaTeX Math, Markdown, RTL, CQL Search, Numbered Headings:</strong> the macro's content and settings, saved in the page like any other Confluence content.</li>
+  <li><strong>Clone, Bulk Clone, Bulk Actions, Copy Page Tree:</strong> nothing. They make changes directly in your site, as you.</li>
+</ul>
+<h2>Deleting data</h2>
+<p>Uninstalling an app deletes what it keeps in the app's storage. Content saved on work items or pages stays with them, as part of your site. To have data deleted sooner, ask in the <a href="https://tighfr99.atlassian.net/servicedesk/customer/portal/1">Lifeboat Support portal</a>.</p>
 <h2>Data residency</h2>
 <p>Anything our apps store is kept in Atlassian's Forge storage, which follows the data residency of your Atlassian site. Nothing is stored outside Atlassian.</p>
 <h2>Support requests</h2>
@@ -83,10 +86,11 @@ footer{margin-top:48px;color:var(--muted);font-size:14px;border-top:1px solid va
 <h2>Website calculators and email reminders</h2>
 <p>The free calculators on lifeboat-apps.com run in your browser. Nothing you type into them is sent to us or anyone else.</p>
 <p>If you sign up for tax deadline reminders, we keep your email address in our email service, Brevo (Sendinblue SAS, France), to send you those emails. We ask you to confirm by email first. We use your address only for these reminders and the occasional note about our own products, and never sell or share it. Every email has an unsubscribe link, and unsubscribing deletes you from the list. You can also ask us to delete your address at support@lifeboat-apps.com. Our lawful basis is your consent.</p>
+<p>The email sign-up forms are loaded from Brevo, which may set its own cookies when you use them. The website itself sets no tracking cookies and runs no analytics.</p>
 <h2>Contact</h2>
-<p>support@lifeboat-apps.com</p>
+<p>Questions about privacy: the <a href="https://tighfr99.atlassian.net/servicedesk/customer/portal/1">Lifeboat Support portal</a> or support@lifeboat-apps.com.</p>
 
-<footer><p>Lifeboat · Free UK tax and money calculators, spreadsheets, and apps for Atlassian Cloud · <a href="mailto:support@lifeboat-apps.com">support@lifeboat-apps.com</a></p><p class="flinks"><a href="switching.html">Switching from Connect</a> · <a href="legacy-apps.html">LEGACY apps checklist</a> · <a href="data-center-custom-apps.html">Data Center custom apps</a> · <a href="affiliates.html">Affiliates: earn 30%</a> · <a href="privacy.html">Privacy</a> · <a href="security.html">Security</a> · <a href="eula.html">Licence agreement</a> · <a href="support-policy.html">Support policy</a> · <a href="service-terms.html">Service terms</a></p></footer>
+<footer><p>Lifeboat · Free UK tax and money calculators, spreadsheets, and apps for Atlassian Cloud · <a href="mailto:support@lifeboat-apps.com">support@lifeboat-apps.com</a></p><p class="flinks"><a href="switching.html">Switching from Connect</a> · <a href="legacy-apps.html">LEGACY apps checklist</a> · <a href="data-center-custom-apps.html">Data Center custom apps</a> · <a href="affiliates.html">Affiliates: earn 30%</a> · <a href="privacy.html">Privacy</a> · <a href="dpa.html">DPA</a> · <a href="security.html">Security</a> · <a href="eula.html">Licence agreement</a> · <a href="support-policy.html">Support policy</a> · <a href="service-terms.html">Service terms</a></p></footer>
 </main>
 </body>
 </html>
