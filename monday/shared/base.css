@@ -21,3 +21,4 @@ table{border-collapse:collapse;width:100%}th{text-align:left;font-size:12px;colo
 .muted{color:var(--sub);margin:4px 0}.empty{padding:32px 0;text-align:center}
 .warn{background:var(--warn);padding:12px;border-radius:4px;margin-bottom:12px}
 .info{font-weight:600}
+button.link{background:none;border:0;padding:0;color:var(--lb-link,#0073ea);text-decoration:underline;cursor:pointer;font:inherit}
