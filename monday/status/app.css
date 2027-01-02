@@ -1,0 +1,9 @@
+.controls{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end;margin:8px 0 16px}.controls>div{display:flex;flex-direction:column;gap:2px;min-width:160px}.controls label{font-size:12px;font-weight:600;color:var(--sub)}
+.bars{display:grid;grid-template-columns:minmax(120px,max-content) 1fr 70px;gap:6px 12px;align-items:center;max-width:760px;margin:8px 0 20px}
+.bar{height:14px;border-radius:7px;background:var(--brand);min-width:2px}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+table.tis td.num,table.tis th.num{text-align:right}table.tis th{cursor:pointer;white-space:nowrap}table.tis td{padding:6px 8px}
+.tablewrap{overflow-x:auto}
+.hot{background:var(--warn)}
+.head .actions{display:flex;gap:8px;align-items:center}a.btn{display:inline-block;padding:6px 12px;border-radius:4px;color:var(--sub)}
+.help{padding:16px 24px;max-width:760px}.help h2{margin-top:20px}

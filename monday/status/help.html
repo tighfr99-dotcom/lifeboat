@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to use Lifeboat Time in Status</title>
+<link rel="stylesheet" href="../shared/base.css?v=myekwmfv">
+<link rel="stylesheet" href="app.css?v=myekwmfv">
+</head>
+<body>
+<div class="help">
+<h1>How to use Lifeboat Time in Status</h1>
+<p>See how long items spend in each status on a monday.com board: how many days deals sit in Proposal, how long tasks wait in Review, which items are stuck. No setup and no extra columns: it reads the board's own activity log.</p>
+
+<h2>Install</h2>
+<ol>
+<li>An account admin installs Lifeboat Time in Status from the monday.com apps marketplace.</li>
+<li>The app asks to read boards. It reads items and the history of the status column you choose. It never changes your board.</li>
+</ol>
+
+<h2>Use it</h2>
+<ol>
+<li>Open a board, click <b>+</b> next to the board views, choose <b>Apps</b>, then <b>Lifeboat Time in Status</b>.</li>
+<li>Pick the status column (for example Status or Stage) and, if you like, one group.</li>
+<li>The bars show the average time items spend in each status. The table shows every item: its current status, how long it has been there, and its total time in each status.</li>
+<li>Click a column heading to sort, for example by "In current" to see the items stuck longest. The longest quarter are highlighted.</li>
+<li>Click <b>Download CSV</b> to open the numbers in Excel or Google Sheets.</li>
+</ol>
+
+<h2>Ask monday sidekick</h2>
+<p>Ask "How long do items stay in each status on the Sales pipeline board?" or "Which items are stuck on this board?" and sidekick answers with the averages and the five items longest in their current status.</p>
+
+<h2>How time is counted</h2>
+<ul>
+<li>Time starts when the item was created. Before its first status change it counts towards the status it started in.</li>
+<li>Each change in the board's activity log moves the clock to the new status. The current status counts up to now.</li>
+<li>If an item goes back to a status, the time adds up.</li>
+<li>Pro can count weekdays only (Monday to Friday, whole days in UTC).</li>
+<li>monday.com keeps activity logs for a limited time on some plans. Changes older than your plan keeps cannot be counted, so very old items may show more time in their first status.</li>
+</ul>
+
+<h2>Plans</h2>
+<ul>
+<li><b>Free:</b> the first 50 items on a board, all statuses, CSV download.</li>
+<li><b>Pro:</b> up to 2,000 items per board and weekdays-only counting.</li>
+</ul>
+
+<h2>Your data</h2>
+<p>The board view reads your board in your browser, as you, and stores only your view settings (status column, unit) in monday.com's app storage. Sidekick answers come from Lifeboat's server hosted on monday.com's own infrastructure (monday code), which uses a short-lived token from monday.com for that request and keeps no board data or tokens. See the <a href="https://lifeboat-apps.com/privacy.html">privacy policy</a>.</p>
+
+<h2>Help</h2>
+<p>Email <a href="mailto:support@lifeboat-apps.com">support@lifeboat-apps.com</a> or use the <a href="https://tighfr99.atlassian.net/servicedesk/customer/portal/1">support portal</a>. We reply within 2 business days.</p>
+</div>
+</body>
+</html>
