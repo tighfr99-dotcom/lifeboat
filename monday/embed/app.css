@@ -9,3 +9,6 @@ a.btn{display:inline-block;padding:6px 12px;border-radius:4px;color:var(--sub)}a
 .add,.edit{padding:16px 24px}.edit table{max-width:720px;margin-bottom:16px}.nowrap{white-space:nowrap}
 .err{color:#d83a52;margin:4px 0}details{margin-top:12px;color:var(--sub)}details ul{margin:6px 0 0 18px;padding:0}
 .empty{padding:32px 24px}
+
+.steps{margin:4px 0 8px 18px;padding:0;color:var(--fg)}.steps li{margin:2px 0}
+.help{padding:16px 24px;max-width:760px}.help h1{margin-bottom:8px}.help h2{margin-top:20px}.help img{max-width:100%;border:1px solid var(--line);border-radius:4px}
