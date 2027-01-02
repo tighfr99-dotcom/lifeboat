@@ -6,3 +6,7 @@
 .add{display:flex;flex-direction:column;gap:4px}.add button{align-self:flex-end}
 .acts ul{padding-left:18px}.acts li{display:flex;gap:8px;align-items:center;margin-bottom:6px}.acts li span:first-child{flex:1}
 .acts .row input{max-width:420px}
+.steps-list{margin:8px 0 8px 18px;padding:0;text-align:left;max-width:620px}.steps-list li{margin:4px 0}
+a.btn{display:inline-block;padding:6px 12px;border-radius:4px;color:var(--sub)}a.btn:hover{background:var(--card);text-decoration:none}
+.head .actions{display:flex;gap:8px;align-items:center}
+.help{padding:16px 24px;max-width:760px}.help h2{margin-top:20px}
