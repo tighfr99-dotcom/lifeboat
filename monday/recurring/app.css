@@ -1,0 +1,7 @@
+.rules td{vertical-align:top}.rules .when{color:var(--sub);font-size:13px}
+.days{display:flex;gap:4px;flex-wrap:wrap}.days label{display:flex;gap:4px;align-items:center;font-size:13px!important;font-weight:400!important;color:var(--fg)!important;border:1px solid var(--line);border-radius:4px;padding:2px 8px;margin:0!important}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.setup{background:var(--card);border-radius:6px;padding:12px 14px;margin:16px 0;max-width:720px}.setup ol{margin:6px 0 0 18px;padding:0}
+.head .actions{display:flex;gap:8px;align-items:center}
+a.btn{display:inline-block;padding:6px 12px;border-radius:4px;color:var(--sub)}
+.help{padding:16px 24px;max-width:760px}.help h2{margin-top:20px}

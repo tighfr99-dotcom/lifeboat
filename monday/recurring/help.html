@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to use Lifeboat Recurring</title>
+<link rel="stylesheet" href="../shared/base.css?v=myek5riq">
+<link rel="stylesheet" href="app.css?v=myek5riq">
+</head>
+<body>
+<div class="help">
+<h1>How to use Lifeboat Recurring</h1>
+<p>Create the same item again and again on a schedule, such as a weekly report, a monthly invoice run or a daily checklist. Each copy keeps the template's subitems and column values, lands in the group you choose, gets a dated name and can have its due date set for you.</p>
+
+<h2>Install</h2>
+<ol>
+<li>An account admin installs Lifeboat Recurring from the monday.com apps marketplace.</li>
+<li>The app asks to read boards (to list your items, groups and date columns) and write boards (to create the new items).</li>
+</ol>
+
+<h2>Set up a recurring item</h2>
+<ol>
+<li>Make the item you want to repeat, with its subitems and column values, for example "Weekly report" with subitems for each section. Keep it in a group such as "Templates".</li>
+<li>Open the board, click <b>+</b> next to the board views, choose <b>Apps</b>, then <b>Lifeboat Recurring</b>.</li>
+<li>Click <b>New recurring item</b> and choose the template item.</li>
+<li>Choose where new items go, and how often: daily, every weekday, weekly on chosen days, or monthly on a day of the month. "Every 2 weeks" and "every 3 months" work too.</li>
+<li>Set the name for new items. <code>{{name}}</code> is the template's name, <code>{{date}}</code> the day it was made (6 Jan 2027), <code>{{week}}</code> the week number and <code>{{month}}</code> the month (January 2027).</li>
+<li>Optionally pick a date column and a number of days, for example Due date = run date plus 2 days.</li>
+<li>Click <b>Save</b>. The list shows the next date each item will be created.</li>
+</ol>
+
+<h2 id="automation">Make it run by itself</h2>
+<p>Do this once per board. It uses a monday.com automation that runs every day and calls Lifeboat Recurring.</p>
+<ol>
+<li>On the board, click <b>Automate</b> (or open <b>Workflows</b>) and create a new automation from scratch.</li>
+<li>Trigger: <b>Every time period</b>. Set it to every day, at the time you want items to appear, for example 7:00 am.</li>
+<li>Action: search for <b>Lifeboat Recurring</b> and choose <b>Create due recurring items</b>. Pick this board.</li>
+<li>Turn the automation on.</li>
+</ol>
+<p>Each day it creates only the items due that day, and never the same one twice in a day. If a day is missed, it does not catch up; press <b>Run now</b> to make that copy by hand. Automations count towards your monday.com plan's monthly automation actions (one per board per day).</p>
+
+<h2>Run now, pause and delete</h2>
+<ul>
+<li><b>Run now</b> makes a copy straight away, as you, and counts as that day's run.</li>
+<li><b>Edit</b> lets you change the schedule, pause it, or delete it. Deleting a schedule never deletes items.</li>
+</ul>
+
+<h2>Plans</h2>
+<ul>
+<li><b>Free:</b> 2 recurring items per board, with every schedule option.</li>
+<li><b>Pro:</b> up to 50 recurring items per board.</li>
+</ul>
+
+<h2>Your data</h2>
+<p>Your schedules (template item, group, timing, name pattern) are kept in monday.com's app storage for your account. The daily run happens on Lifeboat's server hosted on monday.com's own infrastructure (monday code): it uses a short-lived token from monday.com to copy the template items that are due, and keeps no board data or tokens. See the <a href="https://lifeboat-apps.com/privacy.html">privacy policy</a>.</p>
+
+<h2>Help</h2>
+<p>Email <a href="mailto:support@lifeboat-apps.com">support@lifeboat-apps.com</a> or use the <a href="https://tighfr99.atlassian.net/servicedesk/customer/portal/1">support portal</a>. We reply within 2 business days.</p>
+</div>
+</body>
+</html>
