@@ -1,0 +1,23 @@
+:root{--bg:#fff;--fg:#323338;--sub:#676879;--line:#d0d4e4;--card:#f6f7fb;--brand:#0073ea;--brandfg:#fff;--warn:#fff4d6;--ok:#cce5d9;--okfg:#00663a}
+[data-theme=dark]{--bg:#1c1f3b;--fg:#d5d8df;--sub:#9699a6;--line:#4b4e69;--card:#292f4c;--brand:#579bfc;--brandfg:#fff;--warn:#4a3e1a;--ok:#1f4a39;--okfg:#9fe0c0}
+*{box-sizing:border-box}
+body{margin:0;padding:16px 24px;font:14px/1.5 Figtree,Roboto,"Segoe UI",sans-serif;color:var(--fg);background:var(--bg)}
+h1{font-size:22px;margin:0}h2{font-size:15px;margin:0 0 8px}
+a{color:var(--brand);text-decoration:none}a:hover{text-decoration:underline}
+.head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.actions,.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.stack{display:flex;flex-direction:column;gap:8px;max-width:520px}.stack label{font-size:12px;font-weight:600;color:var(--sub);margin-top:4px}
+.cb{display:flex;align-items:center;gap:6px;font-size:14px!important;color:var(--fg)!important;font-weight:400!important}
+input[type=text],input[type=number],select,textarea{padding:7px 8px;border:1px solid var(--line);border-radius:4px;font:inherit;background:var(--bg);color:inherit;width:100%}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--brand)}
+textarea{resize:vertical}
+button{font:inherit;padding:6px 14px;border-radius:4px;border:1px solid var(--line);background:var(--bg);color:inherit;cursor:pointer}
+button:disabled{opacity:.5;cursor:not-allowed}
+button.primary{background:var(--brand);border-color:var(--brand);color:var(--brandfg)}
+button.subtle{border-color:transparent;background:none;color:var(--sub)}button.subtle:hover{background:var(--card)}
+button.small{padding:2px 8px;font-size:12px}.back{padding-left:0;margin-bottom:8px}
+table{border-collapse:collapse;width:100%}th{text-align:left;font-size:12px;color:var(--sub);border-bottom:1px solid var(--line);padding:6px 8px}td{border-bottom:1px solid var(--line);padding:8px}
+.loz{display:inline-block;padding:0 6px;border-radius:10px;font-size:12px;background:var(--card);color:var(--sub)}.loz.done{background:var(--ok);color:var(--okfg)}
+.muted{color:var(--sub);margin:4px 0}.empty{padding:32px 0;text-align:center}
+.warn{background:var(--warn);padding:12px;border-radius:4px;margin-bottom:12px}
+.info{font-weight:600}
